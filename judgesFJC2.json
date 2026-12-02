@@ -18,7 +18,7 @@
     ],
     "court_type": "territorial"
   },
-  "last_updated_utc": "2026-11-30T22:42:43.343686+00:00",
+  "last_updated_utc": "2026-12-02T07:02:55.009802+00:00",
   "source": "Federal Judicial Center, Biographical Directory of Article III Federal Judges (CSV export)",
   "by_jdcode": {
     "0": {
@@ -1778,7 +1778,7 @@
             "U.S. Air Force captain, 1984-1988",
             "U.S. Air Force Reserve captain, 1988-1992",
             "Private practice, Birmingham, Alabama, 1991-2023",
-            "Associate justice, Supreme Court of Alabama, 2023-",
+            "Associate justice, Supreme Court of Alabama, 2023-2026",
             "Adjunct professor, University of Alabama Law School, 2025-"
           ],
           "academic_appointments": [
@@ -45493,6 +45493,56 @@
           ],
           "judicial_status": "active",
           "court_type": "article_iii"
+        },
+        {
+          "name": "Courtney Leigh Coker",
+          "status": "Active",
+          "appointed_by": "Donald J. Trump",
+          "assumed_office": "2026-11-30",
+          "education": "Centre College (B.A., 1999); Mississippi College School of Law (J.D., 2002)",
+          "education_items": [
+            {
+              "school": "Centre College",
+              "degree": "B.A.",
+              "year": "1999"
+            },
+            {
+              "school": "Mississippi College School of Law",
+              "degree": "J.D.",
+              "year": "2002"
+            }
+          ],
+          "professional_career": [
+            "Private practice, Jackson, Mississippi, 2002-2007",
+            "Adjunct professor, Trial Practice, Mississippi College School of Law, 2007",
+            "Assistant U.S. attorney, District of Puerto Rico, 2008-2011",
+            "Assistant U.S. attorney, Southern District of Florida, 2011-2016",
+            "Assistant U.S. attorney, Middle District of Tennessee, 2016-2017",
+            "Assistant U.S. attorney, Southern District of Mississippi, 2017-2019; criminal chief, 2017-2019",
+            "Assistant U.S. attorney, Northern District of Texas, 2020-2026; deputy criminal chief, 2020-2021; first assistant U.S. attorney, 2025-2026"
+          ],
+          "academic_appointments": [
+            {
+              "description": "Adjunct professor, Trial Practice, Mississippi College School of Law, 2007",
+              "source": "FJC professional career"
+            }
+          ],
+          "fjc_nid": "13762240",
+          "fjc_jid": "13762240",
+          "service": [
+            {
+              "court_type": "U.S. District Court",
+              "court": "U.S. District Court for the Northern District of Texas",
+              "appointing_president": "Donald J. Trump",
+              "commission_date": "2026-11-30",
+              "senior_status_date": "",
+              "termination_date": ""
+            }
+          ],
+          "judicial_status": "active",
+          "court_type": "article_iii",
+          "wiki_title": "Courtney_Coker",
+          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Courtney_Coker"
         },
         {
           "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/James_E._Kinkeade.jpg",
