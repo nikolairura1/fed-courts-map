@@ -18,7 +18,7 @@
     ],
     "court_type": "territorial"
   },
-  "last_updated_utc": "2026-12-02T07:02:55.009802+00:00",
+  "last_updated_utc": "2026-12-03T11:44:09.210777+00:00",
   "source": "Federal Judicial Center, Biographical Directory of Article III Federal Judges (CSV export)",
   "by_jdcode": {
     "0": {
@@ -45495,6 +45495,8 @@
           "court_type": "article_iii"
         },
         {
+          "wiki_title": "Courtney_Coker",
+          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Courtney_Coker",
           "name": "Courtney Leigh Coker",
           "status": "Active",
           "appointed_by": "Donald J. Trump",
@@ -45540,9 +45542,7 @@
             }
           ],
           "judicial_status": "active",
-          "court_type": "article_iii",
-          "wiki_title": "Courtney_Coker",
-          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Courtney_Coker"
+          "court_type": "article_iii"
         },
         {
           "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/James_E._Kinkeade.jpg",
