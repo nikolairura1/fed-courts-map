@@ -1,10 +1,10 @@
 {
-  "as_of_utc": "2026-12-14T01:09:44.953532+00:00",
+  "as_of_utc": "2026-12-15T06:52:34.664155+00:00",
   "scope": "commission since 2025-01-01",
-  "number_of_judges": 69,
+  "number_of_judges": 74,
   "with_images": 45,
   "official_verified": 2,
-  "missing_images": 24,
+  "missing_images": 29,
   "judges": [
     {
       "fjc_nid": "13762106",
@@ -203,6 +203,17 @@
       "portrait_source_url": null,
       "official_verified": false,
       "status": "image-unverified"
+    },
+    {
+      "fjc_nid": "13762242",
+      "name": "Daniel Lewis Ballou",
+      "court": "U.S. District Court for the Eastern District of Kentucky",
+      "commission": "2026-12-11",
+      "image_url": null,
+      "portrait_source": null,
+      "portrait_source_url": null,
+      "official_verified": false,
+      "status": "missing-image"
     },
     {
       "fjc_nid": "7544351",
@@ -491,6 +502,17 @@
       "status": "image-unverified"
     },
     {
+      "fjc_nid": "13762241",
+      "name": "Kyle Frederick Reardon",
+      "court": "U.S. District Court for the District of Alaska",
+      "commission": "2026-12-11",
+      "image_url": null,
+      "portrait_source": null,
+      "portrait_source_url": null,
+      "official_verified": false,
+      "status": "missing-image"
+    },
+    {
       "fjc_nid": "13762086",
       "name": "Lindsey Ann Freeman",
       "court": "U.S. District Court for the Middle District of North Carolina",
@@ -601,6 +623,17 @@
       "status": "missing-image"
     },
     {
+      "fjc_nid": "13762245",
+      "name": "Peter Michael Mansfield",
+      "court": "U.S. District Court for the Eastern District of Louisiana",
+      "commission": "2026-12-11",
+      "image_url": null,
+      "portrait_source": null,
+      "portrait_source_url": null,
+      "official_verified": false,
+      "status": "missing-image"
+    },
+    {
       "fjc_nid": "13762070",
       "name": "Rebecca Liane Taibleson",
       "court": "U.S. Court of Appeals for the Seventh Circuit",
@@ -621,6 +654,17 @@
       "portrait_source_url": "https://commons.wikimedia.org/wiki/File:Richard_D_Bennett.jpg",
       "official_verified": true,
       "status": "official-verified"
+    },
+    {
+      "fjc_nid": "13762244",
+      "name": "Robert Edward Long Jr.",
+      "court": "U.S. District Court for the Middle District of Florida",
+      "commission": "2026-12-11",
+      "image_url": null,
+      "portrait_source": null,
+      "portrait_source_url": null,
+      "official_verified": false,
+      "status": "missing-image"
     },
     {
       "fjc_nid": "13762093",
@@ -720,6 +764,17 @@
       "portrait_source_url": null,
       "official_verified": false,
       "status": "image-unverified"
+    },
+    {
+      "fjc_nid": "13762247",
+      "name": "Trevor Scott Pemberton",
+      "court": "U.S. District Court for the Northern District of Oklahoma",
+      "commission": "2026-12-11",
+      "image_url": null,
+      "portrait_source": null,
+      "portrait_source_url": null,
+      "official_verified": false,
+      "status": "missing-image"
     },
     {
       "fjc_nid": "13762030",

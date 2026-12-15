@@ -1,37 +1,12 @@
 {
-  "district_active": 656,
-  "district_senior": 489,
+  "district_active": 661,
+  "district_senior": 488,
   "appellate_and_scotus": 311,
   "unmatched": [
     {
       "reason": "no commission date",
-      "name": "Ballou, Daniel Lewis",
-      "court": "U.S. District Court for the Eastern District of Kentucky"
-    },
-    {
-      "reason": "no commission date",
-      "name": "Long, Robert Edward, Jr.",
-      "court": "U.S. District Court for the Middle District of Florida"
-    },
-    {
-      "reason": "no commission date",
-      "name": "Mansfield, Peter Michael",
-      "court": "U.S. District Court for the Eastern District of Louisiana"
-    },
-    {
-      "reason": "no commission date",
       "name": "Osete, Jesus Armando",
       "court": "U.S. District Court for the Western District of Missouri"
-    },
-    {
-      "reason": "no commission date",
-      "name": "Pemberton, Trevor Scott",
-      "court": "U.S. District Court for the Northern District of Oklahoma"
-    },
-    {
-      "reason": "no commission date",
-      "name": "Reardon, Kyle Frederick",
-      "court": "U.S. District Court for the District of Alaska"
     },
     {
       "reason": "no commission date",

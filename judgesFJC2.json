@@ -18,7 +18,7 @@
     ],
     "court_type": "territorial"
   },
-  "last_updated_utc": "2026-12-14T01:06:11.214785+00:00",
+  "last_updated_utc": "2026-12-15T06:49:17.759267+00:00",
   "source": "Federal Judicial Center, Biographical Directory of Article III Federal Judges (CSV export)",
   "by_jdcode": {
     "0": {
@@ -2504,6 +2504,54 @@
           "court_type": "article_iii"
         },
         {
+          "name": "Kyle Frederick Reardon",
+          "status": "Active",
+          "appointed_by": "Donald J. Trump",
+          "assumed_office": "2026-12-11",
+          "education": "Centre College (B.S., 1993); University of Virginia School of Law (J.D., 1999)",
+          "education_items": [
+            {
+              "school": "Centre College",
+              "degree": "B.S.",
+              "year": "1993"
+            },
+            {
+              "school": "University of Virginia School of Law",
+              "degree": "J.D.",
+              "year": "1999"
+            }
+          ],
+          "professional_career": [
+            "U.S. Army captain, JAG Corps, 1999-2005",
+            "Administrative law attorney, Fort Bliss, Texas, 1999-2000",
+            "Special assistant U.S. attorney, Fort Bliss, Texas, 2000-2002",
+            "Trial counsel, Fort Bliss, Texas, 2000-2002",
+            "Senior trial counsel, Leighton Barracks, Wuerzburg, Germany, 2002-2003",
+            "Command judge advocate, Patch Barracks, Stuttgart, Germany, 2003-2005",
+            "Law clerk, Hon. Gregory G. Hollows, U.S. District Court for the Eastern District of California, 2005-2006",
+            "Law clerk, Hon. John Moulds, U.S. District Court for the Eastern District of California, 2006-2007",
+            "Assistant U.S. attorney, Eastern District of California, 2007-2014",
+            "Assistant U.S. attorney, District of Alaska, 2014-2021; senior litigation counsel, 2018-2021; deputy criminal chief, 2021"
+          ],
+          "academic_appointments": [],
+          "fjc_nid": "13762241",
+          "fjc_jid": "13762241",
+          "service": [
+            {
+              "court_type": "U.S. District Court",
+              "court": "U.S. District Court for the District of Alaska",
+              "appointing_president": "Donald J. Trump",
+              "commission_date": "2026-12-11",
+              "senior_status_date": "",
+              "termination_date": ""
+            }
+          ],
+          "judicial_status": "active",
+          "court_type": "article_iii",
+          "wiki_title": "Kyle_Reardon",
+          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Kyle_Reardon"
+        },
+        {
           "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Judge_Sharon_L._Gleason.jpg",
           "wiki_title": "Sharon_L._Gleason",
           "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Sharon_L._Gleason",
@@ -4099,7 +4147,7 @@
           "status": "Active",
           "appointed_by": "Barack Obama",
           "assumed_office": "2014-03-10",
-          "education": "University of Arkansas (B.S.B.A., 1986); University of Arkansas Bowen School of Law (J.D., 1989)",
+          "education": "University of Arkansas (B.S.B.A., 1986); University of Arkansas at Little Rock School of Law (now Bowen School of Law) (J.D., 1989)",
           "education_items": [
             {
               "school": "University of Arkansas",
@@ -4107,7 +4155,7 @@
               "year": "1986"
             },
             {
-              "school": "University of Arkansas Bowen School of Law",
+              "school": "University of Arkansas at Little Rock School of Law (now Bowen School of Law)",
               "degree": "J.D.",
               "year": "1989"
             }
@@ -11231,6 +11279,53 @@
           ],
           "judicial_status": "active",
           "court_type": "article_iii"
+        },
+        {
+          "name": "Robert Edward Long Jr.",
+          "status": "Active",
+          "appointed_by": "Donald J. Trump",
+          "assumed_office": "2026-12-11",
+          "education": "Tallahassee State College (A.A., Law Enforcement Academy Certification, 2001); Florida State University (B.S., 2003); University of Florida Fredric G. Levin College of Law (J.D., 2008)",
+          "education_items": [
+            {
+              "school": "Tallahassee State College",
+              "degree": "A.A., Law Enforcement Academy Certification",
+              "year": "2001"
+            },
+            {
+              "school": "Florida State University",
+              "degree": "B.S.",
+              "year": "2003"
+            },
+            {
+              "school": "University of Florida Fredric G. Levin College of Law",
+              "degree": "J.D.",
+              "year": "2008"
+            }
+          ],
+          "professional_career": [
+            "Leon County [Florida] Sheriff's Office, 2002-2016; law enforcement officer, 2002-2005; reserve law enforcement officer, 2005-2014; general counsel/law enforcement officer, 2014-2016",
+            "U.S. Navy, JAG Corps, 2007-    ; reserve naval officer, 2007-2008; judge advocate, 2008-2013; reserve judge advocate, 2013-",
+            "Private practice, Tallahassee, Florida, 2013-2014",
+            "Judge, Circuit Court of Florida, Second Judicial Circuit, 2016-2020",
+            "Judge, Florida District Court of Appeal, First District, 2020-2026"
+          ],
+          "academic_appointments": [],
+          "fjc_nid": "13762244",
+          "fjc_jid": "13762244",
+          "service": [
+            {
+              "court_type": "U.S. District Court",
+              "court": "U.S. District Court for the Middle District of Florida",
+              "appointing_president": "Donald J. Trump",
+              "commission_date": "2026-12-11",
+              "senior_status_date": "",
+              "termination_date": ""
+            }
+          ],
+          "judicial_status": "active",
+          "court_type": "article_iii",
+          "wiki_title": "Robert_Edward_Long_Jr."
         },
         {
           "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Sherri_Chappell.png",
@@ -20063,6 +20158,51 @@
           "court_type": "article_iii"
         },
         {
+          "name": "Daniel Lewis Ballou",
+          "status": "Active",
+          "appointed_by": "Donald J. Trump",
+          "assumed_office": "2026-12-11",
+          "education": "University of Kentucky (B.A., 1995); University of Mississippi School of Law (J.D., 1998)",
+          "education_items": [
+            {
+              "school": "University of Kentucky",
+              "degree": "B.A.",
+              "year": "1995"
+            },
+            {
+              "school": "University of Mississippi School of Law",
+              "degree": "J.D.",
+              "year": "1998"
+            }
+          ],
+          "professional_career": [
+            "U.S. Marine Corps, 1984-1995, 2006-2015 (retired as major); active duty, 1984-1987, 1987-1991; reserve, 1987, 1991-1995, 2006-2015",
+            "Private practice, Corbin, Kentucky, 1998-1999",
+            "Law clerk, Hon. Eugene E. Siler, Jr., U.S. Court of Appeals for the Sixth Circuit, 1999-2000",
+            "Intelligence officer, U.S. Navy Reserve, 1999-2006",
+            "Private practice, Williamsburg, Kentucky, 2000-2002",
+            "Judge, Kentucky District Court, Thirty-Fourth Judicial District, 2003-2007",
+            "Judge, Kentucky Circuit Court, Thirty-Fourth Judicial Circuit, 2007-2026; chief judge, 2011-2026"
+          ],
+          "academic_appointments": [],
+          "fjc_nid": "13762242",
+          "fjc_jid": "13762242",
+          "service": [
+            {
+              "court_type": "U.S. District Court",
+              "court": "U.S. District Court for the Eastern District of Kentucky",
+              "appointing_president": "Donald J. Trump",
+              "commission_date": "2026-12-11",
+              "senior_status_date": "",
+              "termination_date": ""
+            }
+          ],
+          "judicial_status": "active",
+          "court_type": "article_iii",
+          "wiki_title": "Daniel_Ballou",
+          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Daniel_Ballou"
+        },
+        {
           "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/David_L._Bunning.JPG",
           "wiki_title": "David_Bunning",
           "wikipedia_url_verified": "https://en.wikipedia.org/wiki/David_Bunning",
@@ -21082,6 +21222,46 @@
           ],
           "judicial_status": "active",
           "court_type": "article_iii"
+        },
+        {
+          "name": "Peter Michael Mansfield",
+          "status": "Active",
+          "appointed_by": "Donald J. Trump",
+          "assumed_office": "2026-12-11",
+          "education": "Franciscan University of Steubenville (B.A., 2000); Ave Maria School of Law (J.D., 2003)",
+          "education_items": [
+            {
+              "school": "Franciscan University of Steubenville",
+              "degree": "B.A.",
+              "year": "2000"
+            },
+            {
+              "school": "Ave Maria School of Law",
+              "degree": "J.D.",
+              "year": "2003"
+            }
+          ],
+          "professional_career": [
+            "Private practice, New Orleans, Louisiana, 2003-2005",
+            "Assistant U.S. attorney, Eastern District of Louisiana, 2005-2026; deputy chief, Civil Division, 2008-2013; supervisor, Financial Litigation Unit, 2008-2019; chief, Civil Division, 2013-2026; first assistant U.S. attorney, 2018"
+          ],
+          "academic_appointments": [],
+          "fjc_nid": "13762245",
+          "fjc_jid": "13762245",
+          "service": [
+            {
+              "court_type": "U.S. District Court",
+              "court": "U.S. District Court for the Eastern District of Louisiana",
+              "appointing_president": "Donald J. Trump",
+              "commission_date": "2026-12-11",
+              "senior_status_date": "",
+              "termination_date": ""
+            }
+          ],
+          "judicial_status": "active",
+          "court_type": "article_iii",
+          "wiki_title": "Peter_M._Mansfield",
+          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Peter_M._Mansfield"
         },
         {
           "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Susie_Morgan.jpg",
@@ -25754,48 +25934,6 @@
               "appointing_president": "William J. Clinton",
               "commission_date": "1996-08-06",
               "senior_status_date": "2016-05-31",
-              "termination_date": ""
-            }
-          ],
-          "judicial_status": "senior",
-          "court_type": "article_iii"
-        },
-        {
-          "wiki_title": "Donald_Alsop",
-          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Donald_Alsop",
-          "name": "Donald Douglas Alsop",
-          "status": "Senior",
-          "appointed_by": "Richard M. Nixon",
-          "assumed_office": "1974-12-20",
-          "education": "University of Minnesota (B.S.L., 1950); University of Minnesota Law School (LL.B., 1952)",
-          "education_items": [
-            {
-              "school": "University of Minnesota",
-              "degree": "B.S.L.",
-              "year": "1950"
-            },
-            {
-              "school": "University of Minnesota Law School",
-              "degree": "LL.B.",
-              "year": "1952"
-            }
-          ],
-          "professional_career": [
-            "U.S. Army private first class, 1945-1946",
-            "Law clerk, Hon. Thomas Gallagher, Minnesota Supreme Court, 1951-1952",
-            "Private practice, St. Paul, Minnesota, 1952-1954",
-            "Private practice, New Ulm, Minnesota, 1954-1975"
-          ],
-          "academic_appointments": [],
-          "fjc_nid": "1377141",
-          "fjc_jid": "34",
-          "service": [
-            {
-              "court_type": "U.S. District Court",
-              "court": "U.S. District Court for the District of Minnesota",
-              "appointing_president": "Richard M. Nixon",
-              "commission_date": "1974-12-20",
-              "senior_status_date": "1992-08-28",
               "termination_date": ""
             }
           ],
@@ -38729,6 +38867,54 @@
           ],
           "judicial_status": "active",
           "court_type": "article_iii"
+        },
+        {
+          "name": "Trevor Scott Pemberton",
+          "status": "Active",
+          "appointed_by": "Donald J. Trump",
+          "assumed_office": "2026-12-11",
+          "education": "University of Oklahoma (B.A., 2005); Oklahoma City University School of Law (J.D., 2008)",
+          "education_items": [
+            {
+              "school": "University of Oklahoma",
+              "degree": "B.A.",
+              "year": "2005"
+            },
+            {
+              "school": "Oklahoma City University School of Law",
+              "degree": "J.D.",
+              "year": "2008"
+            }
+          ],
+          "professional_career": [
+            "Private practice, Oklahoma City, Oklahoma, 2008-2017, 2024-2026",
+            "Judge, Oklahoma District Court, Seventh Judicial District, 2017-2020; special district judge, 2017-2018; chief judge, Juvenile Division, 2019-2020",
+            "Judge, Oklahoma Court of Civil Appeals, 2020-2021",
+            "Adjunct professor, Oklahoma City University School of Law, 2021",
+            "General counsel, Gov. J. Kevin Stitt, Oklahoma, 2021-2024"
+          ],
+          "academic_appointments": [
+            {
+              "description": "Adjunct professor, Oklahoma City University School of Law, 2021",
+              "source": "FJC professional career"
+            }
+          ],
+          "fjc_nid": "13762247",
+          "fjc_jid": "13762247",
+          "service": [
+            {
+              "court_type": "U.S. District Court",
+              "court": "U.S. District Court for the Northern District of Oklahoma",
+              "appointing_president": "Donald J. Trump",
+              "commission_date": "2026-12-11",
+              "senior_status_date": "",
+              "termination_date": ""
+            }
+          ],
+          "judicial_status": "active",
+          "court_type": "article_iii",
+          "wiki_title": "Trevor_Pemberton",
+          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Trevor_Pemberton"
         }
       ],
       "senior_judges": [
