@@ -18,7 +18,7 @@
     ],
     "court_type": "territorial"
   },
-  "last_updated_utc": "2026-12-16T04:24:28.549563+00:00",
+  "last_updated_utc": "2026-12-16T19:30:44.469159+00:00",
   "source": "Federal Judicial Center, Biographical Directory of Article III Federal Judges (CSV export)",
   "by_jdcode": {
     "0": {
@@ -50798,47 +50798,6 @@
           ],
           "judicial_status": "active",
           "court_type": "article_iii"
-        },
-        {
-          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Thomas_O._Rice.jpg",
-          "wiki_title": "Thomas_O._Rice",
-          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Thomas_O._Rice",
-          "name": "Thomas Owen Rice",
-          "status": "Active",
-          "appointed_by": "Barack Obama",
-          "assumed_office": "2012-03-08",
-          "education": "Gonzaga University (B.B.A., 1983); Gonzaga University School of Law (J.D., 1986)",
-          "education_items": [
-            {
-              "school": "Gonzaga University",
-              "degree": "B.B.A.",
-              "year": "1983"
-            },
-            {
-              "school": "Gonzaga University School of Law",
-              "degree": "J.D.",
-              "year": "1986"
-            }
-          ],
-          "professional_career": [
-            "Trial attorney, U.S. Department of Justice, 1986-1987",
-            "Assistant U.S. attorney, Eastern District of Washington, 1987-2012; deputy chief, Criminal Division, 2000-2003; chief, Criminal Division, 2003-2006; first assistant U.S. attorney, 2006-2012"
-          ],
-          "academic_appointments": [],
-          "fjc_nid": "1393911",
-          "fjc_jid": "3415",
-          "service": [
-            {
-              "court_type": "U.S. District Court",
-              "court": "U.S. District Court for the Eastern District of Washington",
-              "appointing_president": "Barack Obama",
-              "commission_date": "2012-03-08",
-              "senior_status_date": "",
-              "termination_date": ""
-            }
-          ],
-          "judicial_status": "active",
-          "court_type": "article_iii"
         }
       ],
       "senior_judges": [
@@ -51037,6 +50996,47 @@
               "appointing_president": "Barack Obama",
               "commission_date": "2010-01-26",
               "senior_status_date": "2021-10-01",
+              "termination_date": ""
+            }
+          ],
+          "judicial_status": "senior",
+          "court_type": "article_iii"
+        },
+        {
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Thomas_O._Rice.jpg",
+          "wiki_title": "Thomas_O._Rice",
+          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Thomas_O._Rice",
+          "name": "Thomas Owen Rice",
+          "status": "Senior",
+          "appointed_by": "Barack Obama",
+          "assumed_office": "2012-03-08",
+          "education": "Gonzaga University (B.B.A., 1983); Gonzaga University School of Law (J.D., 1986)",
+          "education_items": [
+            {
+              "school": "Gonzaga University",
+              "degree": "B.B.A.",
+              "year": "1983"
+            },
+            {
+              "school": "Gonzaga University School of Law",
+              "degree": "J.D.",
+              "year": "1986"
+            }
+          ],
+          "professional_career": [
+            "Trial attorney, U.S. Department of Justice, 1986-1987",
+            "Assistant U.S. attorney, Eastern District of Washington, 1987-2012; deputy chief, Criminal Division, 2000-2003; chief, Criminal Division, 2003-2006; first assistant U.S. attorney, 2006-2012"
+          ],
+          "academic_appointments": [],
+          "fjc_nid": "1393911",
+          "fjc_jid": "3415",
+          "service": [
+            {
+              "court_type": "U.S. District Court",
+              "court": "U.S. District Court for the Eastern District of Washington",
+              "appointing_president": "Barack Obama",
+              "commission_date": "2012-03-08",
+              "senior_status_date": "2026-12-15",
               "termination_date": ""
             }
           ],
@@ -64267,48 +64267,6 @@
               "appointing_president": "William J. Clinton",
               "commission_date": "1996-01-04",
               "senior_status_date": "2023-05-04",
-              "termination_date": ""
-            }
-          ],
-          "judicial_status": "senior",
-          "court_type": "article_iii"
-        },
-        {
-          "wiki_title": "Stephen_S._Trott",
-          "wikipedia_url_verified": "https://en.wikipedia.org/wiki/Stephen_S._Trott",
-          "name": "Stephen S. Trott",
-          "status": "Senior",
-          "appointed_by": "Ronald Reagan",
-          "assumed_office": "1988-03-25",
-          "education": "Wesleyan University (B.A., 1962); Harvard Law School (LL.B., 1965)",
-          "education_items": [
-            {
-              "school": "Wesleyan University",
-              "degree": "B.A.",
-              "year": "1962"
-            },
-            {
-              "school": "Harvard Law School",
-              "degree": "LL.B.",
-              "year": "1965"
-            }
-          ],
-          "professional_career": [
-            "Deputy district attorney, Los Angeles County, California, 1966-1981; chief deputy district attorney, 1975-1979",
-            "U.S. attorney for the Central District of California, 1981-1983",
-            "Assistant attorney general, Criminal Division, U.S. Department of Justice, 1983-1986",
-            "Associate attorney general, U.S. Department of Justice, 1986-1988"
-          ],
-          "academic_appointments": [],
-          "fjc_nid": "1388956",
-          "fjc_jid": "2416",
-          "service": [
-            {
-              "court_type": "U.S. Court of Appeals",
-              "court": "U.S. Court of Appeals for the Ninth Circuit",
-              "appointing_president": "Ronald Reagan",
-              "commission_date": "1988-03-25",
-              "senior_status_date": "2004-12-31",
               "termination_date": ""
             }
           ],
