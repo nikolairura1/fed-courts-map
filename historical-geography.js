@@ -16,11 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
   const layer=L.geoJSON(null,{style:feature=>({
-    color:feature.properties.quality==="verified-legal"?"#3d5d4d":"#777",
-    weight:feature.properties.quality==="verified-legal"?1.5:0.7,
-    fillColor:feature.properties.quality==="verified-legal"?"#77a6a0":"#c8cdd0",
-    fillOpacity:feature.properties.quality==="verified-legal"?.70:.27,
-    dashArray:feature.properties.quality==="modern-reference"?"4 3":null
+    color:feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":"#777",
+    weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"?1.2:0.7,
+    fillColor:feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":"#c8cdd0",
+    fillOpacity:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"?.58:.27,
+    dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"?"3 2":null
   }),onEachFeature:(f,l)=>{
     l.bindTooltip(f.properties.name,{sticky:true});
     l.on("click",()=>showCourt(f.properties,l));
@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function legalFeatures(d){
     const shapes=[];
     for(const [state,label] of Object.entries(stateNames)){
-      if(admission[state] && d < admission[state])continue;
+      if(admission[state] && d < admission[state] && !observedPeriod(state,d))continue;
       const geometry=stateGeometry(state);
       if(!geometry)continue;
       const info=observedPeriod(state,d);
@@ -135,9 +135,10 @@ document.addEventListener("DOMContentLoaded", () => {
           }));
         }
       }else if(info?.type==="statewide"){
-        shapes.push(feature(geometry,info.label,"verified-legal",{
+        const quality=info.quality==="directory-inferred"?"directory-inferred":"verified-legal";
+        shapes.push(feature(geometry,info.label,quality,{
           court:info.label,state,source:info.source,
-          geometry_note:"Historically statewide judicial district; modern external state outline."
+          geometry_note:info.note||"Historically statewide judicial district; modern external state outline."
         }));
       }else{
         shapes.push(feature(geometry,label+" — boundaries not yet reconstructed","unverified",{
@@ -154,9 +155,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const replacements=new Map();
     for(const state of Object.keys(stateNames)){
       const period=observedPeriod(state,d);
-      if(period?.type!=="county-groups")continue;
-      const shapes=countyPeriodFeatures(period);
-      if(shapes.length)replacements.set(state,shapes);
+      if(period?.type==="county-groups"){
+        const shapes=countyPeriodFeatures(period);
+        if(shapes.length)replacements.set(state,shapes);
+      }else if(period?.type==="statewide"){
+        const geometry=stateGeometry(state);
+        if(geometry)replacements.set(state,[feature(
+          geometry,period.label,period.quality==="directory-inferred"?"directory-inferred":"verified-legal",
+          {state,court:period.label,source:period.source,
+           geometry_note:period.note||"Statewide judicial district over modern state outline."}
+        )]);
+      }
     }
     const modern=geoms.features.filter(f=>!replacements.has(f.properties?.state)).map(f=>{
       const p=f.properties||{};
@@ -271,17 +280,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!data){
       if(d>="2000-01-01"){
         data=presentFeatures(d);
-        explanation="Modern court shapes shown as reference except states reconstructed from FJC statutory county assignments (teal). Other historical boundaries are not certified.";
+        explanation="FJC county reconstructions are dark teal, directory-supported statewide districts light teal; remaining modern court shapes are reference-only.";
       }else{
         data=legalFeatures(d);
-        explanation="Source-verified court divisions are colored teal; gray areas have no reconstructed internal court boundaries. Outer state outlines are modern.";
+        explanation="FJC statutory divisions are dark teal; directory-supported statewide districts are light teal. Gray areas lack reconstructed district boundaries. Exterior state outlines are modern.";
       }
     }
     if(generation!==requestNumber)return;
     updateChangeNavigation();
     layer.clearLayers();
     layer.addData(data);
-    status.textContent=selectedDate()+" — "+explanation;
+    const backedStates=new Set(data.features.filter(f=>["verified-legal","directory-inferred"].includes(f.properties?.quality)).map(f=>f.properties.state));
+    status.textContent=selectedDate()+" — "+explanation+" Source-backed states: "+backedStates.size+".";
     map.invalidateSize();
   }
   function onShow(){
