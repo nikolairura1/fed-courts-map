@@ -45,6 +45,38 @@ The repo runs `scripts/test-live-map.cjs` and
 `scripts/test-historical-map.cjs` in CI, checking live district/circuit clicks
 and legal California boundary transitions against real FJC history.
 
+## Expanded source-backed map coverage (December 17, 2026)
+
+The project now holds **53 date-ranged legal-history records across 36 states**:
+- 20 county-assignment reconstructions covering CA, LA, AL, WA, WI,
+  MS, IL, AR and TN. These include California's historical four-district
+  creation, Louisiana's Middle District effective in April 1972,
+  Illinois's 1978 reorganization, Mississippi's 1912 and 1950 transfers,
+  and Arkansas's successive district transfers through 1940.
+- One California 37th-parallel split.
+- 32 historically statewide periods, including 23 states that have only
+  one statewide Article III district court throughout the available FJC
+  judicial-service roster. The latter are **directory-supported inferences**,
+  not independent statute-by-statute proof of unchanged boundaries.
+
+All county-group assignments exactly partition the modern county identifiers
+in the corresponding state, with no duplicates, as checked by CI. The FJC
+source lists sometimes predate the formation of certain present-day counties;
+those descendants are represented by their present-day polygons. The map is
+not yet a period-accurate historical county atlas.
+
+**Rendering conventions:**
+- Dark teal: mapped FJC statutory districts.
+- Light teal (dashed): states with a single statewide court supported by
+  FJC historical court records; precise exterior geography remains modern.
+- Gray: modern reference shapes where historic court polygons are not yet
+  reconstructed. These are **never** portrayed as verified historic lines.
+- States that had not been admitted generally do not appear before statehood;
+  historic Maine's separate federal district is an explicit exception.
+
+The map includes previous/next *documented boundary-change* navigation, as
+well as a year slider and an exact date field.
+
 ## Recommended historical geography data contract
 
 Store each verified geometry change point (not 238 annual duplicates) with:
