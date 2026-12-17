@@ -65,6 +65,12 @@
       <label>Judge <input id="historyJudge" type="search" placeholder="Search name"></label>
     </div>
     <p id="historyStatus" aria-live="polite">Select History to load the FJC historical roster.</p>
+    <label for="historyYear">Judicial boundaries by year</label>
+    <input id="historyYear" type="range" min="1789" max="2026" value="1900" step="1" style="width:100%;max-width:800px;">
+    <p id="historicalGeoStatus" aria-live="polite">Choose a date to load judicial boundaries.</p>
+    <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
+    <p><small>Historical court lines are rendered only when backed by verified sources. Gray shapes are modern state outlines, not asserted historical boundaries.</small></p>
+    <h3>Judges serving on the selected date</h3>
     <div id="historyResults"></div>
     <p class="history-attribution">Data: <a href="https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export" target="_blank" rel="noopener noreferrer">Federal Judicial Center</a>. Historical service dates are distinct from nominations and confirmations.</p>
   </section>
@@ -104,5 +110,6 @@
 
   <script src="script.js"></script>
   <script defer src="historical.js"></script>
+  <script defer src="historical-geography.js"></script>
 </body>
 </html>
