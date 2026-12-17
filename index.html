@@ -22,6 +22,8 @@
       margin: 5px;
       cursor: pointer;
     }
+    #historicalMap .leaflet-interactive:focus { outline: none; }
+    #historicalMap .leaflet-interactive:focus-visible { stroke: #172e3b; stroke-width: 3.5; }
     #districtMap, #circuitMap, #scotusMap {
       height: clamp(320px, 55vh, 550px);
       width: min(900px, calc(100vw - 32px));
@@ -87,6 +89,7 @@
     <div id="historyCourtSelection" hidden aria-live="polite" style="margin:12px 0;padding:10px;border:1px solid #c7cbd1;border-radius:6px;">
       <span id="historyCourtSelectionText"></span>
       <button id="historyClearCourt" type="button" style="margin-left:12px;">Show all courts</button>
+      <div id="historyBoundaryDetails" class="history-attribution"></div>
     </div>
     <h3>Judges serving on the selected date</h3>
     <div id="historyResults"></div>
@@ -128,6 +131,6 @@
 
   <script src="script.js"></script>
   <script defer src="historical.js"></script>
-  <script defer src="historical-geography.js?v=2"></script>
+  <script defer src="historical-geography.js?v=3"></script>
 </body>
 </html>

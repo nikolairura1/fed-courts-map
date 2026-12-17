@@ -17,13 +17,13 @@ window.console={...console,error:(...args)=>{errors.push(args.join(" "));origina
 function makeShape(feature,opts){
   const handlers={};
   const shape={
-    feature,handlers,popup:null,
+    feature,handlers,popup:null,style:opts.style?.(feature),
     on:(event,cb)=>{handlers[event]=cb;return shape;},
     once:(event,cb)=>{handlers[event]=cb;return shape;},
     bindTooltip:()=>shape,
     bindPopup:(html)=>{shape.popup=html;return shape;},
     openPopup:()=>shape,
-    setStyle:()=>shape,
+    setStyle:style=>{shape.style={...shape.style,...style};return shape;},
     bringToFront:()=>shape
   };
   opts?.onEachFeature?.(feature,shape);
@@ -34,6 +34,7 @@ window.L={
   geoJSON:(data,opts)=>{
     const l={
       features:[],
+      eachLayer(cb){this.features.forEach(cb);return this;},
       clearLayers(){this.features=[];return this;},
       addData(g){
         const list=g.type==="FeatureCollection"?g.features:g.type==="Feature"?[g]:[];
@@ -116,7 +117,14 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   const la=layer.features.find(f=>f.feature.properties.name==="Western District of Louisiana");
   assert(la?.handlers.click,"Louisiana historical district isn't clickable");
   la.handlers.click();
-  assert(la.popup.includes("FJC judicial-service records"),"LA click did not populate historical judge roster");
+  assert.equal(la.popup,null,"Selection should not open a map popup");
+  assert.equal(la.style.weight,3.5,"Selected district should have highlighted boundaries");
+  assert(window.document.getElementById("historyBoundaryDetails").textContent.includes("FJC legislative source"),"Boundary notes missing below map");
+  const other=layer.features.find(f=>f.feature.properties.name==="Eastern District of Louisiana");
+  other.handlers.click();
+  assert.notEqual(la.style.weight,3.5,"Former district highlight was not reset");
+  assert.equal(other.style.weight,3.5,"New district not highlighted");
+  la.handlers.click();
   const selectedPanel=window.document.getElementById("historyCourtSelection");
   const historyResults=window.document.getElementById("historyResults");
   const historyStatus=window.document.getElementById("historyStatus");
@@ -129,6 +137,7 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   const beforeFiltered=historyStatus.textContent;
   window.document.getElementById("historyClearCourt").click();
   assert.equal(selectedPanel.hidden,true,"Clear court button did not clear map selection");
+  assert.notEqual(la.style.weight,3.5,"Clear court did not reset boundary highlight");
   assert.notEqual(historyStatus.textContent,beforeFiltered,"Clearing map selection didn't restore full roster");
   la.handlers.click();
   assert.equal(selectedPanel.hidden,false);
@@ -245,11 +254,12 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(names().includes("District of South Carolina")&&!names().includes("Eastern District of South Carolina"));
   await setDate("2026-01-01");
   assert(names().includes("Southern District of California"));
-  // Each geographic feature must have a clickable popup.
+  // Each geographic feature must have clickable boundary selection.
   const ca=layer.features.find(f=>f.feature.properties.name==="Northern District of California");
   assert(ca?.handlers.click,"CA district not clickable");
   ca.handlers.click();
-  assert(ca.popup.includes("FJC judicial-service records"),"CA popup lacks FJC roster");
+  assert.equal(ca.popup,null,"CA selection should not open a map popup");
+  assert.equal(ca.style.weight,3.5,"CA selection outline not highlighted");
   for(const year of ["1825-01-01","1839-01-01","1845-01-01","1855-01-01","1861-01-01","1890-01-01"]){
     await setDate(year);
     assert(!names().some(n=>n.includes("unresolved county boundaries")),"Unassigned county gap on "+year);
@@ -268,12 +278,14 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   const fifth=layer.features.find(f=>f.feature.properties.circuit==="Fifth Circuit");
   assert(fifth?.handlers.click,"Circuit not clickable");fifth.handlers.click();
   assert(historyStatus.textContent.includes("Fifth Circuit"),"Circuit did not select roster");
+  assert(layer.features.filter(f=>f.feature.properties.circuit==="Fifth Circuit").every(f=>f.style.weight===3.5),"Whole circuit should be highlighted");
+  assert(layer.features.filter(f=>f.feature.properties.circuit==="Eleventh Circuit").every(f=>f.style.weight!==3.5),"Unselected circuit should not be highlighted");
   assert(historyResults.textContent.includes("Fifth Circuit"),"Circuit roster missing");
   await setDate("1929-02-27");assert.equal(circuitOf("CO"),"Eighth Circuit");
   await setDate("1929-02-28");assert.equal(circuitOf("CO"),"Tenth Circuit");
   await setDate("1855-01-01");assert(names().includes("Western District of Arkansas — not in a circuit"),"District-level circuit exclusion missing");
   const excluded=layer.features.find(f=>f.feature.properties.name==="Western District of Arkansas — not in a circuit");
-  assert(excluded?.handlers.click,"Circuit exclusion must be clickable");excluded.handlers.click();assert(excluded.popup.includes("not a missing boundary"),"Circuit exclusion explanation missing");assert(historyStatus.textContent.includes("Western District of Arkansas"),"Circuit exclusion did not select district roster");
+  assert(excluded?.handlers.click,"Circuit exclusion must be clickable");excluded.handlers.click();assert(window.document.getElementById("historyBoundaryDetails").textContent.includes("not a missing boundary"),"Circuit exclusion explanation missing");assert(historyStatus.textContent.includes("Western District of Arkansas"),"Circuit exclusion did not select district roster");
   await setDate("1866-07-22");assert.equal(circuitOf("MI"),"Seventh Circuit");
   await setDate("1866-07-23");assert.equal(circuitOf("MI"),"Sixth Circuit");
   await setDate("1801-05-01");assert.equal(circuitOf("NW_TERR"),"Sixth Circuit");assert.equal(circuitOf("IN_TERR"),"Sixth Circuit");

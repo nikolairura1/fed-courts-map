@@ -18,13 +18,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if(!panel||!tab||!date||!slider||!status||!box||!window.L||!window.topojson)return;
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
-  const layer=L.geoJSON(null,{style:feature=>({
+  const styleCourt=feature=>({
     color:feature.properties.circuit?"#4a5058":feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
     weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?1.2:0.7,
     fillColor:feature.properties.circuit?palette[feature.properties.circuit]||"#77a6a0":feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":feature.properties.quality==="partial-legal"?"#e7c78a":"#c8cdd0",
     fillOpacity:feature.properties.quality==="circuit-excluded"?.93:feature.properties.quality==="territorial-context"?.10:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
     dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?"3 2":null
-  }),onEachFeature:(f,l)=>{
+  });
+  const layer=L.geoJSON(null,{style:styleCourt,onEachFeature:(f,l)=>{
     l.bindTooltip(f.properties.name,{sticky:true});
     if(f.properties.quality!=="territorial-context")l.on("click",()=>showCourt(f.properties,l));
   }}).addTo(map);
@@ -355,22 +356,33 @@ document.addEventListener("DOMContentLoaded", () => {
         ? {kind:"court",court:p.roster_court||p.court,label:p.name}
         : {kind:"state",state:stateNames[p.state]||p.state,label:stateNames[p.state]||p.name}
     }));
-    shape.setStyle({weight:3});
-    const current=courtJudges(p).sort((a,b)=>a.name.localeCompare(b.name));
-    let html="<strong>"+escape(p.name)+"</strong><p>"+escape(p.geometry_note||"")+"</p>";
+    clearHighlight();
+    layer.eachLayer(candidate=>{
+      const prop=candidate.feature.properties;
+      if(candidate===shape||(p.circuit&&prop.circuit===p.circuit)){
+        candidate.setStyle({color:"#172e3b",weight:3.5,dashArray:null});
+        highlighted.push(candidate);
+      }
+    });
+    shape.closeTooltip?.();
+    const details=document.getElementById("historyBoundaryDetails");
+    let html="<p>"+escape(p.geometry_note||"")+"</p>";
     const war=selectedDate()>="1860-12-20"&&selectedDate()<="1865-12-31";
     if(war&&["AL","AR","FL","GA","LA","MS","NC","SC","TN","TX","VA"].includes(p.state))html+='<p><strong>Civil War:</strong> This shows U.S. statutory jurisdiction, not actual wartime operations. Federal courts in Confederate-controlled territory generally could not hold sessions; there were exceptions. <a href="https://www.fjc.gov/history/public-speaking-resources/judiciary-during-us-civil-war" target="_blank" rel="noopener noreferrer">FJC wartime history</a>.</p>';
     if(p.source)html+='<p><a href="'+escape(p.source)+'" target="_blank" rel="noopener noreferrer">FJC legislative source</a></p>';
-    html+="<p><strong>"+current.length+" FJC judicial-service records</strong> on "+escape(selectedDate())+"</p>";
-    if(!current.length)html+=p.circuit?"<p>No dedicated FJC circuit or appellate judge appointment on this date. Before 1869, most circuit courts were staffed by Supreme Court justices and district judges riding circuit.</p>":"<p>No recorded judge found, or this court cannot yet be matched to a geographic jurisdiction.</p>";
-    else{
-      html+="<ul>"+current.slice(0,35).map(j=>'<li><a target="_blank" rel="noopener" href="https://www.fjc.gov/node/'+
-        encodeURIComponent(j.nid)+'">'+escape(j.name)+'</a>'+(j.senior&&j.senior<=selectedDate()?" (senior)":"")+"</li>").join("")+"</ul>";
-      if(current.length>35)html+="<p>Showing first 35 judges.</p>";
-    }
-    shape.bindPopup(html,{maxWidth:400,maxHeight:360}).openPopup();
-    shape.once("popupclose",()=>shape.setStyle({weight:p.quality==="verified-legal"?1.5:.7}));
+    if(p.circuit&&!courtJudges(p).length)html+="<p>No dedicated FJC circuit or appellate judge appointment on this date. Before 1869, most circuit courts were staffed by Supreme Court justices and district judges riding circuit.</p>";
+    if(details)details.innerHTML=html;
   }
+  const highlighted=[];
+  function clearHighlight(){
+    for(const shape of highlighted)shape.setStyle(styleCourt(shape.feature));
+    highlighted.length=0;
+    const details=document.getElementById("historyBoundaryDetails");
+    if(details)details.innerHTML="";
+  }
+  window.addEventListener("fjc-clear-historical-court",clearHighlight);
+  window.addEventListener("fjc-history-date-redraw",clearHighlight);
+
   async function fetchJSON(path){
     const response=await fetch(path);
     if(!response.ok)throw Error(path+": "+response.status);
