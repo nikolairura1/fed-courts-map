@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const historyTab=document.getElementById('historyTab');
   const historyPanel=document.getElementById('historyPanel');
   const dateInput=document.getElementById('historyDate');
+  const mapLayer=document.getElementById('historyLayer');
+  if(mapLayer && new URL(window.location.href).searchParams.get('layer')==='circuits')mapLayer.value='circuits';
   const courtInput=document.getElementById('historyCourt');
   const nameInput=document.getElementById('historyJudge');
   const results=document.getElementById('historyResults');
@@ -22,8 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function saveHistoryUrl(active){
     try{
       const url=new URL(window.location.href);
-      if(active){url.searchParams.set('view','history');url.searchParams.set('date',dateInput.value);}
-      else{url.searchParams.delete('view');url.searchParams.delete('date');}
+      if(active){url.searchParams.set('view','history');url.searchParams.set('date',dateInput.value);if(mapLayer?.value==='circuits')url.searchParams.set('layer','circuits');else url.searchParams.delete('layer');}
+      else{url.searchParams.delete('view');url.searchParams.delete('date');url.searchParams.delete('layer');}
       window.history.replaceState(null,'',url.toString());
     }catch(e){console.warn('Unable to update history URL:',e);}
   }
@@ -31,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const url=new URL(window.location.href);
     url.searchParams.set('view','history');
     url.searchParams.set('date',dateInput.value);
+    if(mapLayer?.value==='circuits')url.searchParams.set('layer','circuits');else url.searchParams.delete('layer');
     if(navigator.clipboard?.writeText){
       try{await navigator.clipboard.writeText(url.toString());copyLink.textContent='Link copied';}
       catch(e){copyLink.textContent='Copy the page URL from the address bar';}
@@ -53,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         (selectedCourt.kind==='court' &&
          (j.court.toLowerCase()===selectedCourt.court.toLowerCase() ||
           j.court.toLowerCase()==='u.s. district court for the '+selectedCourt.court.toLowerCase())) ||
+        (selectedCourt.kind==='circuit' && (j.court_type.includes('Circuit')||j.court_type==='U.S. Court of Appeals') && (j.court.endsWith(' for the '+selectedCourt.court)||(selectedCourt.court==='California Circuit'&&j.court==='U.S. Circuit Court for the Districts of California'))) ||
         (selectedCourt.kind==='state' && j.court_type==='U.S. District Court' &&
          j.court.toLowerCase().endsWith(' of '+selectedCourt.state.toLowerCase()))));
     list.sort((a,b)=>a.court.localeCompare(b.court)||a.name.localeCompare(b.name));
@@ -100,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedCourt={kind:detail.kind,court:detail.court||'',state:detail.state||'',label:detail.label};
     if(courtSelection) courtSelection.hidden=false;
     if(courtSelectionText) courtSelectionText.textContent=
-      (detail.kind==='state'?'Statewide historical roster: ':'Selected judicial district: ')+detail.label;
+      (detail.kind==='state'?'Statewide historical roster: ':detail.kind==='circuit'?'Selected judicial circuit: ':'Selected judicial district: ')+detail.label;
     // The map determines exact court identity; clear free-text filters to avoid an apparent empty result.
     courtInput.value='';
     nameInput.value='';
@@ -129,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   for(const id of ['districtTab','circuitTab','scotusTab'])
     document.getElementById(id)?.addEventListener('click',()=>{historyPanel.hidden=true;saveHistoryUrl(false);});
+  mapLayer?.addEventListener('change',()=>saveHistoryUrl(!historyPanel.hidden));
   [dateInput,courtInput,nameInput].forEach(input=>input.addEventListener('input',render));
   dateInput.addEventListener('input',()=>{if(!historyPanel.hidden)saveHistoryUrl(true);});
   if(urlView==='history')setTimeout(()=>historyTab.click(),0);

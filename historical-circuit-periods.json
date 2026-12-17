@@ -1,0 +1,2074 @@
+{
+  "source": "https://www.fjc.gov/history/administration/federal-judicial-circuits",
+  "notice": "State-level statutory circuit membership. Excludes non-geographic Federal Circuit and Canal Zone map geometry; territory appeals without formal statutory assignment are not included. 1802 changes use July 1 effective date, 1863 Wisconsin change uses February 9 per FJC Wisconsin history.",
+  "snapshots": [
+    {
+      "date": "1789-09-24",
+      "circuits": {
+        "Eastern Circuit": [
+          "CT",
+          "MA",
+          "NH",
+          "NY"
+        ],
+        "Middle Circuit": [
+          "DE",
+          "MD",
+          "NJ",
+          "PA",
+          "VA"
+        ],
+        "Southern Circuit": [
+          "GA",
+          "SC"
+        ]
+      }
+    },
+    {
+      "date": "1790-06-04",
+      "circuits": {
+        "Eastern Circuit": [
+          "CT",
+          "MA",
+          "NH",
+          "NY"
+        ],
+        "Middle Circuit": [
+          "DE",
+          "MD",
+          "NJ",
+          "PA",
+          "VA"
+        ],
+        "Southern Circuit": [
+          "GA",
+          "NC",
+          "SC"
+        ]
+      }
+    },
+    {
+      "date": "1790-06-23",
+      "circuits": {
+        "Eastern Circuit": [
+          "CT",
+          "MA",
+          "NH",
+          "NY",
+          "RI"
+        ],
+        "Middle Circuit": [
+          "DE",
+          "MD",
+          "NJ",
+          "PA",
+          "VA"
+        ],
+        "Southern Circuit": [
+          "GA",
+          "NC",
+          "SC"
+        ]
+      }
+    },
+    {
+      "date": "1791-03-02",
+      "circuits": {
+        "Eastern Circuit": [
+          "CT",
+          "MA",
+          "NH",
+          "NY",
+          "RI",
+          "VT"
+        ],
+        "Middle Circuit": [
+          "DE",
+          "MD",
+          "NJ",
+          "PA",
+          "VA"
+        ],
+        "Southern Circuit": [
+          "GA",
+          "NC",
+          "SC"
+        ]
+      }
+    },
+    {
+      "date": "1801-02-13",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "VA"
+        ],
+        "Fifth Circuit": [
+          "GA",
+          "NC",
+          "SC"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "TN",
+          "NW_TERR",
+          "IN_TERR"
+        ]
+      }
+    },
+    {
+      "date": "1802-07-01",
+      "circuits": {
+        "First Circuit": [
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD"
+        ],
+        "Fifth Circuit": [
+          "NC",
+          "VA"
+        ],
+        "Sixth Circuit": [
+          "GA",
+          "SC"
+        ]
+      }
+    },
+    {
+      "date": "1807-02-24",
+      "circuits": {
+        "First Circuit": [
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD"
+        ],
+        "Fifth Circuit": [
+          "NC",
+          "VA"
+        ],
+        "Sixth Circuit": [
+          "GA",
+          "SC"
+        ],
+        "Seventh Circuit": [
+          "KY",
+          "OH",
+          "TN"
+        ]
+      }
+    },
+    {
+      "date": "1820-03-30",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD"
+        ],
+        "Fifth Circuit": [
+          "NC",
+          "VA"
+        ],
+        "Sixth Circuit": [
+          "GA",
+          "SC"
+        ],
+        "Seventh Circuit": [
+          "KY",
+          "OH",
+          "TN"
+        ]
+      }
+    },
+    {
+      "date": "1837-03-03",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD"
+        ],
+        "Fifth Circuit": [
+          "NC",
+          "VA"
+        ],
+        "Sixth Circuit": [
+          "GA",
+          "SC"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "KY",
+          "MO",
+          "TN"
+        ],
+        "Ninth Circuit": [
+          "AL",
+          "AR",
+          "LA",
+          "MS"
+        ]
+      }
+    },
+    {
+      "date": "1842-08-16",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "VA"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "LA"
+        ],
+        "Sixth Circuit": [
+          "GA",
+          "NC",
+          "SC"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "KY",
+          "MO",
+          "TN"
+        ],
+        "Ninth Circuit": [
+          "AR",
+          "MS"
+        ]
+      }
+    },
+    {
+      "date": "1855-03-02",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "VA"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "LA"
+        ],
+        "Sixth Circuit": [
+          "GA",
+          "NC",
+          "SC"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "KY",
+          "MO",
+          "TN"
+        ],
+        "Ninth Circuit": [
+          "AR",
+          "MS"
+        ],
+        "California Circuit": [
+          "CA"
+        ]
+      }
+    },
+    {
+      "date": "1862-07-15",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "NC",
+          "VA"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "MS",
+          "SC"
+        ],
+        "Sixth Circuit": [
+          "AR",
+          "KY",
+          "LA",
+          "TN",
+          "TX"
+        ],
+        "Seventh Circuit": [
+          "IN",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "IL",
+          "MI",
+          "WI"
+        ],
+        "Ninth Circuit": [
+          "IA",
+          "KS",
+          "MN",
+          "MO"
+        ],
+        "California Circuit": [
+          "CA"
+        ]
+      }
+    },
+    {
+      "date": "1863-01-28",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "NC",
+          "VA"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "MS",
+          "SC"
+        ],
+        "Sixth Circuit": [
+          "AR",
+          "KY",
+          "LA",
+          "TN",
+          "TX"
+        ],
+        "Seventh Circuit": [
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Ninth Circuit": [
+          "IA",
+          "KS",
+          "MN",
+          "MO"
+        ],
+        "California Circuit": [
+          "CA"
+        ]
+      }
+    },
+    {
+      "date": "1863-02-09",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "NC",
+          "VA"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "MS",
+          "SC"
+        ],
+        "Sixth Circuit": [
+          "AR",
+          "KY",
+          "LA",
+          "TN",
+          "TX"
+        ],
+        "Seventh Circuit": [
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "IL",
+          "IN"
+        ],
+        "Ninth Circuit": [
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "WI"
+        ],
+        "California Circuit": [
+          "CA"
+        ]
+      }
+    },
+    {
+      "date": "1863-03-03",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "NC",
+          "VA"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "MS",
+          "SC"
+        ],
+        "Sixth Circuit": [
+          "AR",
+          "KY",
+          "LA",
+          "TN",
+          "TX"
+        ],
+        "Seventh Circuit": [
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "IL",
+          "IN"
+        ],
+        "Ninth Circuit": [
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "WI"
+        ],
+        "Tenth Circuit": [
+          "CA",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1864-06-11",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "NC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "MS",
+          "SC"
+        ],
+        "Sixth Circuit": [
+          "AR",
+          "KY",
+          "LA",
+          "TN",
+          "TX"
+        ],
+        "Seventh Circuit": [
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "IL",
+          "IN"
+        ],
+        "Ninth Circuit": [
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "WI"
+        ],
+        "Tenth Circuit": [
+          "CA",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1865-02-27",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "DE",
+          "MD",
+          "NC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "MS",
+          "SC"
+        ],
+        "Sixth Circuit": [
+          "AR",
+          "KY",
+          "LA",
+          "TN",
+          "TX"
+        ],
+        "Seventh Circuit": [
+          "MI",
+          "OH"
+        ],
+        "Eighth Circuit": [
+          "IL",
+          "IN"
+        ],
+        "Ninth Circuit": [
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "WI"
+        ],
+        "Tenth Circuit": [
+          "CA",
+          "NV",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1866-07-23",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "IA",
+          "KS",
+          "MN",
+          "MO"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "NV",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1867-03-25",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "NV",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1876-08-01",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "NV",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1889-11-02",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "NV",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1889-11-08",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "MT",
+          "NV",
+          "OR"
+        ]
+      }
+    },
+    {
+      "date": "1889-11-11",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1890-07-03",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1890-07-10",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD",
+          "WY"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1896-01-04",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD",
+          "UT",
+          "WY"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1907-11-16",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "OK",
+          "SD",
+          "UT",
+          "WY"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1911-03-03",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "OK",
+          "SD",
+          "UT",
+          "WY"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "HI",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1912-01-06",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "NM",
+          "ND",
+          "OK",
+          "SD",
+          "UT",
+          "WY"
+        ],
+        "Ninth Circuit": [
+          "CA",
+          "HI",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1912-02-14",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "NM",
+          "ND",
+          "OK",
+          "SD",
+          "UT",
+          "WY"
+        ],
+        "Ninth Circuit": [
+          "AZ",
+          "CA",
+          "HI",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1915-01-28",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "PR",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "MO",
+          "NE",
+          "NM",
+          "ND",
+          "OK",
+          "SD",
+          "UT",
+          "WY"
+        ],
+        "Ninth Circuit": [
+          "AZ",
+          "CA",
+          "HI",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ]
+      }
+    },
+    {
+      "date": "1929-02-28",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "PR",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "IA",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "AZ",
+          "CA",
+          "HI",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ],
+        "Tenth Circuit": [
+          "CO",
+          "KS",
+          "NM",
+          "OK",
+          "UT",
+          "WY"
+        ]
+      }
+    },
+    {
+      "date": "1948-06-25",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "PR",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA",
+          "VI"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "IA",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "AK",
+          "AZ",
+          "CA",
+          "HI",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ],
+        "Tenth Circuit": [
+          "CO",
+          "KS",
+          "NM",
+          "OK",
+          "UT",
+          "WY"
+        ],
+        "District of Columbia Circuit": [
+          "DC"
+        ]
+      }
+    },
+    {
+      "date": "1951-10-31",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "PR",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA",
+          "VI"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "IA",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "AK",
+          "AZ",
+          "CA",
+          "GU",
+          "HI",
+          "ID",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ],
+        "Tenth Circuit": [
+          "CO",
+          "KS",
+          "NM",
+          "OK",
+          "UT",
+          "WY"
+        ],
+        "District of Columbia Circuit": [
+          "DC"
+        ]
+      }
+    },
+    {
+      "date": "1977-11-08",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "PR",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA",
+          "VI"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "AL",
+          "FL",
+          "GA",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "IA",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "AK",
+          "AZ",
+          "CA",
+          "GU",
+          "HI",
+          "ID",
+          "MP",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ],
+        "Tenth Circuit": [
+          "CO",
+          "KS",
+          "NM",
+          "OK",
+          "UT",
+          "WY"
+        ],
+        "District of Columbia Circuit": [
+          "DC"
+        ]
+      }
+    },
+    {
+      "date": "1981-10-01",
+      "circuits": {
+        "First Circuit": [
+          "ME",
+          "MA",
+          "NH",
+          "PR",
+          "RI"
+        ],
+        "Second Circuit": [
+          "CT",
+          "NY",
+          "VT"
+        ],
+        "Third Circuit": [
+          "DE",
+          "NJ",
+          "PA",
+          "VI"
+        ],
+        "Fourth Circuit": [
+          "MD",
+          "NC",
+          "SC",
+          "VA",
+          "WV"
+        ],
+        "Fifth Circuit": [
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "Sixth Circuit": [
+          "KY",
+          "MI",
+          "OH",
+          "TN"
+        ],
+        "Seventh Circuit": [
+          "IL",
+          "IN",
+          "WI"
+        ],
+        "Eighth Circuit": [
+          "AR",
+          "IA",
+          "MN",
+          "MO",
+          "NE",
+          "ND",
+          "SD"
+        ],
+        "Ninth Circuit": [
+          "AK",
+          "AZ",
+          "CA",
+          "GU",
+          "HI",
+          "ID",
+          "MP",
+          "MT",
+          "NV",
+          "OR",
+          "WA"
+        ],
+        "Tenth Circuit": [
+          "CO",
+          "KS",
+          "NM",
+          "OK",
+          "UT",
+          "WY"
+        ],
+        "District of Columbia Circuit": [
+          "DC"
+        ],
+        "Eleventh Circuit": [
+          "AL",
+          "FL",
+          "GA"
+        ]
+      }
+    }
+  ]
+}

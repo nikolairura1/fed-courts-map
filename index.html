@@ -58,7 +58,7 @@
   <div id="scotusMap" style="display:none"></div>
   <section id="historyPanel" hidden aria-label="Historical federal judges" style="max-width:900px;width:calc(100% - 32px);margin:0 auto;">
     <h2>Historical federal judiciary</h2>
-    <p>Explore who served on the federal bench on a selected date. Click a historical district to see its FJC judicial roster and boundary source.</p>
+    <p>Explore who served on the federal bench on a selected date. Click a historical district or circuit to see its FJC judicial roster and boundary source.</p>
     <div class="history-filters">
       <label>Service date <input id="historyDate" type="date" min="1789-09-24" max="2026-12-17" value="1900-01-01"></label>
       <button id="historyCopyLink" type="button" style="align-self:flex-end;">Copy link to this date</button>
@@ -66,7 +66,8 @@
       <label>Judge <input id="historyJudge" type="search" placeholder="Search name"></label>
     </div>
     <p id="historyStatus" aria-live="polite">Select History to load the FJC historical roster.</p>
-    <label for="historyYear">Judicial boundaries by year</label>
+    <label for="historyLayer">Map layer </label><select id="historyLayer"><option value="districts">District courts</option><option value="circuits">Judicial circuits</option></select>
+    <label for="historyYear" style="display:block;margin-top:10px;">Judicial boundaries by year</label>
     <input id="historyYear" type="range" min="1789" max="2026" value="1900" step="1" style="width:100%;max-width:800px;">
     <div class="history-boundary-nav" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;">
       <button id="historyPrevChange" type="button" title="Jump to preceding verified boundary change">Previous boundary change</button>
@@ -75,12 +76,12 @@
     </div>
     <p id="historicalGeoStatus" aria-live="polite">Choose a date to load judicial boundaries.</p>
     <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
-    <p class="history-attribution" style="line-height:1.9;">
+    <p data-district-legend class="history-attribution" style="line-height:1.9;">
       <span style="background:#77a6a0;padding:4px 8px;border:1px solid #31584c;">FJC statutory divisions</span>
       <span style="background:#aed5da;padding:4px 8px;border:1px dashed #407b87;">FJC directory-supported statewide courts</span>
       <span style="background:#c8cdd0;padding:4px 8px;border:1px dashed #777;">Modern reference only</span>
     </p>
-    <p><small>Teal: documented statutory districts. Light teal: directory-supported statewide courts. Amber: partial reconstruction. Gray: unresolved boundaries or reference-only shapes. Historical county and state shapes are from the Newberry Atlas (through 2000); later county reconstructions use modern outlines. Inferred county assignments are amber.</small></p>
+    <p data-district-legend><small>Teal: documented statutory districts. Light teal: directory-supported statewide courts. Amber: partial reconstruction. Gray: unresolved boundaries or reference-only shapes. Historical county and state shapes are from the Newberry Atlas (through 2000); later county reconstructions use modern outlines. Inferred county assignments are amber.</small></p>
     <div id="historyCourtSelection" hidden aria-live="polite" style="margin:12px 0;padding:10px;border:1px solid #c7cbd1;border-radius:6px;">
       <span id="historyCourtSelectionText"></span>
       <button id="historyClearCourt" type="button" style="margin-left:12px;">Show all courts</button>

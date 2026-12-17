@@ -12,13 +12,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const previousChange=document.getElementById("historyPrevChange");
   const nextChange=document.getElementById("historyNextChange");
   const changeCount=document.getElementById("historyChangeCount");
+  const layerSelect=document.getElementById("historyLayer");
+  const circuitMode=()=>layerSelect?.value==="circuits";
+  const palette={"Eastern Circuit":"#597ec2","Middle Circuit":"#cf8152","Southern Circuit":"#7f9952","First Circuit":"#7498c7","Second Circuit":"#9c73aa","Third Circuit":"#c39554","Fourth Circuit":"#67a58b","Fifth Circuit":"#bf6b6c","Sixth Circuit":"#8a91c3","Seventh Circuit":"#baa750","Eighth Circuit":"#73b2b7","Ninth Circuit":"#ae8f74","Tenth Circuit":"#83a568","Eleventh Circuit":"#d38caa","California Circuit":"#d4b96b","District of Columbia Circuit":"#7774a0"};
   if(!panel||!tab||!date||!slider||!status||!box||!window.L||!window.topojson)return;
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
   const layer=L.geoJSON(null,{style:feature=>({
-    color:feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
+    color:feature.properties.circuit?"#4a5058":feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
     weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?1.2:0.7,
-    fillColor:feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":feature.properties.quality==="partial-legal"?"#e7c78a":"#c8cdd0",
+    fillColor:feature.properties.circuit?palette[feature.properties.circuit]||"#77a6a0":feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":feature.properties.quality==="partial-legal"?"#e7c78a":"#c8cdd0",
     fillOpacity:feature.properties.quality==="territorial-context"?.10:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
     dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?"3 2":null
   }),onEachFeature:(f,l)=>{
@@ -42,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     PR:"Puerto Rico",GU:"Guam",VI:"Virgin Islands",MP:"Northern Mariana Islands"
   };
   const admission={"DE":"1787-12-07","PA":"1787-12-12","NJ":"1787-12-18","GA":"1788-01-02","CT":"1788-01-09","MA":"1788-02-06","MD":"1788-04-28","SC":"1788-05-23","NH":"1788-06-21","VA":"1788-06-25","NY":"1788-07-26","NC":"1789-11-21","RI":"1790-05-29","VT":"1791-03-04","KY":"1792-06-01","TN":"1796-06-01","OH":"1803-03-01","LA":"1812-04-30","IN":"1816-12-11","MS":"1817-12-10","IL":"1818-12-03","AL":"1819-12-14","ME":"1820-03-15","MO":"1821-08-10","AR":"1836-06-15","MI":"1837-01-26","FL":"1845-03-03","TX":"1845-12-29","IA":"1846-12-28","WI":"1848-05-29","CA":"1850-09-09","MN":"1858-05-11","OR":"1859-02-14","KS":"1861-01-29","WV":"1863-06-20","NV":"1864-10-31","NE":"1867-03-01","CO":"1876-08-01","ND":"1889-11-02","SD":"1889-11-02","MT":"1889-11-08","WA":"1889-11-11","ID":"1890-07-03","WY":"1890-07-10","UT":"1896-01-04","OK":"1907-11-16","NM":"1912-01-06","AZ":"1912-02-14","AK":"1959-01-03","HI":"1959-08-21"};
-  let topology=null,stateAtlas=null,periods=[],manifest=null,countyLookup={},visible=false,loadPromise=null,requestNumber=0;
+  let topology=null,stateAtlas=null,circuitHistory=null,periods=[],manifest=null,countyLookup={},visible=false,loadPromise=null,requestNumber=0;
   let statePolygons=new Map();
   const countyAtlases=new Map(), countyRequests=new Map();
   const atlasDate=d=>Number(d.replace(/-/g,''));
@@ -250,11 +253,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     return {type:"FeatureCollection",features:[...modern,...[...replacements.values()].flat()]};
   }
+  function circuitFeatures(d){
+    const snapshot=circuitHistory?.snapshots?.filter(p=>p.date<=d).at(-1);
+    if(!snapshot)return null;
+    const source=circuitHistory.source,byState=new Map();
+    for(const [name,states] of Object.entries(snapshot.circuits))for(const st of states)byState.set(st,name);
+    const shapes=territoryFeatures(d).filter(f=>!(byState.has("NW_TERR")&&f.properties.name==="Northwest Territory")&&!(byState.has("IN_TERR")&&f.properties.name==="Indiana Territory")&&!(byState.has("HI")&&f.properties.name==="Hawaii Territory")&&!(byState.has("AK")&&f.properties.name==="Alaska Territory"));
+    const make=(geom,name,st,region)=>feature(geom,name+" — "+region,"verified-legal",{
+      circuit:name,state:st,source,geometry_note:"Statutory geographic circuit membership on "+d+". State/territory-level reconstruction; individual district exclusions and appeals from nonmember territories are not represented. Before 1869 most circuit courts had no dedicated circuit judges."
+    });
+    for(const [st,label] of Object.entries(stateNames)){
+      const name=byState.get(st),beforeState=admission[st]&&d<admission[st];
+      if(!name&&beforeState&&!observedPeriod(st,d))continue;
+      if(!name&&["DC","PR","GU","VI","MP"].includes(st)&&!observedPeriod(st,d))continue;
+      if(st==="WV"&&beforeState)continue;
+      if(st==="DC"&&d<"1801-02-13")continue;
+      if(st==="ME"&&beforeState&&!name&&!observedPeriod(st,d))continue;
+      // Historical parent states must not absorb distinct judicial districts.
+      let geom=null;
+      if((st==="VA"||st==="MD")&&d>="1801-02-13"&&d<"1802-07-01"){
+        const a=datedCounties(st,d),p=observedPeriod(st,d),idx=p?.groups.findIndex(g=>g.label==="District of Potomac");
+        if(a&&idx>=0)geom=topojson.merge(a.t,a.g.filter(g=>Math.abs(g.properties.a[p.start]||0)!==idx+1));
+      }
+      if(!geom&&((st==="VA"&&d<"1863-06-20")||((st==="MA"||st==="ME")&&d<"1820-03-15")||st==="DC"))geom=datedExterior(st,d);
+      if(!geom&&name&&beforeState){
+        const territory=atlasAt(d).find(x=>x.properties.ABBR_NAME===st+" Terr");
+        if(territory)geom=topojson.feature(stateAtlas,territory).geometry;
+      }
+      geom=geom||atlasState(st,d)||stateGeometry(st);
+      if(!geom)continue;
+      shapes.push(name?make(geom,name,st,label):feature(geom,label+" — not in a statutory circuit","territorial-context",{state:st,geometry_note:"No formal circuit membership at the selected date."}));
+    }
+    for(const [key,abbr] of [["NW_TERR","NW Terr"],["IN_TERR","IN Terr"]]){
+      const name=byState.get(key),t=atlasAt(d).find(x=>x.properties.ABBR_NAME===abbr);
+      if(name&&t)shapes.push(make(topojson.feature(stateAtlas,t).geometry,name,key,t.properties.FULL_NAME));
+    }
+    return {type:"FeatureCollection",features:shapes};
+  }
+  function isCircuitJudge(j,name){
+    return (j.court_type.includes("Circuit")||j.court_type==="U.S. Court of Appeals")&&
+      (j.court.endsWith(" for the "+name)||(name==="California Circuit"&&j.court==="U.S. Circuit Court for the Districts of California"));
+  }
   function courtJudges(prop){
     const people=window.fjcHistoricalRecords||[];
     const d=selectedDate();
     return people.filter(j=>{
-      if(j.court_type!=="U.S. District Court"||j.start>d||(j.end&&d>=j.end))return false;
+      if(j.start>d||(j.end&&d>=j.end))return false;
+      if(prop.circuit)return isCircuitJudge(j,prop.circuit);
+      if(j.court_type!=="U.S. District Court")return false;
       if(prop.map_ref)return j.map_ref===prop.map_ref;
       if(prop.code!=null)return j.map_ref==="district:"+prop.code;
       if(prop.court){
@@ -270,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Same selection flow as the Congressional Map: map click updates roster.
     const explicitCourt=p.quality!=="modern-reference" && p.quality!=="unverified" && Boolean(p.court);
     window.dispatchEvent(new CustomEvent("fjc-select-historical-court",{
-      detail:explicitCourt
+      detail:p.circuit?{kind:"circuit",court:p.circuit,label:p.circuit}:explicitCourt
         ? {kind:"court",court:p.roster_court||p.court,label:p.name}
         : {kind:"state",state:stateNames[p.state]||p.state,label:stateNames[p.state]||p.name}
     }));
@@ -279,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let html="<strong>"+escape(p.name)+"</strong><p>"+escape(p.geometry_note||"")+"</p>";
     if(p.source)html+='<p><a href="'+escape(p.source)+'" target="_blank" rel="noopener noreferrer">FJC legislative source</a></p>';
     html+="<p><strong>"+current.length+" FJC judicial-service records</strong> on "+escape(selectedDate())+"</p>";
-    if(!current.length)html+="<p>No recorded judge found, or this court cannot yet be matched to a geographic jurisdiction.</p>";
+    if(!current.length)html+=p.circuit?"<p>No dedicated FJC circuit or appellate judge appointment on this date. Before 1869, most circuit courts were staffed by Supreme Court justices and district judges riding circuit.</p>":"<p>No recorded judge found, or this court cannot yet be matched to a geographic jurisdiction.</p>";
     else{
       html+="<ul>"+current.slice(0,35).map(j=>'<li><a target="_blank" rel="noopener" href="https://www.fjc.gov/node/'+
         encodeURIComponent(j.nid)+'">'+escape(j.name)+'</a>'+(j.senior&&j.senior<=selectedDate()?" (senior)":"")+"</li>").join("")+"</ul>";
@@ -294,16 +340,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return response.json();
   }
   async function load(){
-    if(topology)return;
     if(loadPromise)return loadPromise;
+    if(topology)return;
     loadPromise=(async()=>{
-      const [topo,legislative,countyFile]=await Promise.all([
-        fetchJSON("us.json"),fetchJSON("historical-boundary-periods.json"),fetchJSON("historical-county-names.json")
+      const [topo,legislative,countyFile,circuits]=await Promise.all([
+        fetchJSON("us.json"),fetchJSON("historical-boundary-periods.json"),fetchJSON("historical-county-names.json"),fetchJSON("historical-circuit-periods.json").catch(()=>null)
       ]);
       if(topo.type!=="Topology"||!topo.objects?.districts)throw Error("No district topology");
       if(!Array.isArray(legislative.periods))throw Error("No FJC periods");
       topology=topo;
       periods=legislative.periods;
+      circuitHistory=circuits;
       countyLookup=countyFile.names || {};
       // The Atlas is independently sourced and only supplies exterior state/territory geometry.
       try{
@@ -319,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try{await loadPromise;}finally{loadPromise=null;}
   }
   function datesOfChanges(){
-    return [...new Set(periods.map(p=>p.start).filter(x=>x>="1789-01-01"&&x<="2026-12-17"))].sort();
+    return [...new Set((circuitMode()?(circuitHistory?.snapshots||[]).map(p=>p.date):periods.map(p=>p.start)).filter(x=>x>="1789-01-01"&&x<="2026-12-17"))].sort();
   }
   function updateChangeNavigation(){
     const dates=datesOfChanges(),d=selectedDate();
@@ -342,13 +389,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const d=selectedDate();
     slider.value=String(Number(d.slice(0,4)));
     updateChangeNavigation();
-    if(!topology){status.textContent="Loading court boundaries…";try{await load();}catch(e){
+    if(!topology||loadPromise){status.textContent="Loading court boundaries…";try{await load();}catch(e){
       status.textContent="Historical court geometry could not load; the roster remains available.";
       console.error(e);return;
     }}
     let data=null;
     let explanation="";
-    if(manifest){
+    if(manifest&&!circuitMode()){
       const year=Number(d.slice(0,4));
       const item=manifest.years.find(v=>v.year===year);
       if(item){
@@ -366,7 +413,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!data){
       await prepareCountyAtlases(d);
       if(generation!==requestNumber)return;
-      if(d>="2001-01-01"){
+      if(circuitMode()&&circuitHistory){
+        data=circuitFeatures(d);
+        explanation="Colors identify statutory circuits; gray areas are not members or are territorial context. Click a circuit area to filter its FJC circuit/appellate service records. Historical state-level geometry does not represent every district exception.";
+      }else if(d>="2001-01-01"){
         data=presentFeatures(d);
         explanation="Teal: FJC county reconstructions; light teal: directory-supported statewide districts; amber: partial county crosswalks; gray: unverified geometry or modern reference.";
       }else{
@@ -375,6 +425,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     if(generation!==requestNumber)return;
+    if(!data)data={type:'FeatureCollection',features:[]};
+    const legends=document.querySelectorAll('[data-district-legend]');
+    for(const legend of legends)legend.hidden=circuitMode();
     updateChangeNavigation();
     // A new year may change the legal court itself; don't leave the prior map
     // selection silently applied to a different geographic district.
@@ -384,7 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const backedStates=new Set(data.features.filter(f=>["verified-legal","directory-inferred","partial-legal"].includes(f.properties?.quality)).map(f=>f.properties.state));
     const historicCount=data.features.filter(f=>f.properties.historical_counties&&f.properties.court).length;
     const unresolved=data.features.reduce((n,f)=>n+(f.properties.unresolved_count||0),0);
-    status.textContent=selectedDate()+" — "+explanation+" Source-backed states: "+backedStates.size+"."+(historicCount?" Dated county districts: "+historicCount+"; unresolved county areas: "+unresolved+".":"");
+    status.textContent=selectedDate()+" — "+explanation+(circuitMode()?" Circuits: "+new Set(data.features.map(f=>f.properties.circuit).filter(Boolean)).size+".":" Source-backed states: "+backedStates.size+".")+(historicCount?" Dated county districts: "+historicCount+"; unresolved county areas: "+unresolved+".":"");
     map.invalidateSize();
   }
   function onShow(){
@@ -402,5 +455,6 @@ document.addEventListener("DOMContentLoaded", () => {
     date.dispatchEvent(new Event("input",{bubbles:true}));
   });
   date.addEventListener("input",()=>{if(visible)updateMap();});
+  layerSelect?.addEventListener("change",()=>{if(visible)updateMap();});
   window.addEventListener("fjc-historical-records-ready",()=>{if(visible)updateMap();});
 });
