@@ -10,6 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (![historyTab,historyPanel,dateInput,courtInput,nameInput,results,status].every(Boolean)) return;
   const escape=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const courtSelection=document.getElementById('historyCourtSelection');
+  const courtSelectionText=document.getElementById('historyCourtSelectionText');
+  const clearCourt=document.getElementById('historyClearCourt');
+  let selectedCourt=null;
   let records=[];
   let loaded=false;
   let loading=null;
@@ -20,10 +24,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const name=nameInput.value.toLowerCase().trim();
     const list=records.filter(j=>j.start<=date && (!j.end||date<j.end) &&
       (!court||j.court.toLowerCase().includes(court)) &&
-      (!name||j.name.toLowerCase().includes(name)));
+      (!name||j.name.toLowerCase().includes(name)) &&
+      (!selectedCourt ||
+        (selectedCourt.kind==='court' && j.court.toLowerCase()===selectedCourt.court.toLowerCase()) ||
+        (selectedCourt.kind==='state' && j.court_type==='U.S. District Court' &&
+         j.court.toLowerCase().endsWith(' of '+selectedCourt.state.toLowerCase()))));
     list.sort((a,b)=>a.court.localeCompare(b.court)||a.name.localeCompare(b.name));
     status.textContent=list.length.toLocaleString()+' judicial appointments serving on '+date+
-      ' (including senior judges).';
+      (selectedCourt?' · '+selectedCourt.label:'')+' (including senior judges).';
     if(!list.length){results.innerHTML='<p>No FJC service records match these filters.</p>';return;}
     const shown=list.slice(0,250);
     let html='<table class="historical-roster"><thead><tr><th>Judge</th><th>Court</th><th>Service dates</th><th>Status</th><th>Appointed by</th></tr></thead><tbody>';
@@ -60,6 +68,24 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
     return loading;
   }
+  window.addEventListener('fjc-select-historical-court',event=>{
+    const detail=event.detail || {};
+    if(!detail.kind || !detail.label)return;
+    selectedCourt={kind:detail.kind,court:detail.court||'',state:detail.state||'',label:detail.label};
+    if(courtSelection) courtSelection.hidden=false;
+    if(courtSelectionText) courtSelectionText.textContent=
+      (detail.kind==='state'?'Statewide historical roster: ':'Selected judicial district: ')+detail.label;
+    // The map determines exact court identity; clear free-text filters to avoid an apparent empty result.
+    courtInput.value='';
+    nameInput.value='';
+    render();
+  });
+  clearCourt?.addEventListener('click',()=>{
+    selectedCourt=null;
+    if(courtSelection) courtSelection.hidden=true;
+    render();
+    window.dispatchEvent(new Event('fjc-clear-historical-court'));
+  });
   historyTab.addEventListener('click',()=>{
     for(const id of ['districtMap','circuitMap','scotusMap']){
       const el=document.getElementById(id);
