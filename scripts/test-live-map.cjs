@@ -73,6 +73,9 @@ window.eval(fs.readFileSync("script.js","utf8"));
   const search=window.fjcJudgeSearch, catalog=search.catalog(samples,{"99":profile},{"Barack Obama":"Democrat"});
   for(const q of ["Female","African American","Leo","Born in state of district","Army Reserve","Federal executive","SEC","Democrat","Barack Obama"]){assert(search.run(q,search.find(q,catalog),samples,{"99":profile},"2020-01-01").length===1,"Background search missing "+q);}
   assert.equal(search.run("Iraq War",search.find("Iraq War",catalog),samples,{"99":profile},"2020-01-01").length,0,"Do not infer wartime deployment");
+  const deployment={...samples[0],professional_career:["U.S. Marine Corps Reserve colonel, 1999-; Senior defense counsel, Iraq, 2004; Senior legal mentor to the Afghanistan National Army, Afghanistan, 2008-2009"]};
+  assert(search.run("Iraq War",search.find("Iraq War",catalog),[deployment],{}, "2020-01-01").length===1,"Explicit service in Iraq must be recognized");
+  assert(search.run("War in Afghanistan",search.find("War in Afghanistan",catalog),[deployment],{}, "2020-01-01").length===1,"Explicit Afghanistan posting must be recognized");
   assert.equal(alerts.length,0,"Browser alert: "+alerts.join("; "));
   assert.equal(errors.length,0,"Runtime error: "+errors.join("; "));
   console.log("PASS: current district and circuit click handlers, FJC data and nominee feed");

@@ -7,6 +7,8 @@ on:
       - 'scripts/test-boundary-data.cjs'
       - 'scripts/test-live-map.cjs'
       - 'script.js'
+      - 'judge-search.js'
+      - 'judge-backgrounds.json'
       - 'historical.js'
       - 'historical-geography.js'
       - 'historical-boundary-periods.json'
@@ -30,6 +32,7 @@ jobs:
       - name: Check script syntax
         run: |
           node --check script.js
+          node --check judge-search.js
           node --check historical.js
           node --check historical-geography.js
       - name: Validate every historical legal period and county assignment

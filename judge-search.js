@@ -37,14 +37,34 @@ for(const [label,aliases,re] of [
 ["Federal legislature",["congress","congressman","u.s. senator","government service"],/\b(?:U\.S\. (?:House of Representatives|Senate|Congress|senator|representative)|United States (?:Senate|House of Representatives))\b/i],
 ["State judiciary",["state judge","state court judge","government service"],/\b(?:judge|justice|chief judge|chief justice), [^,]*(?:state court|superior court|circuit court|supreme court|court of appeals|district court)\b/i],
 ["Academics / faculty",["professor","teaching","faculty","lecturer"],faculty]
-])add(label,aliases,(r,p,d)=>career(r,d).filter(x=>re.test(x)&&!(label==="State legislature"&&/U\.S\. (?:house|senate)|United States (?:house|senate)/i.test(x))&&!(label==="State judiciary"&&/U\.S\.|United States/i.test(x))),"Professions");
+])add(label,aliases,(r,p,d)=>career(r,d).filter(x=>re.test(x)&&!(label==="State legislature"&&/U\.S\. (?:house|senate)|United States (?:house|senate)/i.test(x))&&!(label==="State executive"&&/\b(?:candidate for|campaign for|fundraiser|field staff)\b/i.test(x))&&!(label==="State judiciary"&&/U\.S\.|United States/i.test(x))),"Professions");
 add("Military Service — All branches",["veterans","armed forces","military service"],(r,p,d)=>military(r,d),"Military");
 add("United States Military",["us armed forces","us military"],(r,p,d)=>military(r,d,us),"Military");
 add("Confederate Military",["confederacy","csa","csn"],(r,p,d)=>military(r,d,["Confederate States Army","Confederate States Navy"]),"Military");
-for(const key of Object.keys(branches)){add(key,[key.replace("United States ",""),key.replace("Confederate States ","Confederate ")],(r,p,d)=>branch(key,r,d),"Military");if(us.includes(key)&&!["National Guard","Union Army","Continental Army","United States Space Force"].includes(key))add(key+" Reserve",[key.replace("United States ","")+" reserves","reserve","reserves"],(r,p,d)=>branch(key,r,d).filter(x=>/\breserve[s]?\b/i.test(x)),"Military");}
+for(const key of Object.keys(branches)){add(key,[key.replace("United States ",""),key.replace("Confederate States ","Confederate ")],(r,p,d)=>branch(key,r,d),"Military");if(us.includes(key)&&!["National Guard","Union Army","Continental Army","United States Space Force"].includes(key))add(key+" Reserve",[key.replace("United States ","")+" reserves",key.replace("United States ","")+" reserve","reserve","reserves"],(r,p,d)=>branch(key,r,d).filter(x=>/\breserve[s]?\b/i.test(x)),"Military");}
 for(const [label,aliases,from,to,explicit] of [
 ["American Revolutionary War",["revolutionary war","war of independence"],1775,1783],["War of 1812",["1812"],1812,1815],["Mexican–American War",["mexican war"],1846,1848],["American Civil War",["civil war"],1861,1865],["Spanish–American War",["spanish american war"],1898,1898],["World War I",["wwi","ww1","first world war"],1917,1918],["World War II",["wwii","ww2","second world war"],1941,1945],["Korean War",["korea","korean conflict"],1950,1953],["Vietnam War",["vietnam","vietnam veterans"],1964,1975],["Gulf War",["desert storm","desert shield","persian gulf war"],1990,1991],["Global War on Terror",["gwot","war on terror","global war on terrorism","post 9/11"],2001,2021],["War in Afghanistan",["afghanistan","afghan war","operation enduring freedom","operation freedoms sentinel"],2001,2021,true],["Iraq War",["iraq","operation iraqi freedom","operation new dawn"],2003,2011,true]
-])add(label,aliases,(r,p,d)=>military(r,d).flatMap(x=>{if([label,...aliases].some(a=>norm(x).includes(norm(a))))return [x+" (conflict explicitly named)"];const y=years(x);return explicit||!y.length||Math.min(...y)>to||Math.max(...y)<from?[]:[x+" (service during conflict years; deployment not established)"];}),"Wars");
+])add(label,aliases,(r,p,d)=>{
+  const direct=(r.professional_career||[]).filter(x=>Object.values(branches).some(re=>re.test(x))&&!/\bcivilian (?:employee|attorney|counsel)\b/i.test(x));
+  const hits=[];
+  for(const x of direct){
+    const segments=x.split(/;\s*/);
+    for(const seg of segments){
+      const y=years(seg);
+      if(d&&y.length&&Math.min(...y)>+d.slice(0,4))continue;
+      // Whole words prevent World War I from matching World War II.
+      if([label,...aliases].some(a=>(" "+norm(seg)+" ").includes(" "+norm(a)+" "))&&(!y.length||Math.min(...y)<=to&&Math.max(...y)>=from)){
+        hits.push(seg+" (conflict/location explicitly named in military record)");
+      }
+    }
+  }
+  if(!explicit)for(const x of military(r,d)){
+    const y=years(x);
+    const end=/\d{4}\s*-\s*$/.test(x)?(d?+d.slice(0,4):new Date().getFullYear()):Math.max(...y);
+    if(y.length&&Math.min(...y)<=to&&end>=from)hits.push(x+" (service during conflict years; deployment not established)");
+  }
+  return [...new Set(hits)];
+},"Wars");
 for(const gender of ["Male","Female"])add(gender,gender==="Male"?["men","gender","sex"]:["women","gender","sex"],(r,p)=>ev(p.gender===gender,"FJC gender: "+p.gender),"Demographics");
 for(const [label,aliases,re] of [["White",["caucasian"],/(?:^|\/)White(?:\/|$)/i],["Black / African American",["black","african american"],/African American|Afro-Latino/i],["Hispanic / Latino",["hispanic","latino","latina"],/Hispanic|Latino/i],["Asian / Pacific Islander American",["asian american","pacific islander","aapi"],/Asian American|Pacific Islander/i],["American Indian / Alaska Native",["native american","american indian","alaska native"],/American Indian|Alaska Native/i]])add(label,aliases,(r,p)=>ev(re.test(p.race||""),"FJC race/ethnicity: "+p.race),"Demographics");
 for(const [label,aliases,test] of [["Born in state of district",["born in state represented","in state","native born","home state"],(r,p)=>!!courtState(r)&&courtState(r)===birthState(p)],["Born outside state of district",["born outside state represented","out of state","born elsewhere"],(r,p)=>!!courtState(r)&&!!birthState(p)&&birthState(p)!==courtState(r)],["Born abroad",["foreign born","outside United States"],(r,p)=>birthState(p)==="foreign"],["Birthplace unknown",["unknown birthplace"],(r,p)=>!birthState(p)]])add(label,aliases,(r,p)=>ev(test(r,p),"FJC birthplace: "+[p.birth_city,p.birth_state||p.birth_country].filter(Boolean).join(", ")),"Birthplace");
@@ -67,7 +87,16 @@ const extra=[];
 for(const p of new Set(records.map(r=>r.president).filter(x=>x&&!x.startsWith("None"))))extra.push(term(p,["appointing president "+p],r=>ev(r.president===p,p),"Appointing presidents"));
 for(const party of new Set(Object.values(parties).filter(x=>x&&x.length>1)))extra.push(term(party+" — appointing president's party",[party,party+" party",...(party==="Democrat"?["democratic party","democratic","dnc"]:party==="Republican"?["gop","republican party"]:[])],r=>ev(parties[r.president]===party,"Appointed by "+r.president+" ("+party+")"),"Political parties"));
 for(const race of new Set(Object.values(profiles).map(p=>p.race).filter(Boolean)))extra.push(term(race+" — exact FJC category",[race],(r,p)=>ev(p.race===race,"FJC race/ethnicity: "+race),"Demographics"));
-for(const school of new Set(records.flatMap(r=>(r.education||[]).map(x=>x.school)).filter(Boolean)))extra.push(term(school,[],(r,p,d)=>edu(r,d,[school]),"Institutions"));
+const schools=new Set(records.flatMap(r=>(r.education||[]).map(x=>x.school)).filter(Boolean));
+for(const school of schools){
+  extra.push(term(school,[],(r,p,d)=>edu(r,d,[school]),"Institutions"));
+  const parent=school.replace(/\s+(?:school|college|department|faculty|division) of (?:law|medicine|business|education|engineering|arts and sciences)\b.*$/i,"").replace(/\s+law (?:school|department)\b.*$/i,"").trim();
+  if(parent!==school&&/(?:university|college|institute)/i.test(parent)){
+    extra.push(term(parent,[],(r,p,d)=>edu(r,d,[parent]),"Institutions"));
+    if(/law/i.test(school))extra.push(term(parent+" — Law School",[],(r,p,d)=>edu(r,d,[parent],true),"Institutions"));
+    for(const type of ["undergraduate","graduate"])extra.push(term(parent+" — "+type,[],(r,p,d)=>edu(r,d,[parent],false,type),"Institutions"));
+  }
+}
 return [...new Map([...extra,...terms].map(x=>[x.label,x])).values()];
 }
 function suggestions(query,all){const q=norm(query);if(!q)return [];const group={demographics:"Demographics",race:"Demographics",ethnicity:"Demographics",birthplace:"Birthplace",birth:"Birthplace",military:"Military",wars:"Wars",party:"Political parties",parties:"Political parties",president:"Appointing presidents",presidents:"Appointing presidents",professions:"Professions",occupations:"Professions",zodiac:"Zodiac",education:"Education groups",conferences:"Education groups"};return all.filter(x=>x.group===group[q]||x.aliases.some(a=>norm(a).includes(q))).sort((a,b)=>Number(!a.aliases.some(x=>norm(x)===q))-Number(!b.aliases.some(x=>norm(x)===q))||a.label.localeCompare(b.label)).slice(0,40);}
