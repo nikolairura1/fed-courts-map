@@ -1,0 +1,364 @@
+{
+  "source": "Newberry Atlas of Historical County Boundaries via USAboundariesData; FJC district organization tables",
+  "through": "2000-12-31",
+  "total_versions": 16750,
+  "states": {
+    "AK": {
+      "versions": 184,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "AL": {
+      "versions": 669,
+      "periods": 8,
+      "unresolved_start": 7,
+      "inferred_start": 23,
+      "direct_start": 430
+    },
+    "AR": {
+      "versions": 636,
+      "periods": 12,
+      "unresolved_start": 1,
+      "inferred_start": 6,
+      "direct_start": 835
+    },
+    "AZ": {
+      "versions": 66,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "CA": {
+      "versions": 358,
+      "periods": 4,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 225
+    },
+    "CO": {
+      "versions": 529,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "CT": {
+      "versions": 35,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "DC": {
+      "versions": 7,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "DE": {
+      "versions": 8,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "FL": {
+      "versions": 422,
+      "periods": 9,
+      "unresolved_start": 3,
+      "inferred_start": 9,
+      "direct_start": 459
+    },
+    "GA": {
+      "versions": 1291,
+      "periods": 20,
+      "unresolved_start": 0,
+      "inferred_start": 272,
+      "direct_start": 2621
+    },
+    "HI": {
+      "versions": 15,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "IA": {
+      "versions": 277,
+      "periods": 6,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 594
+    },
+    "ID": {
+      "versions": 218,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "IL": {
+      "versions": 357,
+      "periods": 5,
+      "unresolved_start": 1,
+      "inferred_start": 0,
+      "direct_start": 508
+    },
+    "IN": {
+      "versions": 476,
+      "periods": 1,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 92
+    },
+    "KS": {
+      "versions": 372,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "KY": {
+      "versions": 641,
+      "periods": 1,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 119
+    },
+    "LA": {
+      "versions": 330,
+      "periods": 8,
+      "unresolved_start": 32,
+      "inferred_start": 28,
+      "direct_start": 417
+    },
+    "MA": {
+      "versions": 90,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "MD": {
+      "versions": 47,
+      "periods": 1,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 19
+    },
+    "ME": {
+      "versions": 177,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "MI": {
+      "versions": 313,
+      "periods": 6,
+      "unresolved_start": 4,
+      "inferred_start": 4,
+      "direct_start": 476
+    },
+    "MN": {
+      "versions": 374,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "MO": {
+      "versions": 667,
+      "periods": 9,
+      "unresolved_start": 1,
+      "inferred_start": 2,
+      "direct_start": 1027
+    },
+    "MS": {
+      "versions": 467,
+      "periods": 7,
+      "unresolved_start": 1,
+      "inferred_start": 2,
+      "direct_start": 526
+    },
+    "MT": {
+      "versions": 309,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "NC": {
+      "versions": 355,
+      "periods": 10,
+      "unresolved_start": 4,
+      "inferred_start": 2,
+      "direct_start": 861
+    },
+    "ND": {
+      "versions": 255,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "NE": {
+      "versions": 349,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "NH": {
+      "versions": 46,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "NJ": {
+      "versions": 90,
+      "periods": 1,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 13
+    },
+    "NM": {
+      "versions": 235,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "NV": {
+      "versions": 111,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "NY": {
+      "versions": 234,
+      "periods": 8,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 465
+    },
+    "OH": {
+      "versions": 369,
+      "periods": 5,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 440
+    },
+    "OK": {
+      "versions": 153,
+      "periods": 5,
+      "unresolved_start": 4,
+      "inferred_start": 0,
+      "direct_start": 379
+    },
+    "OR": {
+      "versions": 277,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "PA": {
+      "versions": 211,
+      "periods": 6,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 369
+    },
+    "RI": {
+      "versions": 9,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "SC": {
+      "versions": 296,
+      "periods": 3,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 133
+    },
+    "SD": {
+      "versions": 329,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "TN": {
+      "versions": 1071,
+      "periods": 12,
+      "unresolved_start": 7,
+      "inferred_start": 27,
+      "direct_start": 973
+    },
+    "TX": {
+      "versions": 902,
+      "periods": 23,
+      "unresolved_start": 39,
+      "inferred_start": 66,
+      "direct_start": 5398
+    },
+    "UT": {
+      "versions": 240,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "VA": {
+      "versions": 774,
+      "periods": 8,
+      "unresolved_start": 0,
+      "inferred_start": 12,
+      "direct_start": 888
+    },
+    "VT": {
+      "versions": 105,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    },
+    "WA": {
+      "versions": 281,
+      "periods": 3,
+      "unresolved_start": 3,
+      "inferred_start": 0,
+      "direct_start": 111
+    },
+    "WI": {
+      "versions": 334,
+      "periods": 3,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 201
+    },
+    "WV": {
+      "versions": 292,
+      "periods": 2,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 110
+    },
+    "WY": {
+      "versions": 97,
+      "periods": 0,
+      "unresolved_start": 0,
+      "inferred_start": 0,
+      "direct_start": 0
+    }
+  }
+}

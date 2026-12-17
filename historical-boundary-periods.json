@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "geometry_notice": "For periods before independently validated historical GIS is available, the outer state outline is modern. Statewide district coverage and California's 1850 37th-parallel split are established by FJC law; other internal historical district lines are intentionally not invented.",
+  "version": 2,
+  "geometry_notice": "FJC statutory assignments paired with date-specific Newberry county boundaries through 2000 where available. Spatial inheritance is flagged as inferred; later dates use modern county topology.",
   "periods": [
     {
       "state": "AK",
@@ -3030,6 +3030,59 @@
       "label": "District of Connecticut",
       "source": "https://www.fjc.gov/history/courts",
       "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "DC",
+      "start": "1801-02-13",
+      "end": "1802-07-01",
+      "type": "statewide",
+      "label": "District of Potomac",
+      "source": "https://www.fjc.gov/node/5746",
+      "quality": "statutory",
+      "atlas_only": true
+    },
+    {
+      "state": "DC",
+      "start": "1802-07-01",
+      "end": "1863-03-03",
+      "type": "statewide",
+      "label": "District of Columbia",
+      "source": "https://www.fjc.gov/node/5746",
+      "quality": "statutory",
+      "atlas_only": true
+    },
+    {
+      "state": "DC",
+      "start": "1863-03-03",
+      "end": "1936-06-25",
+      "type": "statewide",
+      "label": "Supreme Court of the District of Columbia",
+      "source": "https://www.fjc.gov/node/5746",
+      "quality": "statutory",
+      "roster_court": "District of Columbia (Supreme Court of the District of Columbia)",
+      "atlas_only": true
+    },
+    {
+      "state": "DC",
+      "start": "1936-06-25",
+      "end": "1948-09-01",
+      "type": "statewide",
+      "label": "District Court of the United States for the District of Columbia",
+      "source": "https://www.fjc.gov/node/5746",
+      "quality": "statutory",
+      "roster_court": "District of Columbia",
+      "atlas_only": true
+    },
+    {
+      "state": "DC",
+      "start": "1948-09-01",
+      "end": null,
+      "type": "statewide",
+      "label": "District of Columbia",
+      "source": "https://www.fjc.gov/node/5746",
+      "quality": "statutory",
+      "roster_court": "District of Columbia",
+      "atlas_only": true
     },
     {
       "state": "DE",
@@ -11505,12 +11558,63 @@
     {
       "state": "MD",
       "start": "1789-09-24",
-      "end": null,
+      "end": "1801-02-13",
       "type": "statewide",
       "quality": "directory-inferred",
       "label": "District of Maryland",
       "source": "https://www.fjc.gov/history/courts",
       "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "MD",
+      "start": "1801-02-13",
+      "end": "1802-07-01",
+      "type": "county-groups",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-district-maryland-and-district-potomac-judicial-district",
+      "quality": "statutory-county",
+      "partial": true,
+      "groups": [
+        {
+          "label": "District of Maryland",
+          "counties": [
+            "Allegany",
+            "Anne Arundel",
+            "Baltimore",
+            "Calvert",
+            "Caroline",
+            "Cecil",
+            "Dorchester",
+            "Frederick",
+            "Harford",
+            "Kent",
+            "Queen Anne's",
+            "Somerset",
+            "Talbot",
+            "Washington",
+            "Worcester"
+          ]
+        },
+        {
+          "label": "District of Potomac",
+          "counties": [
+            "Charles",
+            "Montgomery",
+            "Prince George's",
+            "St. Mary's"
+          ]
+        }
+      ],
+      "atlas_only": true,
+      "note": "Historical legal county assignments using the Newberry atlas, including extinct counties and the District of Potomac. Some boundaries may remain unresolved."
+    },
+    {
+      "state": "MD",
+      "start": "1802-07-01",
+      "end": null,
+      "type": "statewide",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-district-maryland-and-district-potomac-judicial-district",
+      "label": "District of Maryland",
+      "quality": "statutory"
     },
     {
       "state": "ME",
@@ -35470,6 +35574,125 @@
       "quality": "statutory",
       "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-virginia-and-district-potomac-legislative-history",
       "note": "Modern Virginia outline only; territory now West Virginia was also in the district, not yet rendered."
+    },
+    {
+      "state": "VA",
+      "start": "1801-02-13",
+      "end": "1802-07-01",
+      "type": "county-groups",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-virginia-and-district-potomac-legislative-history",
+      "quality": "statutory-county",
+      "partial": true,
+      "groups": [
+        {
+          "label": "District of Norfolk",
+          "counties": [
+            "Accomack",
+            "Elizabeth City",
+            "Gloucester",
+            "Isle of Wight",
+            "James City",
+            "Matthews",
+            "Middlesex",
+            "Nansemond",
+            "New Kent",
+            "Norfolk",
+            "Northampton",
+            "Princess Anne",
+            "Warwick",
+            "York"
+          ]
+        },
+        {
+          "label": "District of Potomac",
+          "counties": [
+            "Fairfax",
+            "King George",
+            "Lancaster",
+            "Northumberland",
+            "Prince William",
+            "Richmond",
+            "Stafford",
+            "Westmoreland"
+          ]
+        },
+        {
+          "label": "District of Virginia",
+          "counties": [
+            "Albemarle",
+            "Amelia",
+            "Amherst",
+            "Augusta",
+            "Bath",
+            "Bedford",
+            "Berkeley",
+            "Botetourt",
+            "Brooke",
+            "Brunswick",
+            "Buckingham",
+            "Campbell",
+            "Caroline",
+            "Charles City",
+            "Charlotte",
+            "Chesterfield",
+            "Culpeper",
+            "Cumberland",
+            "Dinwiddie",
+            "Essex",
+            "Fauquier",
+            "Fluvanna",
+            "Franklin",
+            "Frederick",
+            "Goochland",
+            "Grayson",
+            "Greenbrier",
+            "Greensville",
+            "Halifax",
+            "Hampshire",
+            "Hanover",
+            "Hardy",
+            "Harrison",
+            "Henrico",
+            "Henry",
+            "Kanawha",
+            "King and Queen",
+            "King William",
+            "Lee",
+            "Loudon",
+            "Louisa",
+            "Lunenberg",
+            "Madison",
+            "Mecklenburg",
+            "Monongalia",
+            "Monroe",
+            "Montgomery",
+            "Nottoway",
+            "Ohio",
+            "Orange",
+            "Patrick",
+            "Pendleton",
+            "Pittsylvania",
+            "Powhatan",
+            "Prince Edward",
+            "Prince George",
+            "Randolph",
+            "Rockbridge",
+            "Rockingham",
+            "Russell",
+            "Shenandoah",
+            "Southampton",
+            "Spotsylvania",
+            "Surry",
+            "Sussex",
+            "Tazewell",
+            "Washington",
+            "Wood",
+            "Wythe"
+          ]
+        }
+      ],
+      "atlas_only": true,
+      "note": "Historical legal county assignments using the Newberry atlas, including extinct counties and the District of Potomac. Some boundaries may remain unresolved."
     },
     {
       "state": "VA",

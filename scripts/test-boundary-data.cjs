@@ -22,6 +22,11 @@ for(const p of periods){
   assert(/^\d{4}-\d{2}-\d{2}$/.test(p.start),"Invalid start "+p.state);
   if(p.end)assert(p.start<p.end,"Invalid range "+p.state);
   assert(p.source?.startsWith("https://www.fjc.gov/"),"Missing FJC provenance "+p.state);
+  if(p.atlas_only){
+    assert(fs.existsSync("historical-county-atlas/"+p.state+".json"),"Atlas-only period missing its source geometry");
+    if(p.type==="county-groups")assert(p.groups?.length>1,"Missing atlas-only groups");
+    continue;
+  }
   if(p.type==="county-groups"){
     const byId=p.groups.every(g=>Array.isArray(g.county_ids));
     assert(byId||p.groups.every(g=>!g.county_ids),"Mixed county keys "+p.state);
@@ -59,5 +64,27 @@ for(let i=0;i<periods.length;i++)for(let j=i+1;j<periods.length;j++){
   assert(!(a.start<(b.end||"9999-12-31")&&b.start<(a.end||"9999-12-31")),
     "Overlapping periods "+a.state+" "+a.start+" "+b.start);
 }
+// Historical atlas layer: each source-backed group must exist at its effective date.
+const atlasManifest=JSON.parse(fs.readFileSync("historical-county-atlas/manifest.json"));
+assert.equal(Object.keys(atlasManifest.states).length,51);
+assert(atlasManifest.total_versions>16000);
+const historicalAtlases=new Map();
+for(const [state,meta] of Object.entries(atlasManifest.states)){
+  const atlas=JSON.parse(fs.readFileSync("historical-county-atlas/"+state+".json"));
+  const geoms=atlas.objects.counties.geometries;
+  assert.equal(geoms.length,meta.versions);
+  for(const g of geoms){
+    assert(g.properties.s<=g.properties.e,"Invalid county date "+state);
+    assert(g.arcs.flat(2).every(i=>Number.isInteger(i)&&(i<0?~i:i)<atlas.arcs.length),"Invalid county arc "+state);
+  }
+  historicalAtlases.set(state,geoms);
+}
+for(const p of periods.filter(p=>p.type==="county-groups"&&p.start<="2000-12-31")){
+  const d=Number(p.start.replace(/-/g,""));
+  const active=historicalAtlases.get(p.state).filter(g=>g.properties.s<=d&&d<=g.properties.e);
+  const assignments=active.map(g=>Math.abs(g.properties.a[p.start]||0));
+  for(let i=1;i<=p.groups.length;i++)assert(assignments.includes(i),"Missing period atlas court "+p.state+" "+p.start+" "+p.groups[i-1].label);
+}
+console.log("PASS: all 51 county atlas files and each pre-2001 statutory court verified.");
 console.log("PASS: "+periods.length+" legal-history periods across "+new Set(periods.map(x=>x.state)).size+
   " states; disjoint county assignments, explicitly partial coverage, and verified FJC court names.");

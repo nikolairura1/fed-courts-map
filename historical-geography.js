@@ -44,6 +44,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const admission={"DE":"1787-12-07","PA":"1787-12-12","NJ":"1787-12-18","GA":"1788-01-02","CT":"1788-01-09","MA":"1788-02-06","MD":"1788-04-28","SC":"1788-05-23","NH":"1788-06-21","VA":"1788-06-25","NY":"1788-07-26","NC":"1789-11-21","RI":"1790-05-29","VT":"1791-03-04","KY":"1792-06-01","TN":"1796-06-01","OH":"1803-03-01","LA":"1812-04-30","IN":"1816-12-11","MS":"1817-12-10","IL":"1818-12-03","AL":"1819-12-14","ME":"1820-03-15","MO":"1821-08-10","AR":"1836-06-15","MI":"1837-01-26","FL":"1845-03-03","TX":"1845-12-29","IA":"1846-12-28","WI":"1848-05-29","CA":"1850-09-09","MN":"1858-05-11","OR":"1859-02-14","KS":"1861-01-29","WV":"1863-06-20","NV":"1864-10-31","NE":"1867-03-01","CO":"1876-08-01","ND":"1889-11-02","SD":"1889-11-02","MT":"1889-11-08","WA":"1889-11-11","ID":"1890-07-03","WY":"1890-07-10","UT":"1896-01-04","OK":"1907-11-16","NM":"1912-01-06","AZ":"1912-02-14","AK":"1959-01-03","HI":"1959-08-21"};
   let topology=null,stateAtlas=null,periods=[],manifest=null,countyLookup={},visible=false,loadPromise=null,requestNumber=0;
   let statePolygons=new Map();
+  const countyAtlases=new Map(), countyRequests=new Map();
+  const atlasDate=d=>Number(d.replace(/-/g,''));
+  async function loadCountyAtlas(state){
+    if(countyAtlases.has(state))return;
+    if(!countyRequests.has(state))countyRequests.set(state,fetchJSON('historical-county-atlas/'+state+'.json').then(t=>{if(t.type==='Topology'&&t.objects?.counties)countyAtlases.set(state,t);}).catch(()=>{}));
+    await countyRequests.get(state);
+  }
+  async function prepareCountyAtlases(d){
+    if(d>'2000-12-31')return;
+    const states=new Set(periods.filter(p=>p.type==='county-groups'&&inside(p.start,p.end,d)).map(p=>p.state));
+    if(d<'1820-03-15'){states.add('MA');states.add('ME');}
+    if(d<'1863-06-20')states.add('VA');
+    if(d>='1801-02-13')states.add('DC');
+    await Promise.all([...states].map(loadCountyAtlas));
+  }
+  function datedCounties(state,d){
+    const t=countyAtlases.get(state),n=atlasDate(d);
+    if(!t||d>'2000-12-31')return null;
+    const g=t.objects.counties.geometries.filter(x=>x.properties.s<=n&&n<=x.properties.e&&!(state==='LA'&&x.properties.type==='County'));
+    return g.length?{t,g}:null;
+  }
+  function datedExterior(state,d){
+    const a=datedCounties(state,d);return a?topojson.merge(a.t,a.g):null;
+  }
+  function historicCountyFeatures(info,d){
+    const a=datedCounties(info.state,d);if(!a)return null;
+    const {t,g}=a,features=[];
+    for(const [index,court] of info.groups.entries()){
+      const group=g.filter(x=>Math.abs(x.properties.a[info.start]||0)===index+1);
+      if(!group.length)continue;
+      const inferred=group.filter(x=>x.properties.a[info.start]<0).length;
+      features.push(feature(topojson.merge(t,group),court.label,inferred?'partial-legal':'verified-legal',{
+        court:court.label,roster_court:court.roster_court||court.label,state:info.state,source:info.source,historical_counties:true,county_count:group.length,inferred_count:inferred,
+        geometry_note:'Date-specific Newberry historical county boundaries. '+(group.length-inferred)+' source-matched county areas; '+inferred+' inferred from historical county succession or geographic inheritance. The atlas is generalized for map display.'
+      }));
+    }
+    const unknown=g.filter(x=>!x.properties.a[info.start]);
+    if(unknown.length)features.push(feature(topojson.merge(t,unknown),stateNames[info.state]+' — unresolved county boundaries','unverified',{
+      state:info.state,source:info.source,historical_counties:true,unresolved_count:unknown.length,geometry_note:'Historical county or unorganized areas with no unambiguous court assignment: '+unknown.map(x=>x.properties.name).join(', ')+'.'
+    }));
+    return features;
+  }
   const escape=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const inside=(start,end,d)=>start<=d&&(!end||d<end);
@@ -110,7 +152,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function observedPeriod(state,d){
     return periods.find(p=>p.state===state&&inside(p.start,p.end,d));
   }
-  function countyPeriodFeatures(info) {
+  function countyPeriodFeatures(info,d) {
+    if(d&&d<='2000-12-31'){
+      const observed=historicCountyFeatures(info,d);if(observed)return observed;
+    }
+    if(info.atlas_only)return [];
     if(!topology.objects.counties||!info.groups||!Object.keys(countyLookup).length)return [];
     const groups=topology.objects.counties.geometries.filter(g=>g.properties?.state===info.state);
     const idOf=g=>String(g.id).padStart(5,"0");
@@ -146,11 +192,12 @@ document.addEventListener("DOMContentLoaded", () => {
     for(const [state,label] of Object.entries(stateNames)){
       if(admission[state] && d < admission[state] && !observedPeriod(state,d))continue;
       const info=observedPeriod(state,d);
-      const historic=atlasState(state,d);
+      if(state==='DC'&&!info)continue;
+      const historic=((state==='MA'&&d<'1820-03-15')||(state==='ME'&&d<'1820-03-15')||(state==='VA'&&d<'1863-06-20')||state==='DC')?datedExterior(state,d):atlasState(state,d);
       const geometry=historic||stateGeometry(state);
       if(!geometry)continue;
       if(info?.type==="county-groups"){
-        const legal=countyPeriodFeatures(info);
+        const legal=countyPeriodFeatures(info,d);
         if(legal.length)shapes.push(...legal);
         else shapes.push(feature(geometry,label+" — missing county crosswalk","unverified",{state}));
       }else if(info?.type==="latitude-split"){
@@ -164,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }else if(info?.type==="statewide"){
         const quality=info.quality==="directory-inferred"?"directory-inferred":"verified-legal";
         shapes.push(feature(geometry,info.label,quality,{
-          court:info.label,state,source:info.source,
+          court:info.label,roster_court:info.roster_court||info.label,state,source:info.source,
           historical_outline:Boolean(historic),geometry_note:historic?"Statewide legal judicial district rendered against the Newberry historical state outline.":(info.note||"Historically statewide judicial district; modern external state outline.")
         }));
       }else{
@@ -183,14 +230,14 @@ document.addEventListener("DOMContentLoaded", () => {
     for(const state of Object.keys(stateNames)){
       const period=observedPeriod(state,d);
       if(period?.type==="county-groups"){
-        const shapes=countyPeriodFeatures(period);
+        const shapes=countyPeriodFeatures(period,d);
         if(shapes.length)replacements.set(state,shapes);
       }else if(period?.type==="statewide"){
         const geometry=stateGeometry(state);
         if(geometry)replacements.set(state,[feature(
           geometry,period.label,period.quality==="directory-inferred"?"directory-inferred":"verified-legal",
           {state,court:period.label,source:period.source,
-           geometry_note:period.note||"Statewide judicial district over modern state outline."}
+           roster_court:period.roster_court||period.label,geometry_note:period.note||"Statewide judicial district over modern state outline."}
         )]);
       }
     }
@@ -317,12 +364,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     if(!data){
-      if(d>="2000-01-01"){
+      await prepareCountyAtlases(d);
+      if(generation!==requestNumber)return;
+      if(d>="2001-01-01"){
         data=presentFeatures(d);
         explanation="Teal: FJC county reconstructions; light teal: directory-supported statewide districts; amber: partial county crosswalks; gray: unverified geometry or modern reference.";
       }else{
         data=legalFeatures(d);
-        explanation="Teal: FJC statutory districts; light teal: directory-supported statewide districts; amber: partial county reconstructions. Gray counties are unresolved. Historical state/territory outlines are from Newberry where available; county reconstructions use modern county outlines.";
+        explanation="Teal: source-matched districts; light teal: directory-supported statewide districts; amber: some county assignments inferred or partial; gray: unresolved or contextual areas. County boundaries use the dated Newberry atlas where available.";
       }
     }
     if(generation!==requestNumber)return;
@@ -333,7 +382,9 @@ document.addEventListener("DOMContentLoaded", () => {
     layer.clearLayers();
     layer.addData(data);
     const backedStates=new Set(data.features.filter(f=>["verified-legal","directory-inferred","partial-legal"].includes(f.properties?.quality)).map(f=>f.properties.state));
-    status.textContent=selectedDate()+" — "+explanation+" Source-backed states: "+backedStates.size+".";
+    const historicCount=data.features.filter(f=>f.properties.historical_counties&&f.properties.court).length;
+    const unresolved=data.features.reduce((n,f)=>n+(f.properties.unresolved_count||0),0);
+    status.textContent=selectedDate()+" — "+explanation+" Source-backed states: "+backedStates.size+"."+(historicCount?" Dated county districts: "+historicCount+"; unresolved county areas: "+unresolved+".":"");
     map.invalidateSize();
   }
   function onShow(){
