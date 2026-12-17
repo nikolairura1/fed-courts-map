@@ -75,7 +75,6 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   };
   function names(){return layer.features.map(v=>v.feature.properties.name);}
   await setDate("1866-05-01");
-  console.log("DEBUG 1866:",JSON.stringify({date:window.document.getElementById("historyDate").value,status:window.document.getElementById("historicalGeoStatus").textContent,featureCount:layer.features.length,california:names().filter(x=>x.includes("California")),layers:geometryLayers.length,errors}));
   assert(names().includes("Northern District of California"));
   assert(names().includes("Southern District of California"));
   await setDate("1867-01-01");
@@ -110,6 +109,20 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(la?.handlers.click,"Louisiana historical district isn't clickable");
   la.handlers.click();
   assert(la.popup.includes("FJC judicial-service records"),"LA click did not populate historical judge roster");
+  await setDate("1920-01-01");
+  for (const court of ["Eastern District of Illinois","Northern District of Illinois",
+                       "Southern District of Illinois","Northern District of Mississippi",
+                       "Southern District of Mississippi","Eastern District of Wisconsin",
+                       "Western District of Wisconsin"]) {
+    assert(names().includes(court),"Missing historical district: "+court);
+  }
+  await setDate("1980-01-01");
+  assert(names().includes("Central District of Illinois"));
+  assert(!names().includes("Eastern District of Illinois"));
+  for (const court of ["Northern District of Mississippi","Southern District of Mississippi",
+                       "Eastern District of Wisconsin","Western District of Wisconsin"]) {
+    assert(names().includes(court),"Missing modernized historical district: "+court);
+  }
   await setDate("2026-01-01");
   assert(names().includes("Southern District of California"));
   // Each geographic feature must have a clickable popup.
@@ -119,7 +132,7 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(ca.popup.includes("FJC judicial-service records"),"CA popup lacks FJC roster");
   assert(errors.length===0,"Browser errors: "+errors.join("; "));
   assert(window.fjcHistoricalRecords?.length>4000,"FJC history records failed to load");
-  console.log("PASS: district click, FJC roster loading, 1850/1866/1886/1900/1966/2026 boundary switching");
+  console.log("PASS: district click, FJC roster loading, California, Louisiana, Alabama, Washington, Illinois, Mississippi, Wisconsin boundary switching");
   console.log(JSON.stringify({records:window.fjcHistoricalRecords.length,features:layer.features.length}));
   window.close();
 })().catch(e=>{console.error(e);process.exitCode=1;window.close();});
