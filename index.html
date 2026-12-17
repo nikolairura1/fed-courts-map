@@ -58,7 +58,7 @@
   <div id="scotusMap" style="display:none"></div>
   <section id="historyPanel" hidden aria-label="Historical federal judges" style="max-width:900px;width:calc(100% - 32px);margin:0 auto;">
     <h2>Historical federal judiciary</h2>
-    <p>Explore who served on the federal bench on a selected date. This is an FJC personnel directory; verified historical district boundary polygons are being prepared separately.</p>
+    <p>Explore who served on the federal bench on a selected date. Click a historical district to see its FJC judicial roster and boundary source.</p>
     <div class="history-filters">
       <label>Service date <input id="historyDate" type="date" min="1789-09-24" max="2026-12-17" value="1900-01-01"></label>
       <button id="historyCopyLink" type="button" style="align-self:flex-end;">Copy link to this date</button>
@@ -80,7 +80,7 @@
       <span style="background:#aed5da;padding:4px 8px;border:1px dashed #407b87;">FJC directory-supported statewide courts</span>
       <span style="background:#c8cdd0;padding:4px 8px;border:1px dashed #777;">Modern reference only</span>
     </p>
-    <p><small>Historical county assignments are displayed over modern county outlines. Gray outlines do not assert historical judicial boundaries; early state and county borders may differ.</small></p>
+    <p><small>Teal: documented statutory districts. Light teal: directory-supported statewide courts. Amber: partial reconstruction. Gray: unresolved boundaries or reference-only shapes. County and state outlines are modern, not period-accurate.</small></p>
     <div id="historyCourtSelection" hidden aria-live="polite" style="margin:12px 0;padding:10px;border:1px solid #c7cbd1;border-radius:6px;">
       <span id="historyCourtSelectionText"></span>
       <button id="historyClearCourt" type="button" style="margin-left:12px;">Show all courts</button>

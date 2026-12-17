@@ -217,6 +217,25 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(historyStatus.textContent.includes("Middle District of Florida"),"New Florida court click did not filter roster");
   await setDate("1989-02-17");
   assert(names().includes("Middle District of Florida") && names().includes("Southern District of Florida"));
+  await setDate("1801-05-01");
+  assert(names().includes("Eastern District of New Jersey") && names().includes("Western District of New Jersey"),"New Jersey 1801 split not rendered");
+  assert(names().includes("New Jersey — unresolved county boundaries"),"Partial reconstruction must show unresolved counties");
+  await setDate("1803-01-01");
+  assert(names().includes("District of New Jersey"));
+  await setDate("1795-01-01");
+  const edenton=layer.features.find(f=>f.feature.properties.name==="Edenton District of North Carolina");
+  assert(edenton?.handlers.click,"Early combined FJC district not clickable");
+  edenton.handlers.click();
+  assert(historyStatus.textContent.includes("Edenton District of North Carolina"),"Early court did not filter shared roster");
+  assert(historyResults.textContent.includes("Sitgreaves"),"Combined FJC appointment not matched");
+  await setDate("1900-01-01");
+  for(const title of ["Eastern District of Missouri","Western District of Missouri","Northern District of Texas","Western District of Texas","Eastern District of Pennsylvania","Northern District of Georgia"])
+    assert(names().includes(title),"Missing expanded historical court "+title);
+  await setDate("1935-01-01");
+  for(const title of ["Eastern District of Virginia","Western District of Virginia","Eastern District of South Carolina","Western District of South Carolina","Middle District of North Carolina","Southern District of Texas"])
+    assert(names().includes(title),"Missing expanded historical court "+title);
+  await setDate("1966-01-01");
+  assert(names().includes("District of South Carolina")&&!names().includes("Eastern District of South Carolina"));
   await setDate("2026-01-01");
   assert(names().includes("Southern District of California"));
   // Each geographic feature must have a clickable popup.

@@ -16,11 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
   const layer=L.geoJSON(null,{style:feature=>({
-    color:feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":"#777",
-    weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"?1.2:0.7,
-    fillColor:feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":"#c8cdd0",
-    fillOpacity:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"?.58:.27,
-    dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"?"3 2":null
+    color:feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
+    weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?1.2:0.7,
+    fillColor:feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":feature.properties.quality==="partial-legal"?"#e7c78a":"#c8cdd0",
+    fillOpacity:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
+    dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?"3 2":null
   }),onEachFeature:(f,l)=>{
     l.bindTooltip(f.properties.name,{sticky:true});
     l.on("click",()=>showCourt(f.properties,l));
@@ -94,25 +94,32 @@ document.addEventListener("DOMContentLoaded", () => {
   function countyPeriodFeatures(info) {
     if(!topology.objects.counties||!info.groups||!Object.keys(countyLookup).length)return [];
     const groups=topology.objects.counties.geometries.filter(g=>g.properties?.state===info.state);
-    const allNames=new Set(groups.map(g=>countyLookup[String(g.id).padStart(5,"0")]));
+    const idOf=g=>String(g.id).padStart(5,"0");
     const matched=new Set();
     const features=[];
     for(const court of info.groups){
-      const names=new Set(court.counties);
-      const selected=groups.filter(g=>{
-        const n=countyLookup[String(g.id).padStart(5,"0")];
-        if(names.has(n)){matched.add(n);return true;}
-        return false;
-      });
+      const ids=Array.isArray(court.county_ids)?new Set(court.county_ids):null;
+      const names=new Set(court.counties||[]);
+      const selected=groups.filter(g=>ids?ids.has(idOf(g)):names.has(countyLookup[idOf(g)]));
       if(!selected.length)return [];
+      // A county may consist of multiple polygons, but must belong to one court.
+      const selectedIds=new Set(selected.map(idOf));
+      if([...selectedIds].some(id=>matched.has(id)))return [];
+      for(const id of selectedIds)matched.add(id);
       const geometry=topojson.merge(topology,selected);
-      features.push(feature(geometry,court.label,"verified-legal",{
-        court:court.label,state:info.state,source:info.source,
-        geometry_note:"FJC statutory county assignments, drawn with modern county shapes. This is a reconstructed approximation, not a period county atlas."
+      features.push(feature(geometry,court.label,info.partial?"partial-legal":"verified-legal",{
+        court:court.label,roster_court:court.roster_court||court.label,state:info.state,source:info.source,
+        geometry_note:info.note||"FJC statutory county assignments, drawn with modern county shapes. This is a reconstructed approximation, not a period county atlas."
       }));
     }
-    // If any county failed to match, do not publish a misleading incomplete map.
-    if([...allNames].some(name=>!matched.has(name)))return [];
+    const unknown=groups.filter(g=>!matched.has(idOf(g)));
+    if(unknown.length){
+      if(!info.partial)return [];
+      features.push(feature(topojson.merge(topology,unknown),
+        stateNames[info.state]+" — unresolved county boundaries","unverified",{
+        state:info.state,source:info.source,geometry_note:"These modern county polygons could not be matched unambiguously to the historical legal assignments. Their district boundaries are not asserted."
+      }));
+    }
     return features;
   }
   function legalFeatures(d){
@@ -185,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if(prop.code!=null)return j.map_ref==="district:"+prop.code;
       if(prop.court){
         const tail=(j.court.split(" for the ").pop()||"").toLowerCase();
-        return tail===prop.court.toLowerCase();
+        return tail===(prop.roster_court||prop.court).toLowerCase();
       }
       // In the state-outline fallback, no individual court's geography is implied.
       const name=stateNames[prop.state];
@@ -197,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const explicitCourt=p.quality!=="modern-reference" && p.quality!=="unverified" && Boolean(p.court);
     window.dispatchEvent(new CustomEvent("fjc-select-historical-court",{
       detail:explicitCourt
-        ? {kind:"court",court:p.court,label:p.name}
+        ? {kind:"court",court:p.roster_court||p.court,label:p.name}
         : {kind:"state",state:stateNames[p.state]||p.state,label:stateNames[p.state]||p.name}
     }));
     shape.setStyle({weight:3});
@@ -287,10 +294,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!data){
       if(d>="2000-01-01"){
         data=presentFeatures(d);
-        explanation="FJC county reconstructions are dark teal, directory-supported statewide districts light teal; remaining modern court shapes are reference-only.";
+        explanation="Teal: FJC county reconstructions; light teal: directory-supported statewide districts; amber: partial county crosswalks; gray: unverified geometry or modern reference.";
       }else{
         data=legalFeatures(d);
-        explanation="FJC statutory divisions are dark teal; directory-supported statewide districts are light teal. Gray areas lack reconstructed district boundaries. Exterior state outlines are modern.";
+        explanation="Teal: FJC statutory districts; light teal: directory-supported statewide districts; amber: partial county reconstructions. Gray counties are unresolved. Exterior state and county outlines are modern.";
       }
     }
     if(generation!==requestNumber)return;
@@ -300,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.dispatchEvent(new Event("fjc-history-date-redraw"));
     layer.clearLayers();
     layer.addData(data);
-    const backedStates=new Set(data.features.filter(f=>["verified-legal","directory-inferred"].includes(f.properties?.quality)).map(f=>f.properties.state));
+    const backedStates=new Set(data.features.filter(f=>["verified-legal","directory-inferred","partial-legal"].includes(f.properties?.quality)).map(f=>f.properties.state));
     status.textContent=selectedDate()+" — "+explanation+" Source-backed states: "+backedStates.size+".";
     map.invalidateSize();
   }

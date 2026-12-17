@@ -142,3 +142,13 @@ Future candidate queue should preserve:
 
 Avoid generative or simulated portraits. Show 'No verified portrait' when none
 can be authenticated.
+
+## Third expansion: nationwide coverage and partial county mapping
+
+The legal boundary record now covers all 50 states in 243 periods, including 95 explicitly partial periods. This expands New England, the South, Texas, New York, Pennsylvania, and numerous earlier nineteenth-century gaps. Each source is recorded with its period; county identifiers are explicitly keyed by modern FIPS codes in newly reconstructed periods. Virginia independent cities follow their documented parent counties where possible. NC's early shared district appointments use the FJC combined court identity. The code never treats unassigned counties as part of a guessed district.
+
+- Dark teal: recorded statutory assignment over modern outlines.
+- Amber: a statutory reconstruction with unresolved county crosswalks. The assigned portions are drawn while unresolved counties stay gray.
+- Gray: no boundary assertion. A partial reconstruction is not a period-accurate map.
+
+Known remaining limitations: historical state/territory outlines, former counties and county splits, the District of Potomac crossing present state lines, judicial jurisdiction outside modern states (including Indian Territory), exact geographies of reservations and national parks, and full circuit realignments. The FJC tables sometimes use enactment rather than effective dates; confirmed delayed dates were used for the 1978 New York and 1980 North Carolina/Texas changes, and the 1911 South Carolina judicial code (effective 1912). Some other dates still require statutory audit. Present-day and historical court lines are not assumed identical. The ICPSR/Newberry geometry import remains a separate next step.
