@@ -1,0 +1,239 @@
+/* Historical court geography (separate from the live district, circuit and SCOTUS maps).
+ * Date changes replace the geometry layer, following the Congressional Map's approach.
+ * No unverified multi-district historical lines are fabricated.
+ */
+document.addEventListener("DOMContentLoaded", () => {
+  const panel=document.getElementById("historyPanel");
+  const tab=document.getElementById("historyTab");
+  const date=document.getElementById("historyDate");
+  const slider=document.getElementById("historyYear");
+  const status=document.getElementById("historicalGeoStatus");
+  const box=document.getElementById("historicalMap");
+  if(!panel||!tab||!date||!slider||!status||!box||!window.L||!window.topojson)return;
+
+  const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
+  const layer=L.geoJSON(null,{style:feature=>({
+    color:feature.properties.quality==="verified-legal"?"#3d5d4d":"#777",
+    weight:feature.properties.quality==="verified-legal"?1.5:0.7,
+    fillColor:feature.properties.quality==="verified-legal"?"#77a6a0":"#c8cdd0",
+    fillOpacity:feature.properties.quality==="verified-legal"?.70:.27,
+    dashArray:feature.properties.quality==="modern-reference"?"4 3":null
+  }),onEachFeature:(f,l)=>{
+    l.bindTooltip(f.properties.name,{sticky:true});
+    l.on("click",()=>showCourt(f.properties,l));
+  }}).addTo(map);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    attribution:"© OpenStreetMap contributors"
+  }).addTo(map);
+  const stateNames={
+    AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",
+    CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",
+    IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",
+    ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",
+    MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",
+    NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",
+    NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",
+    PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",
+    TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",
+    WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",DC:"District of Columbia",
+    PR:"Puerto Rico",GU:"Guam",VI:"Virgin Islands",MP:"Northern Mariana Islands"
+  };
+  let topology=null,periods=[],manifest=null,visible=false,loadPromise=null,requestNumber=0;
+  let statePolygons=new Map();
+  const escape=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const inside=(start,end,d)=>start<=d&&(!end||d<end);
+  const selectedDate=()=>date.value||"1900-01-01";
+  function stateGeometry(state) {
+    if(statePolygons.has(state))return statePolygons.get(state);
+    const geoms=topology.objects.districts.geometries.filter(g=>g.properties?.state===state);
+    if(!geoms.length)return null;
+    const merged=topojson.merge(topology,geoms);
+    statePolygons.set(state,merged);
+    return merged;
+  }
+  // Clip one polygon to a constant latitude. FJC specifies California's 1850
+  // Northern/Southern court boundary as exactly 37 degrees N.
+  function clipRing(ring,latitude,north) {
+    if(!Array.isArray(ring)||ring.length<4)return null;
+    const source=ring.slice(0,-1),output=[];
+    const isInside=p=>north?p[1]>=latitude:p[1]<=latitude;
+    for(let i=0;i<source.length;i++){
+      const a=source[i],b=source[(i+1)%source.length],inA=isInside(a),inB=isInside(b);
+      if(inA)output.push(a);
+      if(inA!==inB && b[1]!==a[1]){
+        const t=(latitude-a[1])/(b[1]-a[1]);
+        output.push([a[0]+t*(b[0]-a[0]),latitude]);
+      }
+    }
+    if(output.length<3)return null;
+    output.push(output[0]);
+    return output;
+  }
+  function clipState(g,latitude,north){
+    const polys=g.type==="MultiPolygon"?g.coordinates:[g.coordinates];
+    const clipped=[];
+    for(const poly of polys){
+      const outer=clipRing(poly[0],latitude,north);
+      if(!outer)continue;
+      const holes=poly.slice(1).map(r=>clipRing(r,latitude,north)).filter(Boolean);
+      clipped.push([outer,...holes]);
+    }
+    return {type:"MultiPolygon",coordinates:clipped};
+  }
+  const feature=(geometry,name,quality,extra={})=>({
+    type:"Feature",geometry,properties:{name,quality,...extra}
+  });
+  function observedPeriod(state,d){
+    return periods.find(p=>p.state===state&&inside(p.start,p.end,d));
+  }
+  function legalFeatures(d){
+    const shapes=[];
+    for(const [state,label] of Object.entries(stateNames)){
+      const geometry=stateGeometry(state);
+      if(!geometry)continue;
+      const info=observedPeriod(state,d);
+      if(info?.type==="latitude-split"){
+        for(const [i,north] of [true,false].entries()){
+          const clipped=clipState(geometry,info.latitude,north);
+          if(!clipped.coordinates.length)continue;
+          shapes.push(feature(clipped,info.labels[i],"verified-legal",{
+            court:info.labels[i],state,source:info.source,geometry_note:"Historical latitude division, rendered against modern state outline."
+          }));
+        }
+      }else if(info?.type==="statewide"){
+        shapes.push(feature(geometry,info.label,"verified-legal",{
+          court:info.label,state,source:info.source,
+          geometry_note:"Historically statewide judicial district; modern external state outline."
+        }));
+      }else{
+        shapes.push(feature(geometry,label+" — boundaries not yet reconstructed","unverified",{
+          state,geometry_note:"Modern state outline for orientation only; no historical judicial district boundary is asserted."
+        }));
+      }
+    }
+    return {type:"FeatureCollection",features:shapes};
+  }
+  function presentFeatures(d){
+    // Modern geographic layer is a REFERENCE, not a historical GIS source.
+    const geoms=topojson.feature(topology,topology.objects.districts);
+    return {type:"FeatureCollection",features:geoms.features.map(f=>{
+      const p=f.properties||{};
+      return feature(f.geometry,p.name||"Federal judicial district","modern-reference",{
+        code:p.jdcode,state:p.state,court:p.name,
+        geometry_note:"Modern judicial district shape. Historical boundary unchangedness has not been independently verified."
+      });
+    })};
+  }
+  function courtJudges(prop){
+    const people=window.fjcHistoricalRecords||[];
+    const d=selectedDate();
+    return people.filter(j=>{
+      if(j.court_type!=="U.S. District Court"||j.start>d||(j.end&&d>=j.end))return false;
+      if(prop.code!=null)return j.map_ref==="district:"+prop.code;
+      if(prop.court){
+        const tail=(j.court.split(" for the ").pop()||"").toLowerCase();
+        return tail===prop.court.toLowerCase();
+      }
+      // In the state-outline fallback, no individual court's geography is implied.
+      const name=stateNames[prop.state];
+      return Boolean(name&&j.court.toLowerCase().includes(name.toLowerCase()));
+    });
+  }
+  function showCourt(p,shape) {
+    shape.setStyle({weight:3});
+    const current=courtJudges(p).sort((a,b)=>a.name.localeCompare(b.name));
+    let html="<strong>"+escape(p.name)+"</strong><p>"+escape(p.geometry_note||"")+"</p>";
+    if(p.source)html+='<p><a href="'+escape(p.source)+'" target="_blank" rel="noopener noreferrer">FJC legislative source</a></p>';
+    html+="<p><strong>"+current.length+" FJC judicial-service records</strong> on "+escape(selectedDate())+"</p>";
+    if(!current.length)html+="<p>No recorded judge found, or this court cannot yet be matched to a geographic jurisdiction.</p>";
+    else{
+      html+="<ul>"+current.slice(0,35).map(j=>'<li><a target="_blank" rel="noopener" href="https://www.fjc.gov/node/'+
+        encodeURIComponent(j.nid)+'">'+escape(j.name)+'</a>'+(j.senior&&j.senior<=selectedDate()?" (senior)":"")+"</li>").join("")+"</ul>";
+      if(current.length>35)html+="<p>Showing first 35 judges.</p>";
+    }
+    shape.bindPopup(html,{maxWidth:400,maxHeight:360}).openPopup();
+    shape.once("popupclose",()=>shape.setStyle({weight:p.quality==="verified-legal"?1.5:.7}));
+  }
+  async function fetchJSON(path){
+    const response=await fetch(path);
+    if(!response.ok)throw Error(path+": "+response.status);
+    return response.json();
+  }
+  async function load(){
+    if(topology)return;
+    if(loadPromise)return loadPromise;
+    loadPromise=(async()=>{
+      const [topo,legislative]=await Promise.all([
+        fetchJSON("us.json"),fetchJSON("historical-boundary-periods.json")
+      ]);
+      if(topo.type!=="Topology"||!topo.objects?.districts)throw Error("No district topology");
+      if(!Array.isArray(legislative.periods))throw Error("No FJC periods");
+      topology=topo;
+      periods=legislative.periods;
+      // Optional prevalidated GIS snapshots; no file means source-based partial reconstruction.
+      try{
+        const m=await fetchJSON("historical-geography/manifest.json");
+        if(m.status==="verified"&&Array.isArray(m.years))manifest=m;
+      }catch(_){}
+    })();
+    try{await loadPromise;}finally{loadPromise=null;}
+  }
+  async function updateMap(){
+    if(!visible)return;
+    const generation=++requestNumber;
+    const d=selectedDate();
+    slider.value=String(Number(d.slice(0,4)));
+    if(!topology){status.textContent="Loading court boundaries…";try{await load();}catch(e){
+      status.textContent="Historical court geometry could not load; the roster remains available.";
+      console.error(e);return;
+    }}
+    let data=null;
+    let explanation="";
+    if(manifest){
+      const year=Number(d.slice(0,4));
+      const item=manifest.years.find(v=>v.year===year);
+      if(item){
+        try{
+          const raw=await fetchJSON("historical-geography/"+item.file);
+          if(raw.type==="FeatureCollection"&&Array.isArray(raw.features)){
+            data=raw;
+            // Real shapefile imports must carry mapped court IDs.
+            if(!data.features.every(f=>f.properties?.map_ref))data=null;
+            else explanation="Verified historical district GIS for "+year+".";
+          }
+        }catch(e){console.warn("Historical snapshot unavailable",e);}
+      }
+    }
+    if(!data){
+      if(d>="2000-01-01"){
+        data=presentFeatures(d);
+        explanation="Present-day court shapes shown as a reference; not certified historical boundaries.";
+      }else{
+        data=legalFeatures(d);
+        explanation="Source-verified court divisions are colored teal; gray areas have no reconstructed internal court boundaries. Outer state outlines are modern.";
+      }
+    }
+    if(generation!==requestNumber)return;
+    layer.clearLayers();
+    layer.addData(data);
+    status.textContent=selectedDate()+" — "+explanation;
+    map.invalidateSize();
+  }
+  function onShow(){
+    visible=true;
+    // Defer until the tab's previous handler has unhidden the panel.
+    setTimeout(()=>{map.invalidateSize();updateMap();},0);
+  }
+  tab.addEventListener("click",onShow);
+  for(const id of ["districtTab","circuitTab","scotusTab"]){
+    document.getElementById(id)?.addEventListener("click",()=>{visible=false;});
+  }
+  slider.addEventListener("input",()=>{
+    const year=Number(slider.value);
+    date.value=String(year).padStart(4,"0")+"-01-01";
+    date.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  date.addEventListener("input",()=>{if(visible)updateMap();});
+  window.addEventListener("fjc-historical-records-ready",()=>{if(visible)updateMap();});
+});
