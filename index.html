@@ -47,10 +47,11 @@
   <h1>Map of the U.S. Federal Court System</h1>
 
   <div id="schoolSearch" style="margin-bottom: 20px;">
-    <input id="schoolInput" type="text" placeholder="Search degrees and teaching institutions" style="width: 300px; padding: 5px;">
+    <input id="schoolInput" type="text" placeholder="Search institutions, parties, professions or backgrounds" style="width: 300px; padding: 5px;">
     <div id="suggestions" style="border: 1px solid #ccc; max-height: 200px; overflow-y: auto; display: none;"></div>
     <button id="searchBtn" style="padding: 5px 10px; margin-left: 10px;">Search</button>
     <button id="clearBtn" style="padding: 5px 10px; margin-left: 10px;">Clear</button>
+    <div id="schoolCount" role="status" style="font-size:13px;margin-top:5px;"></div>
   </div>
 
   <div id="tabs">
@@ -77,6 +78,7 @@
     <div id="scotusMap" style="display:none"></div>
     <div id="historicalContent" hidden>
     <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
+    <div id="historyDiagnostics" hidden style="display:none !important;">
     <p id="historicalGeoStatus" aria-live="polite">Choose a date to load judicial boundaries.</p>
     <p id="historyWarNote" hidden style="padding:8px 12px;background:#fff2dc;border-left:3px solid #b87932;"><strong>Civil War:</strong> These are congressionally authorized U.S. court boundaries, not a map of military control or courts actually in session. Many Southern U.S. courts ceased operations; the Confederacy established separate district courts. <a href="https://www.fjc.gov/history/public-speaking-resources/judiciary-during-us-civil-war" target="_blank" rel="noopener noreferrer">FJC history</a>.</p>
     <p data-district-legend class="history-attribution" style="line-height:1.9;"><span style="border:1px solid #3388ff;padding:4px 8px;">Solid: source-matched</span> <span style="border:1px dashed #3388ff;padding:4px 8px;">Dashed: inferred or reference</span> <span style="background:#c8cdd0;padding:4px 8px;border:1px solid #777;">Unresolved/context</span></p>
@@ -96,6 +98,7 @@
     <p id="historyStatus" aria-live="polite">Loading FJC historical roster…</p>
     <div id="historyResults"></div>
     <p class="history-attribution">Data: <a href="https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export" target="_blank" rel="noopener noreferrer">Federal Judicial Center</a>. Historical service dates are distinct from nominations and confirmations. State/territory geography: <a href="https://github.com/lmullen/historical-us-boundaries" target="_blank" rel="noopener noreferrer">Newberry Atlas via Lincoln Mullen</a>.</p>
+    </div>
     </div>
   </section>
 
@@ -133,8 +136,9 @@
   <img src="right-shadow.png" id="rightShadow">
 
   <script src="court-colors.js?v=1"></script>
-  <script src="script.js?v=6"></script>
-  <script defer src="historical.js?v=6"></script>
+  <script src="judge-search.js?v=1"></script>
+  <script src="script.js?v=7"></script>
+  <script defer src="historical.js?v=7"></script>
   <script defer src="historical-geography.js?v=6"></script>
 </body>
 </html>

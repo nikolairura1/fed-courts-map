@@ -261,8 +261,17 @@ function showPortraitPlaceholder(imgEl) {
     return 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(j.name || 'federal judge');
   }
 
+  let judgeBackgrounds={};
+  const backgroundPromise=fetch("judge-backgrounds.json?v=1").then(r=>r.ok?r.json():null).then(x=>{judgeBackgrounds=x?.people||{};return judgeBackgrounds;}).catch(()=>judgeBackgrounds);
+  const escapeBio=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  function careerDetails(j){
+    const career=(j.professional_career||[]).filter(Boolean);
+    return career.length?'<details style="margin-top:8px"><summary style="cursor:pointer">Professional career ('+career.length+')</summary><ul>'+career.map(x=>'<li>'+escapeBio(x)+'</li>').join('')+'</ul></details>':'';
+  }
   function portraitHtml(j) {
-    const safeTitle = cleanWikiTitle(j.wiki_title || j.name);
+    const bg=judgeBackgrounds[String(j.fjc_nid||j.nid)]||{};
+    if(!j.image_url&&bg.image_url)j={...bg,...j,image_url:bg.image_url,wikipedia_url_verified:bg.wikipedia_url_verified,wiki_title:bg.wikipedia_url_verified?decodeURIComponent(bg.wikipedia_url_verified.split("/wiki/").pop()):""};
+    const safeTitle = cleanWikiTitle(j.wiki_title || (j.portrait_source==="Wikidata P18, exact FJC identifier"?"":j.name));
     const initial = j.image_url ? fixCommonsThumbUrl(j.image_url, 250) : null;
     const fjcUrl = j.fjc_nid ? 'https://www.fjc.gov/node/' + encodeURIComponent(j.fjc_nid) : null;
     const titleAttr = safeTitle.replace(/"/g, '&quot;');
@@ -271,9 +280,10 @@ function showPortraitPlaceholder(imgEl) {
       : j.wikipedia_url_verified
         ? `<img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="40" height="50" style="object-fit:cover;border-radius:3px;border:1px solid #ddd" data-wikititle="${titleAttr}" loading="lazy" alt="Portrait of ${String(j.name || 'judge').replace(/"/g, '&quot;')}" onload="if(!this.dataset.portraitTried) window.handlePortraitError(this)">`
         : '<span style="width:40px;height:50px;background:#f5f5f5;border:1px solid #ddd;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#777;text-align:center;">No Photo</span>';
+    const credit=bg.image_url&&j.image_url===bg.image_url&&bg.portrait_source_url?'<small style="display:block;"><a href="'+escapeBio(bg.portrait_source_url)+'" target="_blank" rel="noopener noreferrer">Source</a></small>':"";
     return fjcUrl
-      ? `<a href="${fjcUrl}" target="_blank" rel="noopener noreferrer" title="Official FJC biography of ${String(j.name || '').replace(/"/g, '&quot;')}" aria-label="FJC biography of ${String(j.name || '').replace(/"/g, '&quot;')}" style="display:inline-block;">${portrait}</a>`
-      : portrait;
+      ? `<a href="${fjcUrl}" target="_blank" rel="noopener noreferrer" title="Official FJC biography of ${String(j.name || '').replace(/"/g, '&quot;')}" aria-label="FJC biography of ${String(j.name || '').replace(/"/g, '&quot;')}" style="display:inline-block;">${portrait}</a>${credit}`
+      : portrait+credit;
   }
 
   function presidentPortraitHtml(j) {
@@ -454,9 +464,9 @@ function showPortraitPlaceholder(imgEl) {
         const assigned=/^None \(/i.test(r.president||'');
         const prior=assigned?(window.fjcHistoricalRecords||[]).filter(x=>x.nid===r.nid&&x.start<r.start&&x.president&&!/^None \(/i.test(x.president)).sort((a,b)=>b.start.localeCompare(a.start))[0]:null;
         const j={...bio,name:r.name,fjc_nid:r.nid,appointed_by:prior?.president||r.president||'',assumed_office:prior?.start||r.start};
-        const education=(r.education||[]).filter(x=>x.school).map(x=>'<div>'+esc(x.school)+(x.degree?' — '+esc(x.degree):'')+(x.year?' ('+esc(x.year)+')':'')+'</div>').join('');
+        const education=(r.education||[]).filter(x=>x.school).map(x=>esc(x.school)+(x.degree||x.year?" ("+[x.degree,x.year].filter(Boolean).map(esc).join(", ")+")":"")).join("; ");
         const career=(r.professional_career||[]).filter(Boolean);
-        const careerHtml=career.length?'<details style="margin-top:6px"><summary>Professional career ('+career.length+')</summary><ul>'+career.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'';
+        const careerHtml=careerDetails(r);
         const appointment=assigned?'<div>'+esc(r.president)+'</div>'+(prior?'<small>Previous appointment: '+esc(prior.president)+' ('+esc(prior.start)+')</small>':''):esc(j.appointed_by||'Not yet available');
         const link=r.nid?'https://www.fjc.gov/node/'+encodeURIComponent(r.nid):judgeProfileUrl(j);
         const party=presidentParty?.[j.appointed_by]||'';
@@ -469,8 +479,8 @@ function showPortraitPlaceholder(imgEl) {
     const active=records.filter(r=>!r.senior||r.senior>date),senior=records.filter(r=>r.senior&&r.senior<=date);
     showJudgePopup('<h2>'+esc(title)+'</h2><p>Serving on '+esc(date)+'</p><p><small>Education and career entries are lifetime FJC biographical records and may include later activities.</small></p>'+
       (note?'<p>'+esc(note)+'</p>':'')+
-      '<section class="judge-roster-section"><h3>'+(kind==='scotus'?'Sitting Justices':'Active Judges')+'</h3>'+table(active)+'</section>'+
-      '<section class="judge-roster-section"><h3>'+(kind==='scotus'?'Senior / Retired Justices':'Senior Judges')+'</h3>'+table(senior)+'</section>');
+      '<h4>'+(kind==='scotus'?'Sitting Justices':'Active Judges')+'</h4>'+table(active)+
+      '<h4>'+(kind==='scotus'?'Senior / Retired Justices':'Senior Judges')+'</h4>'+table(senior));
   };
 
   // The shared timeline controller owns tab visibility and preserves each map's viewport.
@@ -716,170 +726,79 @@ function showPortraitPlaceholder(imgEl) {
       "Andrew Johnson":commonPortrait("Andrew Johnson photo portrait head and shoulders, c1870-1880-Edit1.jpg")
     });
 
-    // Academic search is intentionally isolated: failures cannot stop map loading.
+    // Unified congressional-style background search for historical and current dates.
     try {
-      const institutionIndex = new Map();
-      const escapeSchool = v => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-      const schoolInput = document.getElementById('schoolInput');
-      const suggestions = document.getElementById('suggestions');
-      const searchBtn = document.getElementById('searchBtn');
-      const clearBtn = document.getElementById('clearBtn');
-      const careerRole = /\b(professor|lecturer|instructor|faculty|teaching fellow|adjunct|visiting scholar|dean of|law school dean)\b/i;
-      function careerAppointments(j) {
-        if (Array.isArray(j.academic_appointments)) return j.academic_appointments;
-        return (j.professional_career || []).flatMap(v => String(v).split(/;\s*/))
-          .filter(v => careerRole.test(v)).map(v => ({description:v.trim()}));
-      }
-      function institutionName(description) {
-        // Do not infer employment from degrees; accept only explicitly academic career entries.
-        const patterns = [
-          /\bUniversity of [A-Za-zÀ-ž&.' -]+/i,
-          /\b[A-Za-zÀ-ž&.' -]+? University\b/i,
-          /\b[A-Za-zÀ-ž&.' -]+? (?:Law School|School of Law|College of Law)\b/i
-        ];
-        for (const pattern of patterns) {
-          const match = description.match(pattern);
-          if (match) {
-            let name = match[0].replace(/^(?:at|of|the|and|for|with|professor at|lecturer at)\s+/i,'').trim();
-            name = name.replace(/\s+(?:from|through|to|and|at|of)\s*$/i,'').trim();
-            if (name.length > 4) return name;
-          }
-        }
-        return '';
-      }
-      function addInstitution(name, j, court, connection) {
-        if (typeof name !== 'string' || !name.trim()) return;
-        name = name.trim();
-        if (!institutionIndex.has(name)) institutionIndex.set(name, new Map());
-        const id = String(j.fjc_nid || j.name) + ':' + court;
-        const records = institutionIndex.get(name);
-        if (!records.has(id)) records.set(id,{judge:j,court,connections:[]});
-        const list = records.get(id).connections;
-        if (!list.some(c=>c.type===connection.type && c.description===connection.description))
-          list.push(connection);
-      }
-      const visited = new Set();
-      for (const [kind, groups] of [['district',judges.by_jdcode || {}],['circuit',judges.by_circuit || {}]]) {
-        for (const [key, entry] of Object.entries(groups)) {
-          const court = entry.district_name || (kind === 'district' ? 'District ' : 'Circuit ') + key;
-          for (const j of [...(entry.judges || []),...(entry.senior_judges || [])]) {
-            const identity = String(j.fjc_nid || j.name) + ':' + kind + ':' + key;
-            if (visited.has(identity)) continue;
-            visited.add(identity);
-            for (const item of j.education_items || [])
-              addInstitution(item.school,j,court,{type:'degree',description:(item.degree || '')+'|'+(item.year || ''),item});
-            for (const item of careerAppointments(j)) {
-              const description = String(item.description || '').trim();
-              if (!description) continue;
-              addInstitution(item.institution || institutionName(description) || description,j,court,
-                {type:'faculty',description,item});
-            }
+      const ui=window.fjcJudgeSearch;
+      const input=document.getElementById("schoolInput"),suggestions=document.getElementById("suggestions"),count=document.getElementById("schoolCount");
+      const searchButton=document.getElementById("searchBtn"),clearButton=document.getElementById("clearBtn");
+      let selected=null,request=0,cache=null,cacheRecords=null,cacheProfiles=null;
+      const current=[],bioById=new Map();
+      for(const [kind,groups] of [["district",judges.by_jdcode||{}],["circuit",judges.by_circuit||{}]]){
+        for(const [code,entry] of Object.entries(groups)){
+          for(const j of [...(entry.judges||[]),...(entry.senior_judges||[])]){
+            const nid=String(j.fjc_nid||j.name);
+            bioById.set(nid,j);
+            const state=kind==="district"?districtsGeoJSON.features.find(x=>String(x.properties.jdcode)===String(code))?.properties.state:"";
+            const court=j.service?.find(x=>x.court)?.court||entry.district_name||(kind==="district"?"District ":"Circuit ")+code;
+            current.push({nid,name:j.name,court,court_type:kind==="district"?"U.S. District Court":"U.S. Court of Appeals",state,start:j.assumed_office||"1789-09-24",end:"",president:j.appointed_by||"",education:j.education_items||[],professional_career:j.professional_career||[],map_ref:kind+":"+code});
           }
         }
       }
-      const institutions = [...institutionIndex.keys()].sort();
-      let historicIndex=null,historicIndexSource=null;
-      function historyInstitutions(){
-        const records=window.fjcHistoricalRecords||[];
-        if(historicIndexSource===records&&historicIndex)return historicIndex;
-        historicIndexSource=records;
-        historicIndex=new Map();
-        const people=new Map();
-        for(const r of records){
-          if(!people.has(r.nid))people.set(r.nid,{judge:{name:r.name,fjc_nid:r.nid},services:[],education:r.education||[],career:r.professional_career||[]});
-          people.get(r.nid).services.push(r);
+      async function data(){
+        await backgroundPromise;
+        if(!window.fjcHistoricalRecords&&window.fjcGetHistoryRecords)await window.fjcGetHistoryRecords();
+        const records=window.fjcHistoricalRecords||current;
+        if(cacheRecords!==records||cacheProfiles!==judgeBackgrounds){
+          cache=ui.catalog([...records,...current],judgeBackgrounds,presidentParty);
+          cacheRecords=records;cacheProfiles=judgeBackgrounds;
         }
-        function add(name,person,connection){
-          if(!name||!name.trim())return;
-          name=name.trim();
-          if(!historicIndex.has(name))historicIndex.set(name,new Map());
-          const byId=historicIndex.get(name);
-          const id=person.judge.fjc_nid;
-          if(!byId.has(id))byId.set(id,{...person,connections:[]});
-          const connections=byId.get(id).connections;
-          if(!connections.some(c=>c.type===connection.type&&c.description===connection.description))connections.push(connection);
-        }
-        for(const person of people.values()){
-          for(const item of person.education)add(item.school,person,{type:"degree",description:(item.degree||"")+"|"+(item.year||""),item});
-          for(const item of careerAppointments({professional_career:person.career})){
-            const description=item.description||"";
-            add(institutionName(description)||description,person,{type:"faculty",description,item});
-          }
-        }
-        return historicIndex;
+        return {records,terms:cache};
       }
-      const historyDate=()=>{const input=document.getElementById('historyDate');return input&&input.value!==input.max?input.value:null;};
-      function historicMatches(query,date){
-        const found=new Map();
-        for(const [name,people] of historyInstitutions()){
-          if(!name.toLowerCase().includes(query.toLowerCase()))continue;
-          for(const [id,record] of people){
-            const services=record.services.filter(r=>r.start<=date&&(!r.end||date<r.end));
-            if(!services.length)continue;
-            if(!found.has(id))found.set(id,{...record,court:[...new Set(services.map(r=>r.court))].join("; "),connections:[]});
-            for(const c of record.connections)if(!found.get(id).connections.some(x=>x.type===c.type&&x.description===c.description))found.get(id).connections.push(c);
-          }
-        }
-        return [...found.values()].sort((a,b)=>a.judge.name.localeCompare(b.judge.name));
-      }
-      function matches(query) {
-        const found = new Map();
-        for (const [name, records] of institutionIndex) {
-          if (!name.toLowerCase().includes(query.toLowerCase())) continue;
-          for (const [id, record] of records) {
-            if (!found.has(id)) found.set(id,{...record,connections:[]});
-            for (const c of record.connections)
-              if (!found.get(id).connections.some(x=>x.type===c.type && x.description===c.description))
-                found.get(id).connections.push(c);
-          }
-        }
-        return [...found.values()].sort((a,b)=>a.judge.name.localeCompare(b.judge.name));
-      }
-      schoolInput.addEventListener('input', () => {
-        const query = schoolInput.value.trim().toLowerCase();
+      function date(){return document.getElementById("historyDate").value;}
+      function isPresent(){const el=document.getElementById("historyDate");return el.value===el.max;}
+      async function suggest(){
+        selected=null;
+        const q=input.value.trim(),generation=++request;
+        if(!q){suggestions.style.display="none";return;}
+        const {terms}=await data();
+        if(generation!==request||input.value.trim()!==q)return;
         suggestions.replaceChildren();
-        if (query.length < 2) { suggestions.style.display='none'; return; }
-        const names=historyDate()?[...historyInstitutions().keys()].sort():institutions;
-        for (const name of names.filter(n=>n.toLowerCase().includes(query)).slice(0,10)) {
-          const div = document.createElement('div');
-          div.textContent=name;
-          div.style.cssText='padding:5px;cursor:pointer';
-          div.addEventListener('click',()=>{schoolInput.value=name;suggestions.style.display='none';});
-          suggestions.appendChild(div);
+        for(const option of ui.suggestions(q,terms)){
+          const btn=document.createElement("button");btn.type="button";btn.textContent=option.label+" · "+option.group;
+          btn.style.cssText="display:block;width:100%;padding:6px 10px;text-align:left;border:0;background:white;cursor:pointer";
+          btn.addEventListener("click",()=>{input.value=option.label;selected=option;suggestions.style.display="none";search();});
+          suggestions.append(btn);
         }
-        suggestions.style.display = suggestions.childElementCount ? 'block' : 'none';
-      });
-      clearBtn.addEventListener('click',()=>{schoolInput.value='';suggestions.style.display='none';});
-      searchBtn.addEventListener('click',async()=>{
-        const query=schoolInput.value.trim();
-        if (!query) return;
-        let output='<h2>Academic connections: '+escapeSchool(query)+'</h2>';
-        const date=historyDate();
-        if(date&&window.fjcGetHistoryRecords)await window.fjcGetHistoryRecords();
-        if(date!==historyDate())return;
-        if(date)output+='<p>Judges serving on '+escapeSchool(date)+'. Lifetime FJC academic connections (may include later activities).</p>';
-        const results=date?historicMatches(query,date):matches(query);
-        if (!results.length) {showJudgePopup(output+'<p>No judges found.</p>');return;}
-        output+='<table style="border-collapse:collapse;width:100%"><tr><th>Portrait</th><th>Judge</th><th>Court</th><th>Degree or appointment (dates)</th></tr>';
-        for (const record of results) {
-          const j=record.judge;
-          const descriptions=record.connections.map(c=>{
-            if (c.type==='degree') return '<div><strong>Degree:</strong> '+escapeSchool(c.item.school||'')+' — '+escapeSchool(c.item.degree || 'Degree unspecified')+
-              ' ('+escapeSchool(c.item.year || 'year not listed')+')</div>';
-            const desc=c.description;
-            return '<div><strong>Teaching / faculty:</strong> '+escapeSchool(desc)+
-              (/\b(?:18|19|20)\d{2}\b/.test(desc)?'':' (dates not listed)')+'</div>';
-          }).join('');
-          output+='<tr><td>'+portraitHtml(j)+'</td><td><a target="_blank" rel="noopener noreferrer" href="'+
-            escapeSchool(date&&j.fjc_nid?'https://www.fjc.gov/node/'+encodeURIComponent(j.fjc_nid):judgeProfileUrl(j))+'">'+escapeSchool(j.name)+'</a></td><td>'+
-            escapeSchool(record.court)+'</td><td>'+descriptions+'</td></tr>';
+        suggestions.style.display=suggestions.childElementCount?"block":"none";
+      }
+      async function search(){
+        const q=input.value.trim();if(!q)return;
+        const d=date(),present=isPresent(),generation=++request;
+        suggestions.style.display="none";
+        const {records,terms}=await data();
+        if(generation!==request||date()!==d||input.value.trim()!==q)return;
+        const criteria=selected||ui.find(q,terms);
+        const results=ui.run(q,criteria,present?current:records,judgeBackgrounds,d);
+        const allTime=ui.run(q,criteria,records,judgeBackgrounds,null);
+        const title=criteria?.label||q;
+        const stats=results.length.toLocaleString()+" judges on "+d+" · "+allTime.length.toLocaleString()+" all-time FJC matches";
+        if(count)count.textContent=stats;
+        let html="<h2>"+escapeBio(title)+"</h2><p>"+escapeBio(stats)+"</p>";
+        if(!results.length){showJudgePopup(html+"<p>No matching documented records.</p>");return;}
+        html+='<table style="border-collapse:collapse;width:100%"><tr><th>Portrait</th><th>Name</th><th>Court</th><th>Matching background / evidence</th></tr>';
+        for(const item of results){
+          const r=item.judge,j={...bioById.get(String(r.nid)),name:r.name,fjc_nid:r.nid};
+          html+='<tr><td style="border:1px solid #ccc;padding:5px">'+portraitHtml(j)+'</td><td style="border:1px solid #ccc;padding:5px"><a href="https://www.fjc.gov/node/'+encodeURIComponent(r.nid)+'" target="_blank" rel="noopener noreferrer">'+escapeBio(r.name)+'</a></td><td style="border:1px solid #ccc;padding:5px">'+escapeBio(item.courts.join("; "))+'</td><td style="border:1px solid #ccc;padding:5px">'+item.evidence.map(x=>'<div>'+escapeBio(x)+'</div>').join("")+'</td></tr>';
         }
-        showJudgePopup(output+'</table>');
-      });
-    } catch (academicSearchError) {
-      console.error('Academic search unavailable; map remains usable:',academicSearchError);
-    }
+        html+="</table><p><small>Source: FJC service, education, career and demographic records. Known future education and career start years are excluded. War-era service is not proof of deployment; party is that of the appointing president, not the judge.</small></p>";
+        showJudgePopup(html);
+      }
+      input.addEventListener("input",suggest);
+      input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();search();}if(e.key==="Escape")suggestions.style.display="none";});
+      searchButton.addEventListener("click",search);
+      clearButton.addEventListener("click",()=>{++request;selected=null;input.value="";suggestions.style.display="none";if(count)count.textContent="";});
+      window.addEventListener("fjc-timeline-view",()=>{++request;suggestions.style.display="none";if(count)count.textContent="";});
+    }catch(error){console.error("Background search unavailable:",error);}
 
   }catch (e) {
     console.error(e);
@@ -923,7 +842,7 @@ function showPortraitPlaceholder(imgEl) {
         const img = portraitHtml(j);
         const nameLink = '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + j.name.replace(/`/g, "&#96;") + '</a>';
         const party = presidentParty[j.appointed_by] || '';
-        html += `<tr><td style="border:1px solid #ccc;padding:5px;">${img}</td><td style="border:1px solid #ccc;padding:5px;">${nameLink}</td><td style="border:1px solid #ccc;padding:5px;"><div>${j.appointed_by || ''} (${party})</div><div style="display:flex;align-items:center;justify-content:center;margin-top:5px;">${presidentPortraitHtml(j)}<span style="margin-left:5px;">${partyPortraitHtml(party)}</span></div></td><td style="border:1px solid #ccc;padding:5px;">${j.education || ''}</td></tr>`;
+        html += `<tr><td style="border:1px solid #ccc;padding:5px;">${img}</td><td style="border:1px solid #ccc;padding:5px;">${nameLink}</td><td style="border:1px solid #ccc;padding:5px;"><div>${j.appointed_by || ''} (${party})</div><div style="display:flex;align-items:center;justify-content:center;margin-top:5px;">${presidentPortraitHtml(j)}<span style="margin-left:5px;">${partyPortraitHtml(party)}</span></div></td><td style="border:1px solid #ccc;padding:5px;">${j.education || ''}${careerDetails(j)}</td></tr>`;
       });
       return html + '</table>';
     }
@@ -1009,7 +928,7 @@ function showPortraitPlaceholder(imgEl) {
               const img = portraitHtml(j);
               const nameLink = '<a href="' + url + '" target="_blank">' + j.name.replace(/`/g, "&#96;") + "</a>";
               const party = presidentParty[j.appointed_by] || "";
-              htmlList += `<tr><td style="border: 1px solid #ccc; padding: 5px;">${img}</td><td style="border: 1px solid #ccc; padding: 5px;">${nameLink}</td><td style="border: 1px solid #ccc; padding: 5px;"><div>${j.appointed_by || ''} (${party})</div><div style="display: flex; align-items: center; justify-content: center; margin-top: 5px;">${presidentPortraitHtml(j)}<span style="margin-left: 5px;">${partyPortraitHtml(party)}</span></div></td><td style="border: 1px solid #ccc; padding: 5px;">${j.education || ''}</td></tr>`;
+              htmlList += `<tr><td style="border: 1px solid #ccc; padding: 5px;">${img}</td><td style="border: 1px solid #ccc; padding: 5px;">${nameLink}</td><td style="border: 1px solid #ccc; padding: 5px;"><div>${j.appointed_by || ''} (${party})</div><div style="display: flex; align-items: center; justify-content: center; margin-top: 5px;">${presidentPortraitHtml(j)}<span style="margin-left: 5px;">${partyPortraitHtml(party)}</span></div></td><td style="border: 1px solid #ccc; padding: 5px;">${j.education || ''}${careerDetails(j)}</td></tr>`;
             });
 
             htmlList += "</table>";
@@ -1027,7 +946,7 @@ function showPortraitPlaceholder(imgEl) {
               const img = portraitHtml(j);
               const nameLink = '<a href="' + url + '" target="_blank">' + j.name.replace(/`/g, "&#96;") + "</a>";
               const party = presidentParty[j.appointed_by] || "";
-              htmlList += `<tr><td style="border: 1px solid #ccc; padding: 5px;">${img}</td><td style="border: 1px solid #ccc; padding: 5px;">${nameLink}</td><td style="border: 1px solid #ccc; padding: 5px;"><div>${j.appointed_by || ''} (${party})</div><div style="display: flex; align-items: center; justify-content: center; margin-top: 5px;">${presidentPortraitHtml(j)}<span style="margin-left: 5px;">${partyPortraitHtml(party)}</span></div></td><td style="border: 1px solid #ccc; padding: 5px;">${j.education || ''}</td></tr>`;
+              htmlList += `<tr><td style="border: 1px solid #ccc; padding: 5px;">${img}</td><td style="border: 1px solid #ccc; padding: 5px;">${nameLink}</td><td style="border: 1px solid #ccc; padding: 5px;"><div>${j.appointed_by || ''} (${party})</div><div style="display: flex; align-items: center; justify-content: center; margin-top: 5px;">${presidentPortraitHtml(j)}<span style="margin-left: 5px;">${partyPortraitHtml(party)}</span></div></td><td style="border: 1px solid #ccc; padding: 5px;">${j.education || ''}${careerDetails(j)}</td></tr>`;
             });
 
             htmlList += "</table>";

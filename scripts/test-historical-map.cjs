@@ -72,6 +72,7 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert.equal(window.document.getElementById("districtMap").style.display,"block");
   assert.equal(window.document.getElementById("historicalContent").hidden,true);
   assert.equal(window.document.getElementById("schoolInput").disabled,false);
+  assert.equal(window.document.getElementById("historyDiagnostics").hidden,true,"Duplicate historical diagnostics and roster must be hidden");
   assert.equal(window.document.getElementById("historyTab"),null,"Separate history tab should be removed");
   const layer=geometryLayers.at(-1);
   assert(layer,"No map layer created");

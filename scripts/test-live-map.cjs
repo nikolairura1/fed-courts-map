@@ -37,6 +37,7 @@ window.fetch=async url=>{
   return {ok:true,json:async()=>JSON.parse(fs.readFileSync(filename,"utf8"))};
 };
 window.eval(fs.readFileSync("court-colors.js","utf8"));
+window.eval(fs.readFileSync("judge-search.js","utf8"));
 window.eval(fs.readFileSync("script.js","utf8"));
 (async()=>{
   await sleep(650);
@@ -48,6 +49,7 @@ window.eval(fs.readFileSync("script.js","utf8"));
   assert.equal(popup?.style.display,"block","District popup did not open");
   assert(window.document.getElementById("judge-popup-content").innerHTML.includes("Louisiana"),
     "District popup did not show selected district");
+  assert(window.document.getElementById("judge-popup-content").textContent.includes("Professional career"),"Modern court roster missing work history");
   const circuit=layers[1].features.find(x=>String(x.feature.properties.jdcode)==="36");
   assert(circuit?.handlers.click,"Circuit click handler missing");
   circuit.handlers.click();
@@ -65,6 +67,12 @@ window.eval(fs.readFileSync("script.js","utf8"));
   window.fjcHistoricalRecords=[{nid:"1",name:"John Marshall",start:"1801-02-04",end:"1835-07-06",court:"Supreme Court of the United States",education:[{school:"College of William and Mary",year:"1780"}],professional_career:[]},{nid:"2",name:"Future Judge",start:"1900-01-01",court:"District Court",education:[{school:"College of William and Mary",year:"1890"}],professional_career:[]}];
   window.document.getElementById("schoolInput").value="William and Mary";window.document.getElementById("searchBtn").click();await sleep(50);
   assert(historic.textContent.includes("John Marshall")&&!historic.textContent.includes("Future Judge"),"Historical academic search must filter judicial service date");
+  assert(window.document.getElementById("judge-popup-content").textContent.includes("John Marshall"),"Historical background search missing");
+  const profile={gender:"Female",race:"African American",birth_date:"1972-08-15",birth_state:"OH"};
+  const samples=[{nid:"99",name:"Test",court:"U.S. District Court for the Southern District of Ohio",start:"2010-01-01",president:"Barack Obama",education:[{school:"University of Alabama School of Law",degree:"J.D.",year:"2000"}],professional_career:["U.S. Army Reserve, 1992-1999","Assistant U.S. attorney, 2001-2009"]}];
+  const search=window.fjcJudgeSearch, catalog=search.catalog(samples,{"99":profile},{"Barack Obama":"Democrat"});
+  for(const q of ["Female","African American","Leo","Born in state of district","Army Reserve","Federal executive","SEC","Democrat","Barack Obama"]){assert(search.run(q,search.find(q,catalog),samples,{"99":profile},"2020-01-01").length===1,"Background search missing "+q);}
+  assert.equal(search.run("Iraq War",search.find("Iraq War",catalog),samples,{"99":profile},"2020-01-01").length,0,"Do not infer wartime deployment");
   assert.equal(alerts.length,0,"Browser alert: "+alerts.join("; "));
   assert.equal(errors.length,0,"Runtime error: "+errors.join("; "));
   console.log("PASS: current district and circuit click handlers, FJC data and nominee feed");
