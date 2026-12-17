@@ -22,11 +22,15 @@
       margin: 5px;
       cursor: pointer;
     }
+    #historyBoundaryNav[hidden] { display:none !important; }
+    #tabs button[aria-pressed="true"] { background:#31584c; color:white; border-color:#31584c; }
+    #historicalMap { box-sizing:border-box; }
     #historicalMap .leaflet-interactive:focus { outline: none; }
     #historicalMap .leaflet-interactive:focus-visible { stroke: #172e3b; stroke-width: 3.5; }
     #districtMap, #circuitMap, #scotusMap {
       height: clamp(320px, 55vh, 550px);
-      width: min(900px, calc(100vw - 32px));
+      width: 100%;
+      box-sizing: border-box;
       margin: 0 auto;
       border: 2px solid #333;
       border-radius: 5px;
@@ -50,35 +54,31 @@
   </div>
 
   <div id="tabs">
-    <button id="districtTab">Districts</button>
-    <button id="circuitTab">Circuits</button>
-    <button id="scotusTab">SCOTUS</button>
-    <button id="historyTab">History (1789–present)</button>
+    <button id="districtTab" aria-pressed="true">Districts</button>
+    <button id="circuitTab" aria-pressed="false">Circuits</button>
+    <button id="scotusTab" aria-pressed="false">SCOTUS</button>
   </div>
-  <div id="districtMap"></div>
-  <div id="circuitMap" style="display:none"></div>
-  <div id="scotusMap" style="display:none"></div>
-  <section id="historyPanel" hidden aria-label="Historical federal judges" style="max-width:900px;width:calc(100% - 32px);margin:0 auto;">
-    <h2>Historical federal judiciary</h2>
-    <p>Explore who served on the federal bench on a selected date. Click a historical district or circuit to see its FJC judicial roster and boundary source.</p>
+  <section id="historyPanel" aria-label="Federal judiciary timeline" style="max-width:900px;width:calc(100% - 32px);margin:0 auto;">
     <div class="history-filters">
-      <label>Service date <input id="historyDate" type="date" min="1789-09-24" max="2026-12-17" value="1900-01-01"></label>
+      <label>Service date <input id="historyDate" type="date" min="1789-09-24" max="2026-12-17" value="2026-12-17"></label>
+      <button id="historyPresent" type="button" style="align-self:flex-end;">Present</button>
       <button id="historyCopyLink" type="button" style="align-self:flex-end;">Copy link to this date</button>
-      <label>Court <input id="historyCourt" type="search" placeholder="e.g. Southern District of New York"></label>
-      <label>Judge <input id="historyJudge" type="search" placeholder="Search name"></label>
     </div>
-    <p id="historyStatus" aria-live="polite">Select History to load the FJC historical roster.</p>
-    <label for="historyLayer">Map layer </label><select id="historyLayer"><option value="districts">District courts</option><option value="circuits">Judicial circuits</option></select>
-    <label for="historyYear" style="display:block;margin-top:10px;">Judicial boundaries by year</label>
-    <input id="historyYear" type="range" min="1789" max="2026" value="1900" step="1" style="width:100%;max-width:800px;">
-    <div class="history-boundary-nav" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;">
+    <select id="historyLayer" hidden aria-label="Court layer"><option value="districts">District courts</option><option value="circuits">Judicial circuits</option><option value="scotus">Supreme Court</option></select>
+    <label for="historyYear" style="display:block;margin-top:10px;">Judiciary by year</label>
+    <input id="historyYear" type="range" min="1789" max="2026" value="2026" step="1" style="width:100%;max-width:800px;">
+    <div id="historyBoundaryNav" class="history-boundary-nav" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;">
       <button id="historyPrevChange" type="button" title="Jump to preceding verified boundary change">Previous boundary change</button>
       <button id="historyNextChange" type="button" title="Jump to next verified boundary change">Next boundary change</button>
       <small id="historyChangeCount" aria-live="polite"></small>
     </div>
+    <div id="districtMap"></div>
+    <div id="circuitMap" style="display:none"></div>
+    <div id="scotusMap" style="display:none"></div>
+    <div id="historicalContent" hidden>
+    <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
     <p id="historicalGeoStatus" aria-live="polite">Choose a date to load judicial boundaries.</p>
     <p id="historyWarNote" hidden style="padding:8px 12px;background:#fff2dc;border-left:3px solid #b87932;"><strong>Civil War:</strong> These are congressionally authorized U.S. court boundaries, not a map of military control or courts actually in session. Many Southern U.S. courts ceased operations; the Confederacy established separate district courts. <a href="https://www.fjc.gov/history/public-speaking-resources/judiciary-during-us-civil-war" target="_blank" rel="noopener noreferrer">FJC history</a>.</p>
-    <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
     <p data-district-legend class="history-attribution" style="line-height:1.9;">
       <span style="background:#77a6a0;padding:4px 8px;border:1px solid #31584c;">FJC statutory divisions</span>
       <span style="background:#aed5da;padding:4px 8px;border:1px dashed #407b87;">FJC directory-supported statewide courts</span>
@@ -92,8 +92,14 @@
       <div id="historyBoundaryDetails" class="history-attribution"></div>
     </div>
     <h3>Judges serving on the selected date</h3>
+    <div class="history-filters">
+      <label>Court <input id="historyCourt" type="search" placeholder="e.g. Southern District of New York"></label>
+      <label>Judge <input id="historyJudge" type="search" placeholder="Search name"></label>
+    </div>
+    <p id="historyStatus" aria-live="polite">Loading FJC historical roster…</p>
     <div id="historyResults"></div>
     <p class="history-attribution">Data: <a href="https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export" target="_blank" rel="noopener noreferrer">Federal Judicial Center</a>. Historical service dates are distinct from nominations and confirmations. State/territory geography: <a href="https://github.com/lmullen/historical-us-boundaries" target="_blank" rel="noopener noreferrer">Newberry Atlas via Lincoln Mullen</a>.</p>
+    </div>
   </section>
 
   <div style="text-align: center; margin: 10px 0;">
@@ -129,8 +135,8 @@
   <img src="left-shadow.png" id="leftShadow">
   <img src="right-shadow.png" id="rightShadow">
 
-  <script src="script.js"></script>
-  <script defer src="historical.js"></script>
-  <script defer src="historical-geography.js?v=3"></script>
+  <script src="script.js?v=4"></script>
+  <script defer src="historical.js?v=4"></script>
+  <script defer src="historical-geography.js?v=4"></script>
 </body>
 </html>

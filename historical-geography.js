@@ -4,7 +4,6 @@
  */
 document.addEventListener("DOMContentLoaded", () => {
   const panel=document.getElementById("historyPanel");
-  const tab=document.getElementById("historyTab");
   const date=document.getElementById("historyDate");
   const slider=document.getElementById("historyYear");
   const status=document.getElementById("historicalGeoStatus");
@@ -15,9 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const layerSelect=document.getElementById("historyLayer");
   const circuitMode=()=>layerSelect?.value==="circuits";
   const palette={"Eastern Circuit":"#597ec2","Middle Circuit":"#cf8152","Southern Circuit":"#7f9952","First Circuit":"#7498c7","Second Circuit":"#9c73aa","Third Circuit":"#c39554","Fourth Circuit":"#67a58b","Fifth Circuit":"#bf6b6c","Sixth Circuit":"#8a91c3","Seventh Circuit":"#baa750","Eighth Circuit":"#73b2b7","Ninth Circuit":"#ae8f74","Tenth Circuit":"#83a568","Eleventh Circuit":"#d38caa","California Circuit":"#d4b96b","District of Columbia Circuit":"#7774a0"};
-  if(!panel||!tab||!date||!slider||!status||!box||!window.L||!window.topojson)return;
+  if(!panel||!date||!slider||!status||!box||!window.L||!window.topojson)return;
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
+  window.fjcMapViews=Object.assign(window.fjcMapViews||{},{historical:map});
   const styleCourt=feature=>({
     color:feature.properties.circuit?"#4a5058":feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
     weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?1.2:0.7,
@@ -415,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try{await loadPromise;}finally{loadPromise=null;}
   }
   function datesOfChanges(){
-    return [...new Set((circuitMode()?[...(circuitHistory?.snapshots||[]).map(p=>p.date),...(circuitHistory?.exclusions||[]).flatMap(x=>[x[2],x[3]])]: [...periods.map(p=>p.start),"1844-06-17","1883-01-06","1896-09-01"]).filter(x=>x>="1789-01-01"&&x<="2026-12-17"))].sort();
+    return [...new Set((circuitMode()?[...(circuitHistory?.snapshots||[]).map(p=>p.date),...(circuitHistory?.exclusions||[]).flatMap(x=>[x[2],x[3]])]: [...periods.map(p=>p.start),"1844-06-17","1883-01-06","1896-09-01"]).filter(x=>x>="1789-01-01"&&x<=date.max))].sort();
   }
   function updateChangeNavigation(){
     const dates=datesOfChanges(),d=selectedDate();
@@ -433,7 +433,6 @@ document.addEventListener("DOMContentLoaded", () => {
   previousChange?.addEventListener("click",()=>jumpBoundary(-1));
   nextChange?.addEventListener("click",()=>jumpBoundary(1));
   async function updateMap(){
-    if(!visible)return;
     const generation=++requestNumber;
     const d=selectedDate();
     slider.value=String(Number(d.slice(0,4)));
@@ -442,6 +441,9 @@ document.addEventListener("DOMContentLoaded", () => {
       status.textContent="Historical court geometry could not load; the roster remains available.";
       console.error(e);return;
     }}
+    if(generation!==requestNumber)return;
+    updateChangeNavigation();
+    if(!visible)return; // Present uses the richer live maps; load only metadata for boundary navigation.
     let data=null;
     let explanation="";
     if(manifest&&!circuitMode()){
@@ -493,21 +495,15 @@ document.addEventListener("DOMContentLoaded", () => {
     status.textContent=selectedDate()+" — "+explanation+(circuitMode()?" Circuits: "+new Set(data.features.map(f=>f.properties.circuit).filter(Boolean)).size+".":" Source-backed states: "+backedStates.size+".")+(historicCount?" Dated county districts: "+historicCount+"; unresolved county areas: "+unresolved+".":"");
     map.invalidateSize();
   }
-  function onShow(){
-    visible=true;
-    // Defer until the tab's previous handler has unhidden the panel.
-    setTimeout(()=>{map.invalidateSize();updateMap();},0);
-  }
-  tab.addEventListener("click",onShow);
-  for(const id of ["districtTab","circuitTab","scotusTab"]){
-    document.getElementById(id)?.addEventListener("click",()=>{visible=false;});
-  }
+  window.addEventListener("fjc-timeline-view",event=>{
+    visible=event.detail.past&&event.detail.kind!=="scotus";
+    if(event.detail.kind!=="scotus")updateMap();
+    else ++requestNumber;
+  });
   slider.addEventListener("input",()=>{
     const year=Number(slider.value);
-    date.value=String(year).padStart(4,"0")+"-01-01";
+    date.value=year===Number(slider.max)?date.max:year===Number(date.min.slice(0,4))?date.min:String(year).padStart(4,"0")+"-01-01";
     date.dispatchEvent(new Event("input",{bubbles:true}));
   });
-  date.addEventListener("input",()=>{if(visible)updateMap();});
-  layerSelect?.addEventListener("change",()=>{if(visible)updateMap();});
   window.addEventListener("fjc-historical-records-ready",()=>{if(visible)updateMap();});
 });

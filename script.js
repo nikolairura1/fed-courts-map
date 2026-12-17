@@ -435,28 +435,11 @@ function showPortraitPlaceholder(imgEl) {
 
   var districtsGeoJSON, judges, jdcodeToCircuit, circuitColors, presidentParty, presidentPortraits, partyPortraits, schoolToJudges, schoolsList;
 
-  // Tab switching
-
-  document.getElementById("districtTab").addEventListener("click", () => {
-    document.getElementById("districtMap").style.display = "block";
-    document.getElementById("circuitMap").style.display = "none";
-    document.getElementById("scotusMap").style.display = "none";
-    districtMap.invalidateSize();
+  // The shared timeline controller owns tab visibility and preserves each map's viewport.
+  window.fjcMapViews=Object.assign(window.fjcMapViews||{},{
+    districts:districtMap,circuits:circuitMap,scotus:scotusMap
   });
-
-  document.getElementById("circuitTab").addEventListener("click", () => {
-    document.getElementById("districtMap").style.display = "none";
-    document.getElementById("circuitMap").style.display = "block";
-    document.getElementById("scotusMap").style.display = "none";
-    circuitMap.invalidateSize();
-  });
-
-  document.getElementById("scotusTab").addEventListener("click", () => {
-    document.getElementById("districtMap").style.display = "none";
-    document.getElementById("circuitMap").style.display = "none";
-    document.getElementById("scotusMap").style.display = "block";
-    scotusMap.invalidateSize();
-  });
+  window.addEventListener('fjc-timeline-view',hideJudgePopup);
 
   let recentConfirmations = [];
 

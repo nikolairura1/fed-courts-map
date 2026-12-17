@@ -1,15 +1,20 @@
-/* Historical judicial roster. Intentionally independent of the live Leaflet maps. */
+/* Shared date and court-layer controller, plus historical FJC roster. */
 document.addEventListener('DOMContentLoaded', () => {
-  const historyTab=document.getElementById('historyTab');
+  const historicalContent=document.getElementById('historicalContent');
+  const presentButton=document.getElementById('historyPresent');
+  const yearSlider=document.getElementById('historyYear');
+  const tabs={districts:'districtTab',circuits:'circuitTab',scotus:'scotusTab'};
+  const liveMaps={districts:'districtMap',circuits:'circuitMap',scotus:'scotusMap'};
   const historyPanel=document.getElementById('historyPanel');
   const dateInput=document.getElementById('historyDate');
   const mapLayer=document.getElementById('historyLayer');
-  if(mapLayer && new URL(window.location.href).searchParams.get('layer')==='circuits')mapLayer.value='circuits';
+  const params=new URL(window.location.href).searchParams;
+  if(mapLayer && ['circuits','scotus'].includes(params.get('layer')))mapLayer.value=params.get('layer');
   const courtInput=document.getElementById('historyCourt');
   const nameInput=document.getElementById('historyJudge');
   const results=document.getElementById('historyResults');
   const status=document.getElementById('historyStatus');
-  if (![historyTab,historyPanel,dateInput,courtInput,nameInput,results,status].every(Boolean)) return;
+  if (![historicalContent,historyPanel,dateInput,courtInput,nameInput,results,status,mapLayer,yearSlider].every(Boolean)) return;
   const escape=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const courtSelection=document.getElementById('historyCourtSelection');
@@ -19,21 +24,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyLink=document.getElementById('historyCopyLink');
   const urlDate=new URL(window.location.href).searchParams.get('date');
   const urlView=new URL(window.location.href).searchParams.get('view');
+  const now=new Date();
+  const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+  dateInput.max=[today,dateInput.max].sort().at(-1);
+  yearSlider.max=dateInput.max.slice(0,4);
+  dateInput.value=dateInput.max;
   if(urlView==='history' && /^\d{4}-\d{2}-\d{2}$/.test(urlDate||'') &&
       urlDate>=dateInput.min && urlDate<=dateInput.max)dateInput.value=urlDate;
   function saveHistoryUrl(active){
     try{
       const url=new URL(window.location.href);
-      if(active){url.searchParams.set('view','history');url.searchParams.set('date',dateInput.value);if(mapLayer?.value==='circuits')url.searchParams.set('layer','circuits');else url.searchParams.delete('layer');}
-      else{url.searchParams.delete('view');url.searchParams.delete('date');url.searchParams.delete('layer');}
+      if(active){url.searchParams.set('view','history');url.searchParams.set('date',dateInput.value);}
+      else{url.searchParams.delete('view');url.searchParams.delete('date');}
+      if(mapLayer.value!=='districts')url.searchParams.set('layer',mapLayer.value);else url.searchParams.delete('layer');
       window.history.replaceState(null,'',url.toString());
     }catch(e){console.warn('Unable to update history URL:',e);}
   }
   copyLink?.addEventListener('click',async()=>{
     const url=new URL(window.location.href);
-    url.searchParams.set('view','history');
-    url.searchParams.set('date',dateInput.value);
-    if(mapLayer?.value==='circuits')url.searchParams.set('layer','circuits');else url.searchParams.delete('layer');
+    if(dateInput.value!==dateInput.max){url.searchParams.set('view','history');url.searchParams.set('date',dateInput.value);}
+    else{url.searchParams.delete('view');url.searchParams.delete('date');}
+    if(mapLayer.value!=='districts')url.searchParams.set('layer',mapLayer.value);else url.searchParams.delete('layer');
     if(navigator.clipboard?.writeText){
       try{await navigator.clipboard.writeText(url.toString());copyLink.textContent='Link copied';}
       catch(e){copyLink.textContent='Copy the page URL from the address bar';}
@@ -50,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const court=courtInput.value.toLowerCase().trim();
     const name=nameInput.value.toLowerCase().trim();
     const list=records.filter(j=>j.start<=date && (!j.end||date<j.end) &&
+      (selectedCourt || (mapLayer.value==='scotus'?/supreme court/i.test(j.court_type):mapLayer.value==='circuits'?(j.court_type.includes('Circuit')||j.court_type==='U.S. Court of Appeals'):j.court_type==='U.S. District Court')) &&
       (!court||j.court.toLowerCase().includes(court)) &&
       (!name||j.name.toLowerCase().includes(name)) &&
       (!selectedCourt ||
@@ -122,19 +134,61 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
     window.dispatchEvent(new Event('fjc-clear-historical-court'));
   });
-  historyTab.addEventListener('click',()=>{
-    for(const id of ['districtMap','circuitMap','scotusMap']){
-      const el=document.getElementById(id);
-      if(el)el.style.display='none';
+  let displayedMap='districts';
+  function syncView(){
+    if(!dateInput.value||dateInput.value<dateInput.min||dateInput.value>dateInput.max)return;
+    const past=dateInput.value!==dateInput.max;
+    const kind=mapLayer.value;
+    const nextMap=past?(kind==='scotus'?null:'historical'):kind;
+    const registry=window.fjcMapViews||{};
+    const old=registry[displayedMap], next=registry[nextMap];
+    let viewport=null;
+    if(old&&next&&old!==next&&old.getCenter&&old.getZoom)viewport=[old.getCenter(),old.getZoom()];
+    for(const [key,id] of Object.entries(liveMaps)){
+      document.getElementById(id).style.display=(!past&&kind===key)?'block':'none';
+      document.getElementById(tabs[key])?.setAttribute('aria-pressed',String(kind===key));
     }
-    historyPanel.hidden=false;
-    saveHistoryUrl(true);
-    loadHistory();
+    historicalContent.hidden=!past;
+    const historicMap=document.getElementById('historicalMap');
+    historicMap.hidden=kind==='scotus';
+    document.getElementById('historicalGeoStatus').hidden=kind==='scotus';
+    document.getElementById('historyBoundaryNav').hidden=kind==='scotus';
+    if(kind==='scotus'){
+      for(const legend of document.querySelectorAll('[data-district-legend],#historyCircuitLegend,#historyWarNote'))legend.hidden=true;
+    }
+    const schoolInput=document.getElementById('schoolInput');
+    if(schoolInput){
+      schoolInput.disabled=past;
+      schoolInput.placeholder=past?'Academic search — present-day only':'Search degrees and teaching institutions';
+      schoolInput.title=past?'Historical academic search is not yet available. Select Present to search current judges.':'';
+    }
+    for(const id of ['searchBtn','clearBtn'])document.getElementById(id).disabled=past;
+    if(past)document.getElementById('suggestions').style.display='none';
+    presentButton.disabled=!past;
+    yearSlider.value=dateInput.value.slice(0,4);
+    displayedMap=nextMap;
+    if(next){
+      next.invalidateSize();
+      if(viewport)next.setView(viewport[0],viewport[1],{animate:false});
+    }
+    window.dispatchEvent(new Event('fjc-history-date-redraw'));
+    if(past){loadHistory();render();}
+    saveHistoryUrl(past);
+    window.dispatchEvent(new CustomEvent('fjc-timeline-view',{detail:{past,kind}}));
+  }
+  for(const [kind,id] of Object.entries(tabs)){
+    document.getElementById(id)?.addEventListener('click',()=>{
+      mapLayer.value=kind;
+      syncView();
+    });
+  }
+  mapLayer.addEventListener('change',syncView);
+  [courtInput,nameInput].forEach(input=>input.addEventListener('input',render));
+  dateInput.addEventListener('input',syncView);
+  presentButton.addEventListener('click',()=>{
+    dateInput.value=dateInput.max;
+    syncView();
   });
-  for(const id of ['districtTab','circuitTab','scotusTab'])
-    document.getElementById(id)?.addEventListener('click',()=>{historyPanel.hidden=true;saveHistoryUrl(false);});
-  mapLayer?.addEventListener('change',()=>saveHistoryUrl(!historyPanel.hidden));
-  [dateInput,courtInput,nameInput].forEach(input=>input.addEventListener('input',render));
-  dateInput.addEventListener('input',()=>{if(!historyPanel.hidden)saveHistoryUrl(true);});
-  if(urlView==='history')setTimeout(()=>historyTab.click(),0);
+  // Run after both map scripts register listeners, including when restoring old history links.
+  setTimeout(syncView,0);
 });
