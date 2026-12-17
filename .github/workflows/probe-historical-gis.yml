@@ -1,0 +1,35 @@
+name: Inspect ICPSR historical court GIS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-historical-gis.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check openICPSR public GIS archive endpoints
+        shell: bash
+        run: |
+          set -u
+          for url in \
+            'https://www.openicpsr.org/openicpsr/project/100069/version/V1/download/project' \
+            'https://www.icpsr.umich.edu/sites/icpsr/view/studies/100069/versions/V1'; do
+            echo "== endpoint: $url"
+            curl -L -sS --max-time 70 -D /tmp/headers.txt -o /tmp/response.bin "$url" || true
+            grep -Ei '^(HTTP/|content-type:|content-length:|location:)' /tmp/headers.txt | tail -12 || true
+            file /tmp/response.bin || true
+            du -h /tmp/response.bin || true
+            python - <<'PY'
+          from zipfile import ZipFile,is_zipfile
+          p='/tmp/response.bin'
+          if is_zipfile(p):
+              with ZipFile(p) as z:
+                  print("ZIP members",len(z.namelist()))
+                  for n in z.namelist()[:50]:print(n)
+          else:
+              print("not a zip archive")
+          PY
+          done
