@@ -75,6 +75,7 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   };
   function names(){return layer.features.map(v=>v.feature.properties.name);}
   await setDate("1866-05-01");
+  console.log("DEBUG 1866:",JSON.stringify({date:window.document.getElementById("historyDate").value,status:window.document.getElementById("historicalGeoStatus").textContent,featureCount:layer.features.length,california:names().filter(x=>x.includes("California")),layers:geometryLayers.length,errors}));
   assert(names().includes("Northern District of California"));
   assert(names().includes("Southern District of California"));
   await setDate("1867-01-01");
