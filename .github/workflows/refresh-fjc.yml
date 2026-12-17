@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add judgesFJC2.json fjc-audit.json recent-judge-portrait-audit.json official-portrait-discovery.json commons-official-portrait-audit.json
+          git add historical-judges.json judgesFJC2.json fjc-audit.json recent-judge-portrait-audit.json official-portrait-discovery.json commons-official-portrait-audit.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh judicial roster from FJC"
             git push
