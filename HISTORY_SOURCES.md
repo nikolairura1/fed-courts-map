@@ -80,6 +80,21 @@ the full historical roster in place, with an explicit clear control; shareable
 URLs retain the selected date. The eventual unified-canvas plan is documented
 in `HISTORY_INTEGRATION.md`.
 
+
+## Second expansion: Iowa, Kentucky, Georgia, Pennsylvania, Florida, Oklahoma
+
+Added 31 legal boundary periods (98 across 45 states in total):
+- Iowa: statewide district from statehood, then the Northern/Southern split and successive transfers from 1882 onward.
+- Kentucky: original district before statehood, temporary abolition in 1801–02, and 1901 Eastern/Western split.
+- Georgia: founding statewide district, three-district county partitions from 1926 onward.
+- Pennsylvania: founding statewide district, three-district maps from 1901, Blair County's 1942 and 1947 transfers, and Schuylkill's 1999 transfer.
+- Florida: complete modern-county crosswalk from 1937, Middle District creation in 1962, Madison transfer in 1979, and Collier/Glades/Hendry transfer in 1989.
+- Oklahoma: county crosswalk from 1911, Northern District establishment in 1925, and later county transfers.
+
+All new assignments are checked against the existing FJC service court names and county topology. Historical county name variants were normalized; McCreary (KY) and Cotton (OK) are represented in the districts of their parent counties before formation. Earlier multi-district periods in Georgia, Pennsylvania, Florida and Oklahoma remain explicitly unverified where modern-county crosswalks are incomplete or historic boundaries split counties. All reconstructed polygons still use modern county geography.
+
+The FJC dates of enactment are not necessarily legal effective dates. Florida's 1962, 1978 and 1988 changes and Pennsylvania's 1998 change use the effective dates in the statutory notes to [28 U.S.C. § 89](https://uscode.house.gov/us/usc/119-124/t28/s89/) and [28 U.S.C. § 118](https://uscode.house.gov/us/usc/119-134/t28/s118/). Other new periods use the dates reported by FJC unless independently established otherwise.
+
 ## Recommended historical geography data contract
 
 Store each verified geometry change point (not 238 annual duplicates) with:
