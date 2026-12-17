@@ -88,6 +88,10 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   await setDate("1967-01-01");
   assert(names().includes("Central District of California"));
   assert(names().includes("Eastern District of California"));
+  await setDate("1789-10-01");
+  assert(names().includes("District of Delaware"),"Founding federal districts missing");
+  assert(names().includes("District of Maine"),"Early district of Maine should appear before Maine statehood");
+  assert(!names().includes("District of Alaska"),"Pre-statehood Alaska shouldn't appear");
   await setDate("1790-01-01");
   assert(!names().some(n=>n.includes("Alaska")),"Alaska shouldn't appear before statehood");
   await setDate("1915-01-01");
@@ -146,6 +150,10 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   await sleep(250);
   assert.equal(window.document.getElementById("historyDate").value,before,
      "Previous boundary change did not return to prior date");
+  await setDate("2020-01-01");
+  for(const court of ["District of Arizona","District of Connecticut",
+     "District of Nebraska","District of Vermont","District of Oregon"])
+    assert(names().includes(court),"Missing single-district state: "+court);
   await setDate("2026-01-01");
   assert(names().includes("Southern District of California"));
   // Each geographic feature must have a clickable popup.
