@@ -26,7 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
       (!court||j.court.toLowerCase().includes(court)) &&
       (!name||j.name.toLowerCase().includes(name)) &&
       (!selectedCourt ||
-        (selectedCourt.kind==='court' && j.court.toLowerCase()===selectedCourt.court.toLowerCase()) ||
+        (selectedCourt.kind==='court' &&
+         (j.court.toLowerCase()===selectedCourt.court.toLowerCase() ||
+          j.court.toLowerCase()==='u.s. district court for the '+selectedCourt.court.toLowerCase())) ||
         (selectedCourt.kind==='state' && j.court_type==='U.S. District Court' &&
          j.court.toLowerCase().endsWith(' of '+selectedCourt.state.toLowerCase()))));
     list.sort((a,b)=>a.court.localeCompare(b.court)||a.name.localeCompare(b.name));
