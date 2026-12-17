@@ -5,6 +5,14 @@ on:
     paths:
       - 'scripts/test-historical-map.cjs'
       - 'scripts/test-live-map.cjs'
+      - 'script.js'
+      - 'historical.js'
+      - 'historical-geography.js'
+      - 'historical-boundary-periods.json'
+      - 'historical-county-names.json'
+      - 'historical-judges.json'
+      - 'index.html'
+      - 'us.json'
       - '.github/workflows/test-historical-map.yml'
 permissions:
   contents: read
