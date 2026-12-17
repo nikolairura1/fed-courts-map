@@ -47,14 +47,14 @@ and legal California boundary transitions against real FJC history.
 
 ## Expanded source-backed map coverage (December 17, 2026)
 
-The project now holds **53 date-ranged legal-history records across 36 states**:
-- 20 county-assignment reconstructions covering CA, LA, AL, WA, WI,
-  MS, IL, AR and TN. These include California's historical four-district
+The project now holds **67 date-ranged legal-history records across 40 states**:
+- 30 county-assignment reconstructions covering CA, LA, AL, WA, WI,
+  MS, IL, AR, TN, OH, WV, IN and MI. These include California's historical four-district
   creation, Louisiana's Middle District effective in April 1972,
   Illinois's 1978 reorganization, Mississippi's 1912 and 1950 transfers,
   and Arkansas's successive district transfers through 1940.
 - One California 37th-parallel split.
-- 32 historically statewide periods, including 23 states that have only
+- 36 historically statewide periods, including 23 states that have only
   one statewide Article III district court throughout the available FJC
   judicial-service roster. The latter are **directory-supported inferences**,
   not independent statute-by-statute proof of unchanged boundaries.
@@ -75,7 +75,10 @@ not yet a period-accurate historical county atlas.
   historic Maine's separate federal district is an explicit exception.
 
 The map includes previous/next *documented boundary-change* navigation, as
-well as a year slider and an exact date field.
+well as a year slider and an exact date field. Clicking a district now filters
+the full historical roster in place, with an explicit clear control; shareable
+URLs retain the selected date. The eventual unified-canvas plan is documented
+in `HISTORY_INTEGRATION.md`.
 
 ## Recommended historical geography data contract
 
