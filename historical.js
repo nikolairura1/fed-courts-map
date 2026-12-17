@@ -14,6 +14,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const courtSelectionText=document.getElementById('historyCourtSelectionText');
   const clearCourt=document.getElementById('historyClearCourt');
   let selectedCourt=null;
+  const copyLink=document.getElementById('historyCopyLink');
+  const urlDate=new URL(window.location.href).searchParams.get('date');
+  const urlView=new URL(window.location.href).searchParams.get('view');
+  if(urlView==='history' && /^\d{4}-\d{2}-\d{2}$/.test(urlDate||'') &&
+      urlDate>=dateInput.min && urlDate<=dateInput.max)dateInput.value=urlDate;
+  function saveHistoryUrl(active){
+    try{
+      const url=new URL(window.location.href);
+      if(active){url.searchParams.set('view','history');url.searchParams.set('date',dateInput.value);}
+      else{url.searchParams.delete('view');url.searchParams.delete('date');}
+      window.history.replaceState(null,'',url.toString());
+    }catch(e){console.warn('Unable to update history URL:',e);}
+  }
+  copyLink?.addEventListener('click',async()=>{
+    const url=new URL(window.location.href);
+    url.searchParams.set('view','history');
+    url.searchParams.set('date',dateInput.value);
+    if(navigator.clipboard?.writeText){
+      try{await navigator.clipboard.writeText(url.toString());copyLink.textContent='Link copied';}
+      catch(e){copyLink.textContent='Copy the page URL from the address bar';}
+    }else{
+      copyLink.textContent='Copy the page URL from the address bar';
+    }
+  });
   let records=[];
   let loaded=false;
   let loading=null;
@@ -100,9 +124,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if(el)el.style.display='none';
     }
     historyPanel.hidden=false;
+    saveHistoryUrl(true);
     loadHistory();
   });
   for(const id of ['districtTab','circuitTab','scotusTab'])
-    document.getElementById(id)?.addEventListener('click',()=>{historyPanel.hidden=true;});
+    document.getElementById(id)?.addEventListener('click',()=>{historyPanel.hidden=true;saveHistoryUrl(false);});
   [dateInput,courtInput,nameInput].forEach(input=>input.addEventListener('input',render));
+  dateInput.addEventListener('input',()=>{if(!historyPanel.hidden)saveHistoryUrl(true);});
+  if(urlView==='history')setTimeout(()=>historyTab.click(),0);
 });
