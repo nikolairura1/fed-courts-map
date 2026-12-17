@@ -7,9 +7,10 @@ const us=JSON.parse(fs.readFileSync("us.json"));
 const judges=JSON.parse(fs.readFileSync("historical-judges.json")).records;
 const courts=new Set(judges.filter(j=>j.court_type==="U.S. District Court").map(j=>j.court));
 const states=new Map();
+const auditedStates=new Set(periods.filter(p=>p.type==="county-groups").map(p=>p.state));
 for(const g of us.objects.counties.geometries){
   const state=g.properties?.state;
-  if(!state)continue;
+  if(!state||!auditedStates.has(state))continue;
   const id=String(g.id).padStart(5,"0"),county=lookup[id];
   assert(county,"No topology county name for "+id);
   if(!states.has(state))states.set(state,new Set());
