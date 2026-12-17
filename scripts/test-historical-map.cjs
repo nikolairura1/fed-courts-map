@@ -75,6 +75,8 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   };
   function names(){return layer.features.map(v=>v.feature.properties.name);}
   await setDate("1866-05-01");
+  assert.equal(new URL(window.location.href).searchParams.get("view"),"history");
+  assert.equal(new URL(window.location.href).searchParams.get("date"),"1866-05-01");
   assert(names().includes("Northern District of California"));
   assert(names().includes("Southern District of California"));
   await setDate("1867-01-01");
@@ -180,7 +182,8 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(ca.popup.includes("FJC judicial-service records"),"CA popup lacks FJC roster");
   assert(errors.length===0,"Browser errors: "+errors.join("; "));
   assert(window.fjcHistoricalRecords?.length>4000,"FJC history records failed to load");
-  console.log("PASS: district click, FJC roster loading, 9-state boundary switching and timeline change navigation");
+  assert(window.document.getElementById("historyCopyLink"),"Missing permalink copy control");
+  console.log("PASS: district click, FJC roster loading, 9-state boundary switching, navigation and date permalinks");
   console.log(JSON.stringify({records:window.fjcHistoricalRecords.length,features:layer.features.length}));
   window.close();
 })().catch(e=>{console.error(e);process.exitCode=1;window.close();});
