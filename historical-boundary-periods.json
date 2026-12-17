@@ -3,6 +3,16 @@
   "geometry_notice": "For periods before independently validated historical GIS is available, the outer state outline is modern. Statewide district coverage and California's 1850 37th-parallel split are established by FJC law; other internal historical district lines are intentionally not invented.",
   "periods": [
     {
+      "state": "AK",
+      "start": "1959-01-03",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Alaska",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
       "state": "AL",
       "start": "1911-03-03",
       "end": null,
@@ -576,6 +586,16 @@
       ]
     },
     {
+      "state": "AZ",
+      "start": "1912-02-14",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Arizona",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
       "state": "CA",
       "start": "1850-09-28",
       "end": "1866-07-27",
@@ -922,12 +942,62 @@
       ]
     },
     {
+      "state": "CO",
+      "start": "1876-08-01",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Colorado",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "CT",
+      "start": "1789-09-24",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Connecticut",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "DE",
+      "start": "1789-09-24",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Delaware",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
       "state": "FL",
       "start": "1845-03-03",
       "end": "1847-02-23",
       "type": "statewide",
       "label": "District of Florida",
       "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-florida"
+    },
+    {
+      "state": "HI",
+      "start": "1959-08-21",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Hawaii",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "ID",
+      "start": "1890-07-03",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Idaho",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
     },
     {
       "state": "IL",
@@ -1186,6 +1256,16 @@
       ]
     },
     {
+      "state": "KS",
+      "start": "1861-01-29",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Kansas",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
       "state": "LA",
       "start": "1812-04-08",
       "end": "1823-03-03",
@@ -1383,6 +1463,36 @@
           ]
         }
       ]
+    },
+    {
+      "state": "MD",
+      "start": "1789-09-24",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Maryland",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "ME",
+      "start": "1789-09-24",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Maine",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "Maine was a separate federal judicial district before it became a state; current Maine outline is a geographic approximation."
+    },
+    {
+      "state": "MN",
+      "start": "1858-05-11",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Minnesota",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
     },
     {
       "state": "MO",
@@ -1599,12 +1709,102 @@
       ]
     },
     {
+      "state": "MT",
+      "start": "1889-11-08",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Montana",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "ND",
+      "start": "1889-11-02",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of North Dakota",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "NE",
+      "start": "1867-03-01",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Nebraska",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "NH",
+      "start": "1789-09-24",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of New Hampshire",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "NM",
+      "start": "1912-01-06",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of New Mexico",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "NV",
+      "start": "1864-10-31",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Nevada",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
       "state": "NY",
       "start": "1789-09-24",
       "end": "1814-04-09",
       "type": "statewide",
       "label": "District of New York",
       "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-new-york"
+    },
+    {
+      "state": "OR",
+      "start": "1859-02-14",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Oregon",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "RI",
+      "start": "1790-05-29",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Rhode Island",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "SD",
+      "start": "1889-11-02",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of South Dakota",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
     },
     {
       "state": "TN",
@@ -1734,6 +1934,26 @@
       "type": "statewide",
       "label": "District of Texas",
       "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-texas"
+    },
+    {
+      "state": "UT",
+      "start": "1896-01-04",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Utah",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
+    },
+    {
+      "state": "VT",
+      "start": "1791-03-04",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Vermont",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
     },
     {
       "state": "WA",
@@ -1988,6 +2208,16 @@
           ]
         }
       ]
+    },
+    {
+      "state": "WY",
+      "start": "1890-07-10",
+      "end": null,
+      "type": "statewide",
+      "quality": "directory-inferred",
+      "label": "District of Wyoming",
+      "source": "https://www.fjc.gov/history/courts",
+      "note": "FJC judicial service history contains one statewide Article III district court for this state; boundaries use its modern exterior shape."
     }
   ]
 }
