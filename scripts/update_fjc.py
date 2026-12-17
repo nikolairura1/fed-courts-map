@@ -123,7 +123,7 @@ def build_historical_roster(rows, demographics, education, careers, district_cod
         "geography_note":"Historical services may map to current courts. Modern polygons are not historic boundary evidence.",
         "records":historical
     }
-    (ROOT/"historical-judges.json").write_text(json.dumps(history,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+    (ROOT/"historical-judges.json").write_text(json.dumps(history,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     return {"historical_appointments":len(historical),
             "historical_courts":len(historical_courts),
             "unmapped_to_modern_geometry":sum(not x["map_ref"] for x in historical),
