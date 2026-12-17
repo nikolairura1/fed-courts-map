@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/test-historical-map.cjs'
+      - 'scripts/test-live-map.cjs'
       - '.github/workflows/test-historical-map.yml'
 permissions:
   contents: read
@@ -22,5 +23,7 @@ jobs:
           node --check script.js
           node --check historical.js
           node --check historical-geography.js
+      - name: Exercise live district and circuit click handlers
+        run: node scripts/test-live-map.cjs
       - name: Exercise historical maps and click handlers
         run: node scripts/test-historical-map.cjs
