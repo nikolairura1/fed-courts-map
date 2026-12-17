@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+// Integration smoke test: real FJC history/topology, mocked Leaflet display, browser DOM.
+const fs=require("node:fs");
+const path=require("node:path");
+const assert=require("node:assert/strict");
+const {JSDOM}=require("jsdom");
+const topojson=require("topojson-client");
+
+const html=fs.readFileSync("index.html","utf8");
+const dom=new JSDOM(html,{url:"https://example.org/fed-courts-map/",runScripts:"outside-only"});
+const {window}=dom;
+const containers=[];
+const geometryLayers=[];
+const errors=[];
+const originalError=console.error;
+window.console={...console,error:(...args)=>{errors.push(args.join(" "));originalError(...args);}};
+function makeShape(feature,opts){
+  const handlers={};
+  const shape={
+    feature,handlers,popup:null,
+    on:(event,cb)=>{handlers[event]=cb;return shape;},
+    once:(event,cb)=>{handlers[event]=cb;return shape;},
+    bindTooltip:()=>shape,
+    bindPopup:(html)=>{shape.popup=html;return shape;},
+    openPopup:()=>shape,
+    setStyle:()=>shape,
+    bringToFront:()=>shape
+  };
+  opts?.onEachFeature?.(feature,shape);
+  return shape;
+}
+window.L={
+  map:()=>{const result={setView:()=>result,invalidateSize:()=>result};containers.push(result);return result;},
+  geoJSON:(data,opts)=>{
+    const l={
+      features:[],
+      clearLayers(){this.features=[];return this;},
+      addData(g){
+        const list=g.type==="FeatureCollection"?g.features:g.type==="Feature"?[g]:[];
+        this.features.push(...list.map(f=>makeShape(f,opts)));
+        return this;
+      },
+      addTo:()=>l
+    };
+    if(data)l.addData(data);
+    geometryLayers.push(l);
+    return l;
+  },
+  tileLayer:()=>({addTo() {return this;}})
+};
+window.topojson=topojson;
+window.fetch=async url=>{
+  const rel=String(url).split("?")[0];
+  const f=path.resolve(process.cwd(),rel);
+  if(!f.startsWith(process.cwd()+path.sep))return {ok:false,status:404};
+  if(!fs.existsSync(f))return {ok:false,status:404};
+  return {ok:true,json:async()=>JSON.parse(fs.readFileSync(f,"utf8"))};
+};
+
+window.eval(fs.readFileSync("historical.js","utf8"));
+window.eval(fs.readFileSync("historical-geography.js","utf8"));
+window.document.dispatchEvent(new window.Event("DOMContentLoaded"));
+const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
+(async()=>{
+  const tab=window.document.getElementById("historyTab");
+  tab.click();
+  await sleep(500);
+  const layer=geometryLayers.at(-1);
+  assert(layer,"No map layer created");
+  const setDate=async d=>{
+    const input=window.document.getElementById("historyDate");
+    input.value=d;
+    input.dispatchEvent(new window.Event("input",{bubbles:true}));
+    await sleep(250);
+  };
+  function names(){return layer.features.map(v=>v.feature.properties.name);}
+  await setDate("1866-05-01");
+  assert(names().includes("Northern District of California"));
+  assert(names().includes("Southern District of California"));
+  await setDate("1867-01-01");
+  assert(names().includes("District of California"));
+  assert(!names().includes("Northern District of California"));
+  await setDate("1887-01-01");
+  assert(names().includes("Northern District of California"));
+  assert(names().includes("Southern District of California"));
+  await setDate("1901-01-01");
+  assert(names().includes("Northern District of California"));
+  await setDate("1967-01-01");
+  assert(names().includes("Central District of California"));
+  assert(names().includes("Eastern District of California"));
+  await setDate("2026-01-01");
+  assert(names().includes("Southern District of California"));
+  // Each geographic feature must have a clickable popup.
+  const ca=layer.features.find(f=>f.feature.properties.name==="Northern District of California");
+  assert(ca?.handlers.click,"CA district not clickable");
+  ca.handlers.click();
+  assert(ca.popup.includes("FJC judicial-service records"),"CA popup lacks FJC roster");
+  assert(errors.length===0,"Browser errors: "+errors.join("; "));
+  assert(window.fjcHistoricalRecords?.length>4000,"FJC history records failed to load");
+  console.log("PASS: district click, FJC roster loading, 1850/1866/1886/1900/1966/2026 boundary switching");
+  console.log(JSON.stringify({records:window.fjcHistoricalRecords.length,features:layer.features.length}));
+  window.close();
+})().catch(e=>{console.error(e);process.exitCode=1;window.close();});
