@@ -1,6 +1,6 @@
 {
   "source": "https://www.fjc.gov/history/administration/federal-judicial-circuits",
-  "notice": "State-level statutory circuit membership. Excludes non-geographic Federal Circuit and Canal Zone map geometry; territory appeals without formal statutory assignment are not included. 1802 changes use July 1 effective date, 1863 Wisconsin change uses February 9 per FJC Wisconsin history.",
+  "notice": "State-level statutory circuit membership plus dated district-level exclusions where reconstructed district geometry is available. Excludes non-geographic Federal Circuit and Canal Zone map geometry; territory appeals without formal statutory assignment are not included. 1802 changes use July 1 effective date, 1863 Wisconsin change uses February 9 per FJC Wisconsin history.",
   "snapshots": [
     {
       "date": "1789-09-24",
@@ -2070,5 +2070,62 @@
         ]
       }
     }
-  ]
+  ],
+  "exclusions": [
+    [
+      "AL",
+      "Northern District of Alabama",
+      "1838-02-22",
+      "1874-06-22"
+    ],
+    [
+      "AL",
+      "Middle District of Alabama",
+      "1839-02-06",
+      "1874-06-22"
+    ],
+    [
+      "AR",
+      "Western District of Arkansas",
+      "1851-03-03",
+      "1889-02-06"
+    ],
+    [
+      "GA",
+      "Northern District of Georgia",
+      "1848-08-11",
+      "1872-06-04"
+    ],
+    [
+      "LA",
+      "Western District of Louisiana",
+      "1849-03-03",
+      "1866-07-27"
+    ],
+    [
+      "MS",
+      "Northern District of Mississippi",
+      "1839-02-16",
+      "1889-02-06"
+    ],
+    [
+      "NY",
+      "Northern District of New York",
+      "1814-04-09",
+      "1837-03-03"
+    ],
+    [
+      "PA",
+      "Western District of Pennsylvania",
+      "1818-04-20",
+      "1837-03-03"
+    ],
+    [
+      "VA",
+      "Western District of Virginia",
+      "1819-02-04",
+      "1837-03-03"
+    ]
+  ],
+  "exclusions_source": "https://www.fjc.gov/history/administration/federal-judicial-circuits-judicial-districts-not-in-circuit-1789-1889"
 }

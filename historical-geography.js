@@ -22,11 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
     color:feature.properties.circuit?"#4a5058":feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
     weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?1.2:0.7,
     fillColor:feature.properties.circuit?palette[feature.properties.circuit]||"#77a6a0":feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":feature.properties.quality==="partial-legal"?"#e7c78a":"#c8cdd0",
-    fillOpacity:feature.properties.quality==="territorial-context"?.10:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
+    fillOpacity:feature.properties.quality==="circuit-excluded"?.93:feature.properties.quality==="territorial-context"?.10:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
     dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?"3 2":null
   }),onEachFeature:(f,l)=>{
     l.bindTooltip(f.properties.name,{sticky:true});
-    if(f.properties.quality!=="territorial-context")l.on("click",()=>showCourt(f.properties,l));
+    if(!["territorial-context","circuit-excluded"].includes(f.properties.quality))l.on("click",()=>showCourt(f.properties,l));
   }}).addTo(map);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
     attribution:"© OpenStreetMap contributors"
@@ -192,6 +192,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function legalFeatures(d){
     const shapes=territoryFeatures(d);
+    // Federal criminal jurisdiction in present-day Indian Territory, subject to tribal sovereignty and treaty limits.
+    const indian=shapes.find(f=>f.properties.name==='Indian Territory');
+    if(indian&&d>='1844-06-17'&&d<'1883-01-06'){
+      const name=d<'1851-03-03'?'District of Arkansas':'Western District of Arkansas';
+      Object.assign(indian.properties,{name:name+' — Indian Territory jurisdiction',court:name,roster_court:name,state:'AR',quality:'partial-legal',source:'https://www.fjc.gov/history/courts/us-district-courts-districts-arkansas-legislative-history',geometry_note:'The Arkansas federal district exercised limited jurisdiction in Indian Territory, subject to tribal sovereignty and treaty restrictions. The Newberry territorial outline depicts the portion in what is now Oklahoma, not the full possible reach of the statute.'});
+    }else if(indian&&d>='1883-01-06'&&d<'1907-11-16'){
+      Object.assign(indian.properties,{geometry_note:d<'1896-09-01'?'Federal territorial jurisdiction was divided among Arkansas, Kansas and Texas in 1883, with subsequent changes and territorial courts. Exact tribal and river boundaries have not yet been digitized.':'The prior Arkansas, Kansas and Texas federal district jurisdiction ended by September 1, 1896. Territorial courts continued; their internal geographic divisions have not yet been digitized.',source:'https://www.fjc.gov/history/courts/us-district-court-district-kansas-legislative-history'});
+    }
     for(const [state,label] of Object.entries(stateNames)){
       if(admission[state] && d < admission[state] && !observedPeriod(state,d))continue;
       const info=observedPeriod(state,d);
@@ -200,6 +208,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const geometry=historic||stateGeometry(state);
       if(!geometry)continue;
       if(info?.type==="county-groups"){
+        // At Oklahoma statehood, the enabling act used the former territorial line,
+        // not whole counties. Import the exact dated territorial polygons from the Atlas.
+        if(state==="OK"&&info.start==="1907-11-16"&&stateAtlas){
+          const old=atlasAt("1907-11-15");
+          const borders=[["Indian Terr","Eastern District of Oklahoma"],["OK Terr","Western District of Oklahoma"]];
+          if(borders.every(([abbr])=>old.some(x=>x.properties.ABBR_NAME===abbr))){
+            for(const [abbr,court] of borders){const t=old.find(x=>x.properties.ABBR_NAME===abbr);shapes.push(feature(topojson.feature(stateAtlas,t).geometry,court,"verified-legal",{court,state,source:info.source,historical_outline:true,geometry_note:"The 1906 enabling act divided the state by the former Indian Territory and Oklahoma Territory. Newberry territorial outlines on November 15, 1907 reproduce the statutory division, including split counties."}));}
+            continue;
+          }
+        }
         const legal=countyPeriodFeatures(info,d);
         if(legal.length)shapes.push(...legal);
         else shapes.push(feature(geometry,label+" — missing county crosswalk","unverified",{state}));
@@ -260,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for(const [name,states] of Object.entries(snapshot.circuits))for(const st of states)byState.set(st,name);
     const shapes=territoryFeatures(d).filter(f=>!(byState.has("NW_TERR")&&f.properties.name==="Northwest Territory")&&!(byState.has("IN_TERR")&&f.properties.name==="Indiana Territory")&&!(byState.has("HI")&&f.properties.name==="Hawaii Territory")&&!(byState.has("AK")&&f.properties.name==="Alaska Territory"));
     const make=(geom,name,st,region)=>feature(geom,name+" — "+region,"verified-legal",{
-      circuit:name,state:st,source,geometry_note:"Statutory geographic circuit membership on "+d+". State/territory-level reconstruction; individual district exclusions and appeals from nonmember territories are not represented. Before 1869 most circuit courts had no dedicated circuit judges."
+      circuit:name,state:st,source,geometry_note:"Statutory geographic circuit membership on "+d+". State/territory-level reconstruction; documented district-wide exclusions are overlaid in gray; appeals from nonmember territories are not represented. Before 1869 most circuit courts had no dedicated circuit judges."
     });
     for(const [st,label] of Object.entries(stateNames)){
       const name=byState.get(st),beforeState=admission[st]&&d<admission[st];
@@ -287,6 +305,14 @@ document.addEventListener("DOMContentLoaded", () => {
     for(const [key,abbr] of [["NW_TERR","NW Terr"],["IN_TERR","IN Terr"]]){
       const name=byState.get(key),t=atlasAt(d).find(x=>x.properties.ABBR_NAME===abbr);
       if(name&&t)shapes.push(make(topojson.feature(stateAtlas,t).geometry,name,key,t.properties.FULL_NAME));
+    }
+    // Overlay documented district exceptions to state-level circuit membership.
+    for(const [st,court,start,end] of circuitHistory.exclusions||[]){
+      if(!inside(start,end,d)||!byState.has(st))continue;
+      const p=observedPeriod(st,d);
+      if(p?.type!=="county-groups")continue;
+      const match=countyPeriodFeatures(p,d).find(f=>f.properties.court===court);
+      if(match)shapes.push(feature(match.geometry,court+" — not in a circuit","circuit-excluded",{state:st,source:circuitHistory.exclusions_source,geometry_note:"This district exercised circuit-court powers but had no formal circuit-court membership at this date."}));
     }
     return {type:"FeatureCollection",features:shapes};
   }
@@ -366,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try{await loadPromise;}finally{loadPromise=null;}
   }
   function datesOfChanges(){
-    return [...new Set((circuitMode()?(circuitHistory?.snapshots||[]).map(p=>p.date):periods.map(p=>p.start)).filter(x=>x>="1789-01-01"&&x<="2026-12-17"))].sort();
+    return [...new Set((circuitMode()?[...(circuitHistory?.snapshots||[]).map(p=>p.date),...(circuitHistory?.exclusions||[]).flatMap(x=>[x[2],x[3]])]: [...periods.map(p=>p.start),"1844-06-17","1883-01-06","1896-09-01"]).filter(x=>x>="1789-01-01"&&x<="2026-12-17"))].sort();
   }
   function updateChangeNavigation(){
     const dates=datesOfChanges(),d=selectedDate();
@@ -415,7 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if(generation!==requestNumber)return;
       if(circuitMode()&&circuitHistory){
         data=circuitFeatures(d);
-        explanation="Colors identify statutory circuits; gray areas are not members or are territorial context. Click a circuit area to filter its FJC circuit/appellate service records. Historical state-level geometry does not represent every district exception.";
+        explanation="Colors identify statutory circuits; gray areas are not members or are territorial context. Click a circuit area to filter its FJC circuit/appellate service records. Gray district overlays indicate documented exclusions from the statutory circuits; some individual court-meeting exceptions remain unrepresented.";
       }else if(d>="2001-01-01"){
         data=presentFeatures(d);
         explanation="Teal: FJC county reconstructions; light teal: directory-supported statewide districts; amber: partial county crosswalks; gray: unverified geometry or modern reference.";
