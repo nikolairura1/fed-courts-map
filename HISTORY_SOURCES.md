@@ -8,7 +8,7 @@ polygons. NEVER label current-day district polygons as historical boundaries.
 * ICPSR 100069, United States District Court Boundary Shapefiles (1900–2000):
   https://www.icpsr.umich.edu/sites/icpsr/view/studies/100069/versions/V1
   Described as annual district shapefiles with a county-to-district crosswalk.
-  **Download, field schema, and reuse permissions not yet verified.**
+  **License listed by ICPSR: CC BY 4.0.** Direct archive download and field schema remain unverified. ICPSR metadata lists a decadal time range even though the study summary describes annual shapefiles; inspect the package before asserting year-by-year geometry.
 * Newberry Library Atlas of Historical County Boundaries:
   https://publications.newberry.org/ahcb/pages/United_States.html
   Provides historical county geometry, NOT federal judicial district assignments.
