@@ -161,6 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const d=selectedDate();
     return people.filter(j=>{
       if(j.court_type!=="U.S. District Court"||j.start>d||(j.end&&d>=j.end))return false;
+      if(prop.map_ref)return j.map_ref===prop.map_ref;
       if(prop.code!=null)return j.map_ref==="district:"+prop.code;
       if(prop.court){
         const tail=(j.court.split(" for the ").pop()||"").toLowerCase();
@@ -232,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
             data=raw;
             // Real shapefile imports must carry mapped court IDs.
             if(!data.features.every(f=>f.properties?.map_ref))data=null;
-            else explanation="Verified historical district GIS for "+year+".";
+            else explanation="Verified historical district GIS for "+year+" (annual snapshot; not day-accurate).";
           }
         }catch(e){console.warn("Historical snapshot unavailable",e);}
       }
