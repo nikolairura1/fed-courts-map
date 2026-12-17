@@ -173,6 +173,25 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   for(const court of ["District of Arizona","District of Connecticut",
      "District of Nebraska","District of Vermont","District of Oregon"])
     assert(names().includes(court),"Missing single-district state: "+court);
+  await setDate("1840-01-01");
+  assert(names().includes("District of Ohio"),"Pre-1855 statewide Ohio not rendered");
+  assert(names().includes("District of Michigan"),"Michigan before 1863 split not rendered");
+  assert(names().includes("District of Indiana"),"Indiana before 1928 split not rendered");
+  await setDate("1870-01-01");
+  assert(names().includes("Northern District of Ohio"),"Ohio 1855 split not rendered");
+  assert(names().includes("Southern District of Ohio"),"Ohio 1855 southern court not rendered");
+  await setDate("1902-01-01");
+  assert(names().includes("Northern District of West Virginia"),"WV 1901 split not rendered");
+  assert(names().includes("Southern District of West Virginia"),"WV 1901 southern court not rendered");
+  await setDate("1930-01-01");
+  assert(names().includes("Northern District of Indiana"),"Indiana 1928 split not rendered");
+  assert(names().includes("Southern District of Indiana"),"Indiana 1928 southern court not rendered");
+  await setDate("1955-01-01");
+  assert(names().includes("Eastern District of Michigan"),"Michigan 1954 assignment not rendered");
+  assert(names().includes("Western District of Michigan"),"Michigan 1954 western court not rendered");
+  await setDate("1984-01-01");
+  assert(names().includes("Northern District of West Virginia"),"WV 1983 transfer not rendered");
+  assert(names().includes("Southern District of West Virginia"),"WV 1983 southern court not rendered");
   await setDate("2026-01-01");
   assert(names().includes("Southern District of California"));
   // Each geographic feature must have a clickable popup.
