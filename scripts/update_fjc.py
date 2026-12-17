@@ -68,6 +68,67 @@ def academic_appointments(career):
                 output.append({"description":part,"source":"FJC professional career"})
     return output
 
+
+def iso_date(value):
+    """Normalize FJC CSV dates (MM/DD/YYYY or YYYY-MM-DD), including pre-1900."""
+    value=(value or "").strip()
+    if not value:return ""
+    for fmt in ("%Y-%m-%d","%m/%d/%Y","%m/%d/%y"):
+        try:return dt.datetime.strptime(value,fmt).date().isoformat()
+        except ValueError:pass
+    return ""
+
+def build_historical_roster(rows, demographics, education, careers, district_codes):
+    """Full historical Article III service roster independent of current map geography."""
+    historical=[]
+    historical_courts=set()
+    invalid_dates=[]
+    for r in rows["federal-judicial-service"]:
+        nid=str(r.get("nid","")).strip()
+        if not nid:continue
+        dem=demographics.get(nid,{})
+        court=r.get("Court Name","").strip()
+        if not court:continue
+        start=iso_date(r.get("Commission Date")) or iso_date(r.get("Recess Appointment Date"))
+        if not start:
+            # A confirmation without a commission is not historical judicial service.
+            continue
+        end=iso_date(r.get("Termination Date"))
+        senior=iso_date(r.get("Senior Status Date"))
+        if end and end < start:
+            invalid_dates.append({"nid":nid,"court":court,"start":start,"end":end})
+            continue
+        key=court_key(r)
+        map_ref=None
+        if key:
+            if key[0]=="circuit":map_ref="circuit:"+key[1]
+            else:
+                code=district_codes.get(norm(key[1]))
+                if code is not None:map_ref="district:"+str(code)
+        name=full_name(dem) if dem else service_name(r)
+        historical_courts.add(court)
+        historical.append({
+            "nid":nid,"name":name,"court":court,"court_type":r.get("Court Type",""),
+            "map_ref":map_ref,"start":start,"end":end,"senior":senior,
+            "president":r.get("Appointing President",""),
+            "seat_id":r.get("Seat ID",""),
+            "education":education.get(nid,[]),
+            "professional_career":careers.get(nid,[])
+        })
+    if len(historical)<4000:
+        raise RuntimeError("Historical FJC export unexpectedly small: "+str(len(historical)))
+    history={
+        "as_of":dt.datetime.now(dt.timezone.utc).isoformat(),
+        "source":"FJC Biographical Directory of Article III Federal Judges",
+        "geography_note":"Historical services may map to current courts. Modern polygons are not historic boundary evidence.",
+        "records":historical
+    }
+    (ROOT/"historical-judges.json").write_text(json.dumps(history,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+    return {"historical_appointments":len(historical),
+            "historical_courts":len(historical_courts),
+            "unmapped_to_modern_geometry":sum(not x["map_ref"] for x in historical),
+            "invalid_service_dates":invalid_dates[:20]}
+
 def main():
     rows={name:load_csv(name) for name in FILES}
     old=json.loads((ROOT/"judgesFJC2.json").read_text(encoding="utf8"))
@@ -154,6 +215,8 @@ def main():
     for group in [*output["by_jdcode"].values(),*output["by_circuit"].values()]:
         for key in ("judges","senior_judges"):
             if key in group:group[key].sort(key=lambda j:j["name"])
+    history_stats=build_historical_roster(rows,demographics,edu,careers,districts)
+    print("Historical FJC roster:",json.dumps(history_stats))
     counts={"district_active":sum(len(x["judges"]) for x in output["by_jdcode"].values()),
             "district_senior":sum(len(x["senior_judges"]) for x in output["by_jdcode"].values()),
             "appellate_and_scotus":sum(len(x["judges"]) for x in output["by_circuit"].values()),
