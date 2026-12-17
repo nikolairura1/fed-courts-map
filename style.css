@@ -176,3 +176,15 @@ h1 {
 .judge-roster-section h3 {
   margin: 0 0 10px;
 }
+
+/* Historical directory is independent from the live Leaflet maps. */
+#historyPanel[hidden] { display:none !important; }
+#historyPanel { box-sizing:border-box; padding:12px 0 28px; }
+.history-filters { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
+.history-filters label { display:flex; flex-direction:column; gap:5px; font-size:14px; }
+.history-filters input { font:inherit; padding:7px; max-width:100%; }
+#historyResults { max-height:65vh; overflow:auto; background:white; }
+.historical-roster { width:100%; border-collapse:collapse; font-size:13px; }
+.historical-roster th,.historical-roster td { border:1px solid #ddd; padding:7px; text-align:left; vertical-align:top; }
+.historical-roster th { position:sticky; top:0; background:#f1f1f1; }
+.history-attribution { font-size:12px; color:#555; }
