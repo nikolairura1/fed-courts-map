@@ -123,6 +123,29 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
                        "Eastern District of Wisconsin","Western District of Wisconsin"]) {
     assert(names().includes(court),"Missing modernized historical district: "+court);
   }
+  await setDate("1900-01-01");
+  assert(names().includes("Eastern District of Arkansas"));
+  assert(names().includes("Western District of Arkansas"));
+  await setDate("1930-01-01");
+  assert(names().includes("Eastern District of Arkansas"));
+  assert(names().includes("Western District of Arkansas"));
+  await setDate("1950-01-01");
+  assert(names().includes("Eastern District of Tennessee"));
+  assert(names().includes("Middle District of Tennessee"));
+  assert(names().includes("Western District of Tennessee"));
+  await setDate("1962-08-06");
+  const prev=window.document.getElementById("historyPrevChange");
+  const next=window.document.getElementById("historyNextChange");
+  assert(prev && next,"Missing boundary-date navigation");
+  const before=window.document.getElementById("historyDate").value;
+  next.click();
+  await sleep(250);
+  assert(window.document.getElementById("historyDate").value>before,
+     "Next boundary change did not advance date");
+  prev.click();
+  await sleep(250);
+  assert.equal(window.document.getElementById("historyDate").value,before,
+     "Previous boundary change did not return to prior date");
   await setDate("2026-01-01");
   assert(names().includes("Southern District of California"));
   // Each geographic feature must have a clickable popup.
@@ -132,7 +155,7 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(ca.popup.includes("FJC judicial-service records"),"CA popup lacks FJC roster");
   assert(errors.length===0,"Browser errors: "+errors.join("; "));
   assert(window.fjcHistoricalRecords?.length>4000,"FJC history records failed to load");
-  console.log("PASS: district click, FJC roster loading, California, Louisiana, Alabama, Washington, Illinois, Mississippi, Wisconsin boundary switching");
+  console.log("PASS: district click, FJC roster loading, 9-state boundary switching and timeline change navigation");
   console.log(JSON.stringify({records:window.fjcHistoricalRecords.length,features:layer.features.length}));
   window.close();
 })().catch(e=>{console.error(e);process.exitCode=1;window.close();});
