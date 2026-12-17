@@ -61,6 +61,7 @@ window.eval(fs.readFileSync("historical.js","utf8"));
 window.eval(fs.readFileSync("historical-geography.js","utf8"));
 const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
 (async()=>{
+  await sleep(50); // Let jsdom fire DOMContentLoaded and install listeners.
   const tab=window.document.getElementById("historyTab");
   tab.click();
   await sleep(500);
