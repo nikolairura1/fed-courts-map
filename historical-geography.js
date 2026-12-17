@@ -9,6 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const slider=document.getElementById("historyYear");
   const status=document.getElementById("historicalGeoStatus");
   const box=document.getElementById("historicalMap");
+  const previousChange=document.getElementById("historyPrevChange");
+  const nextChange=document.getElementById("historyNextChange");
+  const changeCount=document.getElementById("historyChangeCount");
   if(!panel||!tab||!date||!slider||!status||!box||!window.L||!window.topojson)return;
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
@@ -220,11 +223,30 @@ document.addEventListener("DOMContentLoaded", () => {
     })();
     try{await loadPromise;}finally{loadPromise=null;}
   }
+  function datesOfChanges(){
+    return [...new Set(periods.map(p=>p.start).filter(x=>x>="1789-01-01"&&x<="2026-12-17"))].sort();
+  }
+  function updateChangeNavigation(){
+    const dates=datesOfChanges(),d=selectedDate();
+    if(previousChange)previousChange.disabled=!dates.some(x=>x<d);
+    if(nextChange)nextChange.disabled=!dates.some(x=>x>d);
+    if(changeCount)changeCount.textContent=dates.length+" documented boundary-change dates";
+  }
+  function jumpBoundary(direction){
+    const dates=datesOfChanges(),today=selectedDate();
+    const target=direction<0?dates.filter(d=>d<today).at(-1):dates.find(d=>d>today);
+    if(!target)return;
+    date.value=target;
+    date.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  previousChange?.addEventListener("click",()=>jumpBoundary(-1));
+  nextChange?.addEventListener("click",()=>jumpBoundary(1));
   async function updateMap(){
     if(!visible)return;
     const generation=++requestNumber;
     const d=selectedDate();
     slider.value=String(Number(d.slice(0,4)));
+    updateChangeNavigation();
     if(!topology){status.textContent="Loading court boundaries…";try{await load();}catch(e){
       status.textContent="Historical court geometry could not load; the roster remains available.";
       console.error(e);return;
@@ -256,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     if(generation!==requestNumber)return;
+    updateChangeNavigation();
     layer.clearLayers();
     layer.addData(data);
     status.textContent=selectedDate()+" — "+explanation;
