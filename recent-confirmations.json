@@ -1,0 +1,56 @@
+{
+  "as_of": "2026-12-17",
+  "source": "https://www.senate.gov/legislative/nom_confc.htm",
+  "note": "Senate-confirmed nominations awaiting FJC commission record. Not sitting judges until commissioned.",
+  "entries": [
+    {
+      "name": "Samuel D. Adkisson",
+      "court_type": "district",
+      "court_code": "73",
+      "court": "Eastern District of Tennessee",
+      "confirmed": "2026-12-16"
+    },
+    {
+      "name": "Philip Axt",
+      "court_type": "district",
+      "court_code": "60",
+      "court": "District of North Dakota",
+      "confirmed": "2026-12-16"
+    },
+    {
+      "name": "William Grayson Lambert",
+      "court_type": "district",
+      "court_code": "71",
+      "court": "District of South Carolina",
+      "confirmed": "2026-12-16"
+    },
+    {
+      "name": "James Cody Hiland",
+      "court_type": "circuit",
+      "court_code": "8",
+      "court": "Eighth Circuit",
+      "confirmed": "2026-12-15"
+    },
+    {
+      "name": "Zachary Paul West",
+      "court_type": "district",
+      "court_code": "63",
+      "court": "Eastern District of Oklahoma",
+      "confirmed": "2026-12-10"
+    },
+    {
+      "name": "Jesus Armando Osete",
+      "court_type": "district",
+      "court_code": "46",
+      "court": "Western District of Missouri",
+      "confirmed": "2026-12-02"
+    },
+    {
+      "name": "Anna Elizabeth Wagner St. John",
+      "court_type": "circuit",
+      "court_code": "5",
+      "court": "Fifth Circuit",
+      "confirmed": "2026-11-17"
+    }
+  ]
+}
