@@ -458,12 +458,13 @@ function showPortraitPlaceholder(imgEl) {
     scotusMap.invalidateSize();
   });
 
+  let recentConfirmations = [];
+
   try {
     const [usRes, judgesRes] = await Promise.all([fetch("us.json?" + Date.now()), fetch("judgesFJC2.json?" + Date.now())]);
     const us = await usRes.json();
     judges = await judgesRes.json();
     // Optional Senate-confirmation feed; an unavailable feed must never block the map.
-    let recentConfirmations = [];
     try {
       const confirmationResponse = await fetch("recent-confirmations.json?" + Date.now());
       if (confirmationResponse.ok) {
