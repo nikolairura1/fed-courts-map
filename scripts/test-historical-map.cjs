@@ -202,7 +202,7 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(errors.length===0,"Browser errors: "+errors.join("; "));
   assert(window.fjcHistoricalRecords?.length>4000,"FJC history records failed to load");
   assert(window.document.getElementById("historyCopyLink"),"Missing permalink copy control");
-  console.log("PASS: district click, FJC roster loading, 9-state boundary switching, navigation and date permalinks");
+  console.log("PASS: district click, FJC roster loading, 13-state boundary switching, navigation and date permalinks");
   console.log(JSON.stringify({records:window.fjcHistoricalRecords.length,features:layer.features.length}));
   window.close();
 })().catch(e=>{console.error(e);process.exitCode=1;window.close();});
