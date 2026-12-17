@@ -13,18 +13,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const changeCount=document.getElementById("historyChangeCount");
   const layerSelect=document.getElementById("historyLayer");
   const circuitMode=()=>layerSelect?.value==="circuits";
-  const palette={"Eastern Circuit":"#597ec2","Middle Circuit":"#cf8152","Southern Circuit":"#7f9952","First Circuit":"#7498c7","Second Circuit":"#9c73aa","Third Circuit":"#c39554","Fourth Circuit":"#67a58b","Fifth Circuit":"#bf6b6c","Sixth Circuit":"#8a91c3","Seventh Circuit":"#baa750","Eighth Circuit":"#73b2b7","Ninth Circuit":"#ae8f74","Tenth Circuit":"#83a568","Eleventh Circuit":"#d38caa","California Circuit":"#d4b96b","District of Columbia Circuit":"#7774a0"};
   if(!panel||!date||!slider||!status||!box||!window.L||!window.topojson)return;
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
   window.fjcMapViews=Object.assign(window.fjcMapViews||{},{historical:map});
-  const styleCourt=feature=>({
-    color:feature.properties.circuit?"#4a5058":feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
-    weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?1.2:0.7,
-    fillColor:feature.properties.circuit?palette[feature.properties.circuit]||"#77a6a0":feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":feature.properties.quality==="partial-legal"?"#e7c78a":"#c8cdd0",
-    fillOpacity:feature.properties.quality==="circuit-excluded"?.93:feature.properties.quality==="territorial-context"?.10:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
-    dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?"3 2":null
-  });
+  const styleCourt=feature=>{
+    const p=feature.properties;
+    const gray=["circuit-excluded","territorial-context","unverified"].includes(p.quality);
+    const reference=p.quality==="modern-reference";
+    const inferred=["directory-inferred","partial-legal"].includes(p.quality);
+    return {
+      color:gray?"#777":"#3388ff",
+      weight:gray?.7:1,
+      fillColor:gray?"#c8cdd0":p.circuit?window.fjcCourtColors.circuit(p.circuit):window.fjcCourtColors.district(p,topology?.objects?.districts?.geometries||[]),
+      fillOpacity:p.quality==="circuit-excluded"?.93:p.quality==="territorial-context"?.10:p.quality==="unverified"?.27:.7,
+      dashArray:reference?"4 3":inferred?"3 2":null
+    };
+  };
   const layer=L.geoJSON(null,{style:styleCourt,onEachFeature:(f,l)=>{
     l.bindTooltip(f.properties.name,{sticky:true});
     if(f.properties.quality!=="territorial-context")l.on("click",()=>showCourt(f.properties,l));
@@ -352,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Same selection flow as the Congressional Map: map click updates roster.
     const explicitCourt=p.quality!=="modern-reference" && p.quality!=="unverified" && Boolean(p.court);
     window.dispatchEvent(new CustomEvent("fjc-select-historical-court",{
-      detail:p.circuit?{kind:"circuit",court:p.circuit,label:p.circuit}:explicitCourt
+      detail:p.circuit?{kind:"circuit",court:p.circuit,label:p.circuit}:p.quality==="modern-reference"&&p.code!=null?{kind:"map",map_ref:"district:"+p.code,label:p.name}:explicitCourt
         ? {kind:"court",court:p.roster_court||p.court,label:p.name}
         : {kind:"state",state:stateNames[p.state]||p.state,label:stateNames[p.state]||p.name}
     }));
@@ -469,10 +474,10 @@ document.addEventListener("DOMContentLoaded", () => {
         explanation="Colors identify statutory circuits; gray areas are not members or are territorial context. Click a circuit area to filter its FJC circuit/appellate service records. Gray district overlays indicate documented exclusions from the statutory circuits; some individual court-meeting exceptions remain unrepresented.";
       }else if(d>="2001-01-01"){
         data=presentFeatures(d);
-        explanation="Teal: FJC county reconstructions; light teal: directory-supported statewide districts; amber: partial county crosswalks; gray: unverified geometry or modern reference.";
+        explanation="District colors match the present-day palette. Dashed lines mark inferred or reference geography; gray indicates unresolved boundaries.";
       }else{
         data=legalFeatures(d);
-        explanation="Teal: source-matched districts; light teal: directory-supported statewide districts; amber: some county assignments inferred or partial; gray: contextual areas or unavailable geometry. Gaps in historical county assignments are filled by the best-supported approximation. County boundaries use the dated Newberry atlas where available.";
+        explanation="District colors match the present-day palette. Solid lines indicate source-matched districts; dashed lines indicate inferred or partial boundaries; gray indicates contextual areas or unavailable geometry. Gaps in historical county assignments are filled by the best-supported approximation. County boundaries use the dated Newberry atlas where available.";
       }
     }
     if(generation!==requestNumber)return;
@@ -505,5 +510,5 @@ document.addEventListener("DOMContentLoaded", () => {
     date.value=year===Number(slider.max)?date.max:year===Number(date.min.slice(0,4))?date.min:String(year).padStart(4,"0")+"-01-01";
     date.dispatchEvent(new Event("input",{bubbles:true}));
   });
-  window.addEventListener("fjc-historical-records-ready",()=>{if(visible)updateMap();});
+
 });

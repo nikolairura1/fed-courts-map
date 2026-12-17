@@ -435,6 +435,38 @@ function showPortraitPlaceholder(imgEl) {
 
   var districtsGeoJSON, judges, jdcodeToCircuit, circuitColors, presidentParty, presidentPortraits, partyPortraits, schoolToJudges, schoolsList;
 
+  // Historical rosters reuse the same modal, table and portrait rendering.
+  window.fjcShowHistoricalRoster=function({title,date,records,kind,note}){
+    const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const matchById=new Map();
+    for(const groups of [judges?.by_jdcode,judges?.by_circuit]){
+      for(const group of Object.values(groups||{})){
+        for(const j of [...(group.judges||[]),...(group.senior_judges||[])]){
+          if(j.fjc_nid)matchById.set(String(j.fjc_nid),j);
+        }
+      }
+    }
+    function table(list){
+      if(!list.length)return '<p>No FJC judicial-service records for this section on this date.</p>';
+      let html='<table style="border-collapse:collapse;width:100%"><tr>'+createSortableHeader('Portrait','')+createSortableHeader('Name','name')+createSortableHeader('Appointed By','party')+createSortableHeader('Education','education')+'</tr>';
+      for(const r of [...list].sort((a,b)=>a.name.localeCompare(b.name))){
+        const bio=matchById.get(String(r.nid))||{};
+        const j={...bio,name:r.name,fjc_nid:r.nid,appointed_by:r.president||'',assumed_office:r.start};
+        const link=r.nid?'https://www.fjc.gov/node/'+encodeURIComponent(r.nid):judgeProfileUrl(j);
+        const party=presidentParty?.[j.appointed_by]||'';
+        const images=presidentPortraits&&partyPortraits?'<div style="display:flex;align-items:center;justify-content:center">'+presidentPortraitHtml(j)+partyPortraitHtml(party)+'</div>':'';
+        const service='<small>'+esc(r.start)+' – '+esc(r.end||'present')+'</small>';
+        html+='<tr><td style="border:1px solid #ccc;padding:5px">'+portraitHtml(j)+'</td><td style="border:1px solid #ccc;padding:5px"><a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">'+esc(r.name)+'</a><div>'+service+'</div></td><td style="border:1px solid #ccc;padding:5px">'+esc(j.appointed_by||'Not yet available')+(party?' ('+esc(party)+')':'')+images+'</td><td style="border:1px solid #ccc;padding:5px">'+(bio.education||'<span style="color:#777">Not yet available</span>')+'</td></tr>';
+      }
+      return html+'</table>';
+    }
+    const active=records.filter(r=>!r.senior||r.senior>date),senior=records.filter(r=>r.senior&&r.senior<=date);
+    showJudgePopup('<h2>'+esc(title)+'</h2><p>Serving on '+esc(date)+'</p>'+
+      (note?'<p>'+esc(note)+'</p>':'')+
+      '<section class="judge-roster-section"><h3>'+(kind==='scotus'?'Sitting Justices':'Active Judges')+'</h3>'+table(active)+'</section>'+
+      '<section class="judge-roster-section"><h3>'+(kind==='scotus'?'Senior / Retired Justices':'Senior Judges')+'</h3>'+table(senior)+'</section>');
+  };
+
   // The shared timeline controller owns tab visibility and preserves each map's viewport.
   window.fjcMapViews=Object.assign(window.fjcMapViews||{},{
     districts:districtMap,circuits:circuitMap,scotus:scotusMap
@@ -539,20 +571,7 @@ function showPortraitPlaceholder(imgEl) {
     jdcodeToCircuit[93] = 1; // Puerto Rico to 1st Circuit
     jdcodeToCircuit[94] = 3; // US Virgin Islands to 3rd Circuit
 
-    circuitColors = {
-      1: "#8B4513",
-      2: "#556B2F",
-      3: "#708090",
-      4: "#4682B4",
-      5: "#D2691E",
-      6: "#8B008B",
-      7: "#2F4F4F",
-      8: "#CD5C5C",
-      9: "#9ACD32",
-      10: "#F0E68C",
-      11: "#20B2AA",
-      12: "#FF6347"
-    };
+    circuitColors = window.fjcCourtColors;
 
     presidentParty = {
       "Biden": "Democrat",
@@ -866,7 +885,7 @@ function showPortraitPlaceholder(imgEl) {
     const circuitLayer = L.geoJSON(districtsGeoJSON, {
       style: feature => {
         const circuit = jdcodeToCircuit[feature.properties.jdcode];
-        return { fillColor: circuitColors[circuit] || "#cccccc", weight: 1, fillOpacity: 0.7 };
+        return { fillColor: circuitColors.circuit(circuit), weight: 1, fillOpacity: 0.7 };
       },
       onEachFeature: (feature, layer) => {
         layer.on("click", () => {
@@ -890,13 +909,7 @@ function showPortraitPlaceholder(imgEl) {
     // District layer
     const districtLayer = L.geoJSON(districtsGeoJSON, {
       style: (feature) => {
-        const jdcode = feature.properties.jdcode;
-        if (jdcode === 91) return { fillColor: "#ff4500", weight: 1, fillOpacity: 0.7 }; // Guam: orange red
-        if (jdcode === 92) return { fillColor: "#daa520", weight: 1, fillOpacity: 0.7 }; // NMI: goldenrod
-        if (jdcode === 93) return { fillColor: "#800080", weight: 1, fillOpacity: 0.7 }; // PR: purple
-        if (jdcode === 94) return { fillColor: "#00ff00", weight: 1, fillOpacity: 0.7 }; // VI: lime green
-        const colorIndex = jdcode % 11;
-        return { fillColor: circuitColors[colorIndex] || "#cccccc", weight: 1, fillOpacity: 0.7 };
+        return { fillColor: circuitColors.district(feature.properties), weight: 1, fillOpacity: 0.7 };
       },
       onEachFeature: (feature, l) => {
         l.on("click", () => {

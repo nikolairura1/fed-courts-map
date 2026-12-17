@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let loaded=false;
   let loading=null;
   function render() {
-    if(!loaded)return;
+    if(!loaded)return [];
     const date=dateInput.value;
     const court=courtInput.value.toLowerCase().trim();
     const name=nameInput.value.toLowerCase().trim();
@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       (!court||j.court.toLowerCase().includes(court)) &&
       (!name||j.name.toLowerCase().includes(name)) &&
       (!selectedCourt ||
+        (selectedCourt.kind==='map' && j.map_ref===selectedCourt.map_ref) ||
         (selectedCourt.kind==='court' &&
          (j.court.toLowerCase()===selectedCourt.court.toLowerCase() ||
           j.court.toLowerCase()==='u.s. district court for the '+selectedCourt.court.toLowerCase())) ||
@@ -74,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     list.sort((a,b)=>a.court.localeCompare(b.court)||a.name.localeCompare(b.name));
     status.textContent=list.length.toLocaleString()+' judicial appointments serving on '+date+
       (selectedCourt?' · '+selectedCourt.label:'')+' (including senior judges).';
-    if(!list.length){results.innerHTML='<p>No FJC service records match these filters.</p>';return;}
+    if(!list.length){results.innerHTML='<p>No FJC service records match these filters.</p>';return list;}
     const shown=list.slice(0,250);
     let html='<table class="historical-roster"><thead><tr><th>Judge</th><th>Court</th><th>Service dates</th><th>Status</th><th>Appointed by</th></tr></thead><tbody>';
     for(const j of shown){
@@ -87,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     html+='</tbody></table>';
     if(list.length>shown.length) html+='<p>Showing first 250 matches. Narrow the court or name filter to see more.</p>';
     results.innerHTML=html;
+    return list;
   }
   async function loadHistory(){
     if(loaded||loading)return loading;
@@ -110,17 +112,27 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
     return loading;
   }
-  window.addEventListener('fjc-select-historical-court',event=>{
+  window.addEventListener('fjc-select-historical-court',async event=>{
     const detail=event.detail || {};
     if(!detail.kind || !detail.label)return;
-    selectedCourt={kind:detail.kind,court:detail.court||'',state:detail.state||'',label:detail.label};
+    selectedCourt={kind:detail.kind,court:detail.court||'',state:detail.state||'',map_ref:detail.map_ref||'',label:detail.label};
+    const requested=selectedCourt, requestedDate=dateInput.value;
     if(courtSelection) courtSelection.hidden=false;
     if(courtSelectionText) courtSelectionText.textContent=
       (detail.kind==='state'?'Statewide historical roster: ':detail.kind==='circuit'?'Selected judicial circuit: ':'Selected judicial district: ')+detail.label;
     // The map determines exact court identity; clear free-text filters to avoid an apparent empty result.
     courtInput.value='';
     nameInput.value='';
-    render();
+    let list=render();
+    if(!loaded){await loadHistory();if(!loaded||selectedCourt!==requested||dateInput.value!==requestedDate)return;list=render();}
+    const note=detail.kind==='circuit'&&!list.length?'Before 1869, many circuit courts were staffed by Supreme Court justices and district judges riding circuit, rather than dedicated circuit judges.':'';
+    window.fjcShowHistoricalRoster?.({title:detail.label,date:requestedDate,records:list,kind:detail.kind,note});
+  });
+  document.getElementById('historyViewJustices')?.addEventListener('click',async()=>{
+    const date=dateInput.value;
+    await loadHistory();
+    if(!loaded||mapLayer.value!=='scotus'||dateInput.value!==date||date===dateInput.max)return;
+    window.fjcShowHistoricalRoster?.({title:'Supreme Court of the United States',date,records:render(),kind:'scotus'});
   });
   window.addEventListener('fjc-history-date-redraw',()=>{
     if(!selectedCourt)return;
@@ -151,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     historicalContent.hidden=!past;
     const historicMap=document.getElementById('historicalMap');
     historicMap.hidden=kind==='scotus';
+    document.getElementById('historyViewJustices').hidden=kind!=='scotus';
     document.getElementById('historicalGeoStatus').hidden=kind==='scotus';
     document.getElementById('historyBoundaryNav').hidden=kind==='scotus';
     if(kind==='scotus'){
