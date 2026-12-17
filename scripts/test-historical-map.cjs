@@ -113,7 +113,24 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(la?.handlers.click,"Louisiana historical district isn't clickable");
   la.handlers.click();
   assert(la.popup.includes("FJC judicial-service records"),"LA click did not populate historical judge roster");
+  const selectedPanel=window.document.getElementById("historyCourtSelection");
+  const historyResults=window.document.getElementById("historyResults");
+  const historyStatus=window.document.getElementById("historyStatus");
+  assert.equal(selectedPanel.hidden,false,"Map click failed to activate historical court selection");
+  assert(historyStatus.textContent.includes("Western District of Louisiana"),
+    "Map click didn't update historical roster heading");
+  assert(historyResults.textContent.includes("Western District of Louisiana") ||
+         historyResults.innerHTML.includes("Western District of Louisiana"),
+    "Historical court roster didn't reflect clicked district");
+  const beforeFiltered=historyStatus.textContent;
+  window.document.getElementById("historyClearCourt").click();
+  assert.equal(selectedPanel.hidden,true,"Clear court button did not clear map selection");
+  assert.notEqual(historyStatus.textContent,beforeFiltered,"Clearing map selection didn't restore full roster");
+  la.handlers.click();
+  assert.equal(selectedPanel.hidden,false);
+
   await setDate("1920-01-01");
+  assert.equal(selectedPanel.hidden,true,"Historical court selection persisted after date changed");
   for (const court of ["Eastern District of Illinois","Northern District of Illinois",
                        "Southern District of Illinois","Northern District of Mississippi",
                        "Southern District of Mississippi","Eastern District of Wisconsin",
