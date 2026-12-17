@@ -74,7 +74,12 @@
     </div>
     <p id="historicalGeoStatus" aria-live="polite">Choose a date to load judicial boundaries.</p>
     <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
-    <p><small>Historical court lines are rendered only when backed by verified sources. Gray shapes are modern state outlines, not asserted historical boundaries.</small></p>
+    <p class="history-attribution" style="line-height:1.9;">
+      <span style="background:#77a6a0;padding:4px 8px;border:1px solid #31584c;">FJC statutory divisions</span>
+      <span style="background:#aed5da;padding:4px 8px;border:1px dashed #407b87;">FJC directory-supported statewide courts</span>
+      <span style="background:#c8cdd0;padding:4px 8px;border:1px dashed #777;">Modern reference only</span>
+    </p>
+    <p><small>Historical county assignments are displayed over modern county outlines. Gray outlines do not assert historical judicial boundaries; early state and county borders may differ.</small></p>
     <h3>Judges serving on the selected date</h3>
     <div id="historyResults"></div>
     <p class="history-attribution">Data: <a href="https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export" target="_blank" rel="noopener noreferrer">Federal Judicial Center</a>. Historical service dates are distinct from nominations and confirmations.</p>
