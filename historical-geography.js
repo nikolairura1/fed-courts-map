@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",DC:"District of Columbia",
     PR:"Puerto Rico",GU:"Guam",VI:"Virgin Islands",MP:"Northern Mariana Islands"
   };
-  let topology=null,periods=[],manifest=null,visible=false,loadPromise=null,requestNumber=0;
+  let topology=null,periods=[],manifest=null,countyLookup={},visible=false,loadPromise=null,requestNumber=0;
   let statePolygons=new Map();
   const escape=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -87,13 +87,41 @@ document.addEventListener("DOMContentLoaded", () => {
   function observedPeriod(state,d){
     return periods.find(p=>p.state===state&&inside(p.start,p.end,d));
   }
+  function countyPeriodFeatures(info) {
+    if(!topology.objects.counties||!info.groups||!Object.keys(countyLookup).length)return [];
+    const groups=topology.objects.counties.geometries.filter(g=>g.properties?.state===info.state);
+    const allNames=new Set(groups.map(g=>countyLookup[String(g.id).padStart(5,"0")]));
+    const matched=new Set();
+    const features=[];
+    for(const court of info.groups){
+      const names=new Set(court.counties);
+      const selected=groups.filter(g=>{
+        const n=countyLookup[String(g.id).padStart(5,"0")];
+        if(names.has(n)){matched.add(n);return true;}
+        return false;
+      });
+      if(!selected.length)return [];
+      const geometry=topojson.merge(topology,selected);
+      features.push(feature(geometry,court.label,"verified-legal",{
+        court:court.label,state:info.state,source:info.source,
+        geometry_note:"FJC statutory county assignments, drawn with modern county shapes. This is a reconstructed approximation, not a period county atlas."
+      }));
+    }
+    // If any county failed to match, do not publish a misleading incomplete map.
+    if([...allNames].some(name=>!matched.has(name)))return [];
+    return features;
+  }
   function legalFeatures(d){
     const shapes=[];
     for(const [state,label] of Object.entries(stateNames)){
       const geometry=stateGeometry(state);
       if(!geometry)continue;
       const info=observedPeriod(state,d);
-      if(info?.type==="latitude-split"){
+      if(info?.type==="county-groups"){
+        const legal=countyPeriodFeatures(info);
+        if(legal.length)shapes.push(...legal);
+        else shapes.push(feature(geometry,label+" — missing county crosswalk","unverified",{state}));
+      }else if(info?.type==="latitude-split"){
         for(const [i,north] of [true,false].entries()){
           const clipped=clipState(geometry,info.latitude,north);
           if(!clipped.coordinates.length)continue;
@@ -117,13 +145,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function presentFeatures(d){
     // Modern geographic layer is a REFERENCE, not a historical GIS source.
     const geoms=topojson.feature(topology,topology.objects.districts);
-    return {type:"FeatureCollection",features:geoms.features.map(f=>{
+    const statePeriod=observedPeriod("CA",d);
+    const caReconstruction=statePeriod?.type==="county-groups"?countyPeriodFeatures(statePeriod):[];
+    const modern=geoms.features.filter(f=>!(caReconstruction.length && f.properties?.state==="CA")).map(f=>{
       const p=f.properties||{};
       return feature(f.geometry,p.name||"Federal judicial district","modern-reference",{
         code:p.jdcode,state:p.state,court:p.name,
         geometry_note:"Modern judicial district shape. Historical boundary unchangedness has not been independently verified."
       });
-    })};
+    });
+    return {type:"FeatureCollection",features:[...modern,...caReconstruction]};
   }
   function courtJudges(prop){
     const people=window.fjcHistoricalRecords||[];
@@ -164,13 +195,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if(topology)return;
     if(loadPromise)return loadPromise;
     loadPromise=(async()=>{
-      const [topo,legislative]=await Promise.all([
-        fetchJSON("us.json"),fetchJSON("historical-boundary-periods.json")
+      const [topo,legislative,countyFile]=await Promise.all([
+        fetchJSON("us.json"),fetchJSON("historical-boundary-periods.json"),fetchJSON("historical-county-names.json")
       ]);
       if(topo.type!=="Topology"||!topo.objects?.districts)throw Error("No district topology");
       if(!Array.isArray(legislative.periods))throw Error("No FJC periods");
       topology=topo;
       periods=legislative.periods;
+      countyLookup=countyFile.names || {};
       // Optional prevalidated GIS snapshots; no file means source-based partial reconstruction.
       try{
         const m=await fetchJSON("historical-geography/manifest.json");
@@ -208,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!data){
       if(d>="2000-01-01"){
         data=presentFeatures(d);
-        explanation="Present-day court shapes shown as a reference; not certified historical boundaries.";
+        explanation="Modern court shapes shown as a reference; California court lines reconstructed from FJC statutory county assignments. Other historical boundaries are not certified.";
       }else{
         data=legalFeatures(d);
         explanation="Source-verified court divisions are colored teal; gray areas have no reconstructed internal court boundaries. Outer state outlines are modern.";
