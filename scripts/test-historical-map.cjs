@@ -250,6 +250,12 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(ca?.handlers.click,"CA district not clickable");
   ca.handlers.click();
   assert(ca.popup.includes("FJC judicial-service records"),"CA popup lacks FJC roster");
+  for(const year of ["1825-01-01","1839-01-01","1845-01-01","1855-01-01","1861-01-01","1890-01-01"]){
+    await setDate(year);
+    assert(!names().some(n=>n.includes("unresolved county boundaries")),"Unassigned county gap on "+year);
+  }
+  await setDate("1863-01-01");assert.equal(window.document.getElementById("historyWarNote").hidden,false,"Missing Civil War operational context");
+  await setDate("1870-01-01");assert.equal(window.document.getElementById("historyWarNote").hidden,true);
   const circuitSelect=window.document.getElementById("historyLayer");
   circuitSelect.value="circuits";circuitSelect.dispatchEvent(new window.Event("change",{bubbles:true}));
   const circuitOf=state=>layer.features.find(f=>f.feature.properties.state===state&&f.feature.properties.circuit)?.feature.properties.circuit;
@@ -266,6 +272,8 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   await setDate("1929-02-27");assert.equal(circuitOf("CO"),"Eighth Circuit");
   await setDate("1929-02-28");assert.equal(circuitOf("CO"),"Tenth Circuit");
   await setDate("1855-01-01");assert(names().includes("Western District of Arkansas — not in a circuit"),"District-level circuit exclusion missing");
+  const excluded=layer.features.find(f=>f.feature.properties.name==="Western District of Arkansas — not in a circuit");
+  assert(excluded?.handlers.click,"Circuit exclusion must be clickable");excluded.handlers.click();assert(excluded.popup.includes("not a missing boundary"),"Circuit exclusion explanation missing");assert(historyStatus.textContent.includes("Western District of Arkansas"),"Circuit exclusion did not select district roster");
   await setDate("1866-07-22");assert.equal(circuitOf("MI"),"Seventh Circuit");
   await setDate("1866-07-23");assert.equal(circuitOf("MI"),"Sixth Circuit");
   await setDate("1801-05-01");assert.equal(circuitOf("NW_TERR"),"Sixth Circuit");assert.equal(circuitOf("IN_TERR"),"Sixth Circuit");

@@ -1,6 +1,6 @@
 /* Historical court geography (separate from the live district, circuit and SCOTUS maps).
  * Date changes replace the geometry layer, following the Congressional Map's approach.
- * No unverified multi-district historical lines are fabricated.
+ * Source-matched and inferred historical lines remain visually distinguishable.
  */
 document.addEventListener("DOMContentLoaded", () => {
   const panel=document.getElementById("historyPanel");
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?"3 2":null
   }),onEachFeature:(f,l)=>{
     l.bindTooltip(f.properties.name,{sticky:true});
-    if(!["territorial-context","circuit-excluded"].includes(f.properties.quality))l.on("click",()=>showCourt(f.properties,l));
+    if(f.properties.quality!=="territorial-context")l.on("click",()=>showCourt(f.properties,l));
   }}).addTo(map);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
     attribution:"© OpenStreetMap contributors"
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const atlasDate=d=>Number(d.replace(/-/g,''));
   async function loadCountyAtlas(state){
     if(countyAtlases.has(state))return;
-    if(!countyRequests.has(state))countyRequests.set(state,fetchJSON('historical-county-atlas/'+state+'.json').then(t=>{if(t.type==='Topology'&&t.objects?.counties)countyAtlases.set(state,t);}).catch(()=>{}));
+    if(!countyRequests.has(state))countyRequests.set(state,fetchJSON('historical-county-atlas/'+state+'.json?v=2').then(t=>{if(t.type==='Topology'&&t.objects?.counties)countyAtlases.set(state,t);}).catch(()=>{}));
     await countyRequests.get(state);
   }
   async function prepareCountyAtlases(d){
@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const inferred=group.filter(x=>x.properties.a[info.start]<0).length;
       features.push(feature(topojson.merge(t,group),court.label,inferred?'partial-legal':'verified-legal',{
         court:court.label,roster_court:court.roster_court||court.label,state:info.state,source:info.source,historical_counties:true,county_count:group.length,inferred_count:inferred,
-        geometry_note:'Date-specific Newberry historical county boundaries. '+(group.length-inferred)+' source-matched county areas; '+inferred+' inferred from historical county succession or geographic inheritance. The atlas is generalized for map display.'
+        geometry_note:'Date-specific Newberry historical county boundaries. '+(group.length-inferred)+' source-matched county areas; '+inferred+' inferred from historical succession, geographic overlap, neighboring districts or nearest assigned area. The atlas is generalized for map display; inferred boundaries are approximate.'
       }));
     }
     const unknown=g.filter(x=>!x.properties.a[info.start]);
@@ -208,6 +208,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const geometry=historic||stateGeometry(state);
       if(!geometry)continue;
       if(info?.type==="county-groups"){
+        // Florida's first split was a latitude line through the northern head of
+        // Charlotte Harbor, not a county boundary. Approximate 26.95 N from modern
+        // harbor geography (historical shoreline not surveyed here).
+        if(state==='FL'&&info.start==='1847-02-23'&&historic){
+          for(const [north,court] of [[true,'Northern District of Florida'],[false,'Southern District of Florida']]){
+            shapes.push(feature(clipState(historic,26.95,north),court,'partial-legal',{court,state,source:info.source,historical_outline:true,geometry_note:'The 1847 act divided Florida along an east–west line through the northern point of Charlotte Harbor. This map estimates its latitude at 26.95° N; the precise 1847 shoreline location is unverified.'}));
+          }
+          continue;
+        }
         // At Oklahoma statehood, the enabling act used the former territorial line,
         // not whole counties. Import the exact dated territorial polygons from the Atlas.
         if(state==="OK"&&info.start==="1907-11-16"&&stateAtlas){
@@ -300,7 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       geom=geom||atlasState(st,d)||stateGeometry(st);
       if(!geom)continue;
-      shapes.push(name?make(geom,name,st,label):feature(geom,label+" — not in a statutory circuit","territorial-context",{state:st,geometry_note:"No formal circuit membership at the selected date."}));
+      shapes.push(name?make(geom,name,st,label):feature(geom,label+" — not in a statutory circuit","circuit-excluded",{state:st,source:circuitHistory.exclusions_source,geometry_note:st==="DC"?"The District of Columbia had its own circuit court from 1801 to 1863 and a separate judicial system thereafter. Congress did not formally designate the District of Columbia Circuit until 1948. This is a documented historical status.":"A federal district court could exist without membership in a judicial circuit. In most such nineteenth-century districts it exercised circuit-court trial jurisdiction itself; appeals generally proceeded to the Supreme Court or a designated circuit court. This is a historical legal status, not missing map data."}));
     }
     for(const [key,abbr] of [["NW_TERR","NW Terr"],["IN_TERR","IN Terr"]]){
       const name=byState.get(key),t=atlasAt(d).find(x=>x.properties.ABBR_NAME===abbr);
@@ -312,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const p=observedPeriod(st,d);
       if(p?.type!=="county-groups")continue;
       const match=countyPeriodFeatures(p,d).find(f=>f.properties.court===court);
-      if(match)shapes.push(feature(match.geometry,court+" — not in a circuit","circuit-excluded",{state:st,source:circuitHistory.exclusions_source,geometry_note:"This district exercised circuit-court powers but had no formal circuit-court membership at this date."}));
+      if(match)shapes.push(feature(match.geometry,court+" — not in a circuit","circuit-excluded",{state:st,court,roster_court:match.properties.roster_court||court,source:circuitHistory.exclusions_source,geometry_note:"This district exercised circuit-court trial powers itself but had no formal circuit membership at this date; appellate review generally lay with the Supreme Court or a designated circuit court. This is a documented historical status, not a missing boundary."}));
     }
     return {type:"FeatureCollection",features:shapes};
   }
@@ -349,6 +358,8 @@ document.addEventListener("DOMContentLoaded", () => {
     shape.setStyle({weight:3});
     const current=courtJudges(p).sort((a,b)=>a.name.localeCompare(b.name));
     let html="<strong>"+escape(p.name)+"</strong><p>"+escape(p.geometry_note||"")+"</p>";
+    const war=selectedDate()>="1860-12-20"&&selectedDate()<="1865-12-31";
+    if(war&&["AL","AR","FL","GA","LA","MS","NC","SC","TN","TX","VA"].includes(p.state))html+='<p><strong>Civil War:</strong> This shows U.S. statutory jurisdiction, not actual wartime operations. Federal courts in Confederate-controlled territory generally could not hold sessions; there were exceptions. <a href="https://www.fjc.gov/history/public-speaking-resources/judiciary-during-us-civil-war" target="_blank" rel="noopener noreferrer">FJC wartime history</a>.</p>';
     if(p.source)html+='<p><a href="'+escape(p.source)+'" target="_blank" rel="noopener noreferrer">FJC legislative source</a></p>';
     html+="<p><strong>"+current.length+" FJC judicial-service records</strong> on "+escape(selectedDate())+"</p>";
     if(!current.length)html+=p.circuit?"<p>No dedicated FJC circuit or appellate judge appointment on this date. Before 1869, most circuit courts were staffed by Supreme Court justices and district judges riding circuit.</p>":"<p>No recorded judge found, or this court cannot yet be matched to a geographic jurisdiction.</p>";
@@ -447,12 +458,16 @@ document.addEventListener("DOMContentLoaded", () => {
         explanation="Teal: FJC county reconstructions; light teal: directory-supported statewide districts; amber: partial county crosswalks; gray: unverified geometry or modern reference.";
       }else{
         data=legalFeatures(d);
-        explanation="Teal: source-matched districts; light teal: directory-supported statewide districts; amber: some county assignments inferred or partial; gray: unresolved or contextual areas. County boundaries use the dated Newberry atlas where available.";
+        explanation="Teal: source-matched districts; light teal: directory-supported statewide districts; amber: some county assignments inferred or partial; gray: contextual areas or unavailable geometry. Gaps in historical county assignments are filled by the best-supported approximation. County boundaries use the dated Newberry atlas where available.";
       }
     }
     if(generation!==requestNumber)return;
     if(!data)data={type:'FeatureCollection',features:[]};
     const legends=document.querySelectorAll('[data-district-legend]');
+    const circuitLegend=document.getElementById('historyCircuitLegend');
+    if(circuitLegend)circuitLegend.hidden=!circuitMode();
+    const warNote=document.getElementById('historyWarNote');
+    if(warNote)warNote.hidden=!(d>='1860-12-20'&&d<='1865-12-31');
     for(const legend of legends)legend.hidden=circuitMode();
     updateChangeNavigation();
     // A new year may change the legal court itself; don't leave the prior map

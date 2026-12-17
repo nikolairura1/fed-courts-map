@@ -8,357 +8,459 @@
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "AL": {
       "versions": 669,
       "periods": 8,
-      "unresolved_start": 7,
-      "inferred_start": 23,
-      "direct_start": 430
+      "unresolved_start": 0,
+      "inferred_start": 30,
+      "direct_start": 430,
+      "fallback_versions": 26,
+      "unresolved_versions": 0
     },
     "AR": {
       "versions": 636,
       "periods": 12,
-      "unresolved_start": 1,
-      "inferred_start": 6,
-      "direct_start": 835
+      "unresolved_start": 0,
+      "inferred_start": 7,
+      "direct_start": 835,
+      "fallback_versions": 8,
+      "unresolved_versions": 0
     },
     "AZ": {
       "versions": 66,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "CA": {
       "versions": 358,
       "periods": 4,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 225
+      "direct_start": 225,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "CO": {
       "versions": 529,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "CT": {
       "versions": 35,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "DC": {
       "versions": 7,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "DE": {
       "versions": 8,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "FL": {
       "versions": 422,
       "periods": 9,
-      "unresolved_start": 3,
-      "inferred_start": 9,
-      "direct_start": 459
+      "unresolved_start": 0,
+      "inferred_start": 12,
+      "direct_start": 459,
+      "fallback_versions": 29,
+      "unresolved_versions": 0
     },
     "GA": {
       "versions": 1291,
       "periods": 20,
       "unresolved_start": 0,
       "inferred_start": 272,
-      "direct_start": 2621
+      "direct_start": 2621,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "HI": {
       "versions": 15,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "IA": {
       "versions": 277,
       "periods": 6,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 594
+      "direct_start": 594,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "ID": {
       "versions": 218,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "IL": {
       "versions": 357,
       "periods": 5,
-      "unresolved_start": 1,
-      "inferred_start": 0,
-      "direct_start": 508
+      "unresolved_start": 0,
+      "inferred_start": 1,
+      "direct_start": 508,
+      "fallback_versions": 3,
+      "unresolved_versions": 0
     },
     "IN": {
       "versions": 476,
       "periods": 1,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 92
+      "direct_start": 92,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "KS": {
       "versions": 372,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "KY": {
       "versions": 641,
       "periods": 1,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 119
+      "direct_start": 119,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "LA": {
       "versions": 330,
       "periods": 8,
-      "unresolved_start": 32,
-      "inferred_start": 28,
-      "direct_start": 417
+      "unresolved_start": 0,
+      "inferred_start": 60,
+      "direct_start": 417,
+      "fallback_versions": 26,
+      "unresolved_versions": 0
     },
     "MA": {
       "versions": 90,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "MD": {
       "versions": 47,
       "periods": 1,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 19
+      "direct_start": 19,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "ME": {
       "versions": 177,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "MI": {
       "versions": 313,
       "periods": 6,
-      "unresolved_start": 4,
-      "inferred_start": 4,
-      "direct_start": 476
+      "unresolved_start": 0,
+      "inferred_start": 8,
+      "direct_start": 476,
+      "fallback_versions": 7,
+      "unresolved_versions": 0
     },
     "MN": {
       "versions": 374,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "MO": {
       "versions": 667,
       "periods": 9,
-      "unresolved_start": 1,
-      "inferred_start": 2,
-      "direct_start": 1027
+      "unresolved_start": 0,
+      "inferred_start": 3,
+      "direct_start": 1027,
+      "fallback_versions": 3,
+      "unresolved_versions": 0
     },
     "MS": {
       "versions": 467,
       "periods": 7,
-      "unresolved_start": 1,
-      "inferred_start": 2,
-      "direct_start": 526
+      "unresolved_start": 0,
+      "inferred_start": 3,
+      "direct_start": 526,
+      "fallback_versions": 2,
+      "unresolved_versions": 0
     },
     "MT": {
       "versions": 309,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "NC": {
       "versions": 355,
       "periods": 10,
-      "unresolved_start": 4,
-      "inferred_start": 2,
-      "direct_start": 861
+      "unresolved_start": 0,
+      "inferred_start": 6,
+      "direct_start": 861,
+      "fallback_versions": 5,
+      "unresolved_versions": 0
     },
     "ND": {
       "versions": 255,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "NE": {
       "versions": 349,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "NH": {
       "versions": 46,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "NJ": {
       "versions": 90,
       "periods": 1,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 13
+      "direct_start": 13,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "NM": {
       "versions": 235,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "NV": {
       "versions": 111,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "NY": {
       "versions": 234,
       "periods": 8,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 465
+      "direct_start": 465,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "OH": {
       "versions": 369,
       "periods": 5,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 440
+      "direct_start": 440,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "OK": {
       "versions": 153,
       "periods": 5,
-      "unresolved_start": 4,
-      "inferred_start": 0,
-      "direct_start": 379
+      "unresolved_start": 0,
+      "inferred_start": 4,
+      "direct_start": 379,
+      "fallback_versions": 4,
+      "unresolved_versions": 0
     },
     "OR": {
       "versions": 277,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "PA": {
       "versions": 211,
       "periods": 6,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 369
+      "direct_start": 369,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "RI": {
       "versions": 9,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "SC": {
       "versions": 296,
       "periods": 3,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 133
+      "direct_start": 133,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "SD": {
       "versions": 329,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "TN": {
       "versions": 1071,
       "periods": 12,
-      "unresolved_start": 7,
-      "inferred_start": 27,
-      "direct_start": 973
+      "unresolved_start": 0,
+      "inferred_start": 34,
+      "direct_start": 973,
+      "fallback_versions": 35,
+      "unresolved_versions": 0
     },
     "TX": {
       "versions": 902,
       "periods": 23,
-      "unresolved_start": 39,
-      "inferred_start": 66,
-      "direct_start": 5398
+      "unresolved_start": 0,
+      "inferred_start": 105,
+      "direct_start": 5398,
+      "fallback_versions": 136,
+      "unresolved_versions": 0
     },
     "UT": {
       "versions": 240,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "VA": {
       "versions": 774,
       "periods": 8,
       "unresolved_start": 0,
       "inferred_start": 12,
-      "direct_start": 888
+      "direct_start": 888,
+      "fallback_versions": 11,
+      "unresolved_versions": 0
     },
     "VT": {
       "versions": 105,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "WA": {
       "versions": 281,
       "periods": 3,
-      "unresolved_start": 3,
-      "inferred_start": 0,
-      "direct_start": 111
+      "unresolved_start": 0,
+      "inferred_start": 3,
+      "direct_start": 111,
+      "fallback_versions": 3,
+      "unresolved_versions": 0
     },
     "WI": {
       "versions": 334,
       "periods": 3,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 201
+      "direct_start": 201,
+      "fallback_versions": 9,
+      "unresolved_versions": 0
     },
     "WV": {
       "versions": 292,
       "periods": 2,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 110
+      "direct_start": 110,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     },
     "WY": {
       "versions": 97,
       "periods": 0,
       "unresolved_start": 0,
       "inferred_start": 0,
-      "direct_start": 0
+      "direct_start": 0,
+      "fallback_versions": 0,
+      "unresolved_versions": 0
     }
   }
 }

@@ -83,8 +83,14 @@ for(const p of periods.filter(p=>p.type==="county-groups"&&p.start<="2000-12-31"
   const d=Number(p.start.replace(/-/g,""));
   const active=historicalAtlases.get(p.state).filter(g=>g.properties.s<=d&&d<=g.properties.e);
   const assignments=active.map(g=>Math.abs(g.properties.a[p.start]||0));
+  const end=p.end?Number(p.end.replace(/-/g,'')):20010101;
+  for(const g of historicalAtlases.get(p.state).filter(g=>g.properties.s<end&&g.properties.e>=d)){
+    const value=Math.abs(g.properties.a[p.start]||0);
+    assert(value>=1&&value<=p.groups.length,'Unassigned historic county version '+p.state+' '+p.start+' '+g.properties.name);
+  }
   for(let i=1;i<=p.groups.length;i++)assert(assignments.includes(i),"Missing period atlas court "+p.state+" "+p.start+" "+p.groups[i-1].label);
 }
+assert(Object.values(atlasManifest.states).every(s=>s.unresolved_start===0&&s.unresolved_versions===0),'Atlas still has unresolved county assignments');
 console.log("PASS: all 51 county atlas files and each pre-2001 statutory court verified.");
 console.log("PASS: "+periods.length+" legal-history periods across "+new Set(periods.map(x=>x.state)).size+
   " states; disjoint county assignments, explicitly partial coverage, and verified FJC court names.");

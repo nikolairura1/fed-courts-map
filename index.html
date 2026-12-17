@@ -75,13 +75,15 @@
       <small id="historyChangeCount" aria-live="polite"></small>
     </div>
     <p id="historicalGeoStatus" aria-live="polite">Choose a date to load judicial boundaries.</p>
+    <p id="historyWarNote" hidden style="padding:8px 12px;background:#fff2dc;border-left:3px solid #b87932;"><strong>Civil War:</strong> These are congressionally authorized U.S. court boundaries, not a map of military control or courts actually in session. Many Southern U.S. courts ceased operations; the Confederacy established separate district courts. <a href="https://www.fjc.gov/history/public-speaking-resources/judiciary-during-us-civil-war" target="_blank" rel="noopener noreferrer">FJC history</a>.</p>
     <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
     <p data-district-legend class="history-attribution" style="line-height:1.9;">
       <span style="background:#77a6a0;padding:4px 8px;border:1px solid #31584c;">FJC statutory divisions</span>
       <span style="background:#aed5da;padding:4px 8px;border:1px dashed #407b87;">FJC directory-supported statewide courts</span>
       <span style="background:#c8cdd0;padding:4px 8px;border:1px dashed #777;">Modern reference only</span>
     </p>
-    <p data-district-legend><small>Teal: documented statutory districts. Light teal: directory-supported statewide courts. Amber: partial reconstruction. Gray: unresolved boundaries or reference-only shapes. Historical county and state shapes are from the Newberry Atlas (through 2000); later county reconstructions use modern outlines. Inferred county assignments are amber.</small></p>
+    <p id="historyCircuitLegend" hidden><small><span style="display:inline-block;background:#c8cdd0;border:1px solid #777;padding:3px 6px;">Not in a statutory circuit</span> — this is a documented historical status, not missing data. Select a gray district to learn why.</small></p>
+    <p data-district-legend><small>Teal: documented statutory districts. Light teal: directory-supported statewide courts. Amber: partial reconstruction. Gray: unresolved boundaries or reference-only shapes. Historical county and state shapes are from the Newberry Atlas (through 2000); later county reconstructions use modern outlines. Inferred county assignments (including former unassigned areas) are amber.</small></p>
     <div id="historyCourtSelection" hidden aria-live="polite" style="margin:12px 0;padding:10px;border:1px solid #c7cbd1;border-radius:6px;">
       <span id="historyCourtSelectionText"></span>
       <button id="historyClearCourt" type="button" style="margin-left:12px;">Show all courts</button>
@@ -126,6 +128,6 @@
 
   <script src="script.js"></script>
   <script defer src="historical.js"></script>
-  <script defer src="historical-geography.js"></script>
+  <script defer src="historical-geography.js?v=2"></script>
 </body>
 </html>

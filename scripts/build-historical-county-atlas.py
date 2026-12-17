@@ -103,7 +103,7 @@ for state in states:
   rows.append((r,polys,shape(polys)))
  if not rows:continue
  relevant=sorted([p for p in periods if p['state']==state and p['type']=='county-groups' and p['start']<='2000-12-31'],key=lambda x:x['start'])
- metrics[state]={'versions':len(rows),'periods':len(relevant),'unresolved_start':0,'inferred_start':0,'direct_start':0}
+ metrics[state]={'versions':len(rows),'periods':len(relevant),'unresolved_start':0,'inferred_start':0,'direct_start':0,'fallback_versions':0,'unresolved_versions':0}
  prior={};prior_end=None
  for p in relevant:
   lo=num(p['start']);hi=num(p['end']) if p.get('end') else 20010101
@@ -136,7 +136,92 @@ for state in states:
     if v:current[k]=v;assigned[k]=v
     if d==lo:metrics[state][('direct_start' if v>0 else 'inferred_start' if v<0 else 'unresolved_start')]+=1
    previous=current
-  prior={k:labels[abs(v)-1] for k,v in previous.items()};prior_end=p.get('end')
+  # Resolve omitted counties, historical non-county areas and water polygons.
+  # Preserve direct and strong-inheritance values; every new guess is negative.
+  # First consider versions of the same historical county in this legal period,
+  # then use overlap with previously/later assigned footprints and contemporary
+  # shared boundary length (nearest assigned geometry as last resort).
+  fallback={}
+  anchors=[k for k in candidates if assigned.get(k,0)]
+  # Anchors in the next legal act are corroboration only. Only reuse an identical
+  # county if its district label existed during the current legal period.
+  nextp=next((z for z in relevant if z['start']==p.get('end')),None)
+  for k in [j for j in candidates if not assigned.get(j)]:
+   r,_,geom=rows[k];d=max(lo,r['s'])
+   contemporaries=[j for j in anchors if rows[j][0]['s']<=d<=rows[j][0]['e']]
+   # Strongly prefer a stable historical county's same-period assignment.
+   related=[j for j in anchors if rows[j][0]['id']==r['id']]
+   def gap(j):
+    o=rows[j][0]
+    return min(abs((date(d)-date(o['s'])).days),abs((date(d)-date(o['e'])).days))
+   if related:
+    j=min(related,key=gap);v=abs(assigned[j])
+   else:
+    # Compare overlapping dated predecessors/successors within this legal period.
+    # A county created out of another county often inherits its jurisdiction.
+    scores=collections.defaultdict(float)
+    if not geom.is_empty and geom.area>0:
+     temporal=[j for j in anchors if j not in contemporaries]
+     temporal.sort(key=gap)
+     for j in temporal:
+      delta=gap(j)
+      if delta>365*30:break
+      other=rows[j][2]
+      if not geom.intersects(other):continue
+      try: area=geom.intersection(other).area
+      except Exception:continue
+      if area>0:scores[abs(assigned[j])]+=area/(1+delta/365.25)
+    # Boundary adjacency on the date the missing geometry first appears.
+    neighbors=collections.defaultdict(float); distances={}
+    if not geom.is_empty:
+     for j in contemporaries:
+      other=rows[j][2]
+      if other.is_empty:continue
+      val=abs(assigned[j])
+      dist=geom.distance(other)
+      distances[val]=min(distances.get(val,float('inf')),dist)
+      if dist<.00002:
+       try:
+        shared=geom.boundary.intersection(other.boundary).length
+        overlap=geom.intersection(other).area
+        neighbors[val]+=shared+overlap*10
+       except Exception:pass
+    # An adjacent FJC act explicitly naming this county in a court that
+    # already existed is useful when the contemporary geography agrees.
+    later=0
+    if nextp:
+     nv=direct(nextp,r)
+     if nv:
+      label=nextp['groups'][abs(nv)-1]['label']
+      if label in labels:later=labels.index(label)+1
+    if scores and max(scores.values())>geom.area*.1:
+     v=max(scores,key=scores.get)
+    elif later and (not neighbors or neighbors.get(later,0)>0):
+     v=later
+    elif neighbors and max(neighbors.values())>0:
+     v=max(neighbors,key=neighbors.get)
+    elif distances:
+     v=min(distances,key=distances.get)
+    elif later:
+     v=later
+    elif anchors:
+     j=min(anchors,key=lambda j: geom.distance(rows[j][2]) if not geom.is_empty and not rows[j][2].is_empty else 1e9)
+     v=abs(assigned[j])
+    else:
+     v=0
+   if v:
+    fallback[k]=-v
+  for k,v in fallback.items():
+   assigned[k]=v
+   metrics[state]['fallback_versions']+=1
+   if rows[k][0]['s']<=lo<=rows[k][0]['e']:
+    metrics[state]['unresolved_start']-=1
+    metrics[state]['inferred_start']+=1
+  metrics[state]['unresolved_versions']+=sum(k not in assigned for k in candidates)
+  prior={k:labels[abs(assigned[k])-1] for k in candidates if k in assigned and rows[k][0]['s']<=min(int((date(hi)-datetime.timedelta(days=1)).strftime("%Y%m%d")),20001231)<=rows[k][0]['e']};prior_end=p.get('end')
+  # Keep the original end-of-period predecessor snapshot logic for all mapped
+  # versions, supplemented by newly assigned versions that end with the period.
+  prior.update({k:labels[abs(v)-1] for k,v in previous.items()})
   for k,v in assigned.items():rows[k][0]['a'][p['start']]=v
  # Segment-based shared arcs; equal historical edges dissolve at display time.
  # Quantize to 1e-5 degrees (well below the source's simplification resolution).
