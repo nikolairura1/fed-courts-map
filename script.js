@@ -462,6 +462,17 @@ function showPortraitPlaceholder(imgEl) {
     const [usRes, judgesRes] = await Promise.all([fetch("us.json?" + Date.now()), fetch("judgesFJC2.json?" + Date.now())]);
     const us = await usRes.json();
     judges = await judgesRes.json();
+    // Optional Senate-confirmation feed; an unavailable feed must never block the map.
+    let recentConfirmations = [];
+    try {
+      const confirmationResponse = await fetch("recent-confirmations.json?" + Date.now());
+      if (confirmationResponse.ok) {
+        const confirmationData = await confirmationResponse.json();
+        recentConfirmations = Array.isArray(confirmationData.entries) ? confirmationData.entries : [];
+      }
+    } catch (error) {
+      console.warn("Recent Senate confirmations unavailable", error);
+    }
 
     console.log('by_circuit keys:', Object.keys(judges.by_circuit || {}));
 
@@ -806,6 +817,26 @@ function showPortraitPlaceholder(imgEl) {
   // Add layers after data is loaded
   // --------------------------------------------------------------------------
   if (districtsGeoJSON && judges && jdcodeToCircuit && circuitColors) {
+    // Confirmed nominees are NOT listed among commissioned judges until the FJC records service.
+    function confirmedAwaitingCommission(type, code) {
+      const matches = recentConfirmations.filter(item =>
+        item.court_type === type && String(item.court_code) === String(code));
+      const group = type === 'district' ? judges.by_jdcode?.[code] : judges.by_circuit?.[code];
+      const existing = [...(group?.judges || []), ...(group?.senior_judges || [])];
+      const normalize = name => String(name || '').toLowerCase().replace(/[^a-z]/g, '');
+      const pending = matches.filter(item => !existing.some(j =>
+        normalize(j.name) === normalize(item.name) ||
+        (normalize(j.name).startsWith(normalize(item.name)) &&
+         normalize(item.name).length > 14)));
+      if (!pending.length) return '';
+      return '<section class="judge-roster-section"><h3>Senate confirmed — awaiting commission</h3>' +
+        '<p><small>These nominees are not yet listed as sitting judges by the FJC.</small></p><ul>' +
+        pending.map(item =>
+          '<li><strong>' + item.name.replace(/&/g,'&amp;').replace(/</g,'&lt;') +
+          '</strong> — confirmed ' + item.confirmed + '</li>').join('') +
+        '</ul><p><small><a href="https://www.senate.gov/legislative/nom_confc.htm" target="_blank" rel="noopener noreferrer">U.S. Senate confirmation records</a></small></p></section>';
+    }
+
     // Shared appellate roster renderer. Senior judges have a separate table.
     function appellateRosterTable(list) {
       const sorted = [...(list || [])].sort((a, b) => a.name.localeCompare(b.name));
@@ -860,11 +891,11 @@ function showPortraitPlaceholder(imgEl) {
           let content;
           if (String(circuit) === '12') {
             content = '<h2>District of Columbia Circuit</h2>' +
-              appellateRoster(judges.by_circuit?.['12']) +
+              appellateRoster(judges.by_circuit?.['12']) + confirmedAwaitingCommission('circuit','12') +
               '<h2>Federal Circuit</h2>' +
-              appellateRoster(judges.by_circuit?.['13']);
+              appellateRoster(judges.by_circuit?.['13']) + confirmedAwaitingCommission('circuit','13');
           } else {
-            content = `<h2>Circuit ${circuit}</h2>` + appellateRoster(judges.by_circuit?.[circuit]);
+            content = `<h2>Circuit ${circuit}</h2>` + appellateRoster(judges.by_circuit?.[circuit]) + confirmedAwaitingCommission('circuit',circuit);
           }
           showJudgePopup(content);
         });
@@ -942,7 +973,7 @@ function showPortraitPlaceholder(imgEl) {
           const districtWikiUrl = entry?.wikipedia_title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(cleanWikiTitle(entry.wikipedia_title).replace(/ /g, "_"))}` : null;
           const districtTitle = districtWikiUrl ? `<a href="${districtWikiUrl}" target="_blank">${districtLabel}</a>` : districtLabel;
 
-          showJudgePopup(`<h2>${districtTitle} [${jdcode}]</h2>${htmlList}`);
+          showJudgePopup(`<h2>${districtTitle} [${jdcode}]</h2>${htmlList}${confirmedAwaitingCommission('district',jdcode)}`);
         });
       }
     }).addTo(districtMap);
