@@ -23,6 +23,340 @@
       "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-california"
     },
     {
+      "state": "CA",
+      "start": "1886-08-05",
+      "end": "1900-05-29",
+      "type": "county-groups",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-california-judicial-district-organization-1850-present",
+      "quality": "statutory-county",
+      "note": "FJC statutory county assignments rendered using modern county geometry. For pre-1911 dates, counties formed later are assigned to their successor jurisdiction. The 1920 Yosemite/Sequoia park carve-outs are not represented.",
+      "groups": [
+        {
+          "label": "Northern District of California",
+          "counties": [
+            "Alameda",
+            "Alpine",
+            "Amador",
+            "Butte",
+            "Calaveras",
+            "Colusa",
+            "Contra Costa",
+            "Del Norte",
+            "El Dorado",
+            "Humboldt",
+            "Inyo",
+            "Lake",
+            "Lassen",
+            "Marin",
+            "Mariposa",
+            "Mendocino",
+            "Merced",
+            "Modoc",
+            "Mono",
+            "Monterey",
+            "Napa",
+            "Nevada",
+            "Placer",
+            "Plumas",
+            "Sacramento",
+            "San Benito",
+            "San Francisco",
+            "San Joaquin",
+            "San Mateo",
+            "Santa Clara",
+            "Santa Cruz",
+            "Shasta",
+            "Sierra",
+            "Siskiyou",
+            "Solano",
+            "Sonoma",
+            "Stanislaus",
+            "Sutter",
+            "Tehama",
+            "Trinity",
+            "Tuolumne",
+            "Yolo",
+            "Yuba",
+            "Glenn"
+          ]
+        },
+        {
+          "label": "Southern District of California",
+          "counties": [
+            "Fresno",
+            "Kern",
+            "Los Angeles",
+            "San Bernardino",
+            "San Diego",
+            "San Luis Obispo",
+            "Santa Barbara",
+            "Tulare",
+            "Ventura",
+            "Imperial",
+            "Kings",
+            "Madera",
+            "Orange",
+            "Riverside"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "start": "1900-05-29",
+      "end": "1911-03-03",
+      "type": "county-groups",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-california-judicial-district-organization-1850-present",
+      "quality": "statutory-county",
+      "note": "FJC statutory county assignments rendered using modern county geometry. For pre-1911 dates, counties formed later are assigned to their successor jurisdiction. The 1920 Yosemite/Sequoia park carve-outs are not represented.",
+      "groups": [
+        {
+          "label": "Northern District of California",
+          "counties": [
+            "Alameda",
+            "Alpine",
+            "Amador",
+            "Butte",
+            "Calaveras",
+            "Colusa",
+            "Contra Costa",
+            "Del Norte",
+            "El Dorado",
+            "Humboldt",
+            "Lake",
+            "Lassen",
+            "Marin",
+            "Mendocino",
+            "Modoc",
+            "Mono",
+            "Monterey",
+            "Napa",
+            "Nevada",
+            "Placer",
+            "Plumas",
+            "Sacramento",
+            "San Benito",
+            "San Francisco",
+            "San Joaquin",
+            "San Mateo",
+            "Santa Clara",
+            "Santa Cruz",
+            "Shasta",
+            "Sierra",
+            "Siskiyou",
+            "Solano",
+            "Sonoma",
+            "Stanislaus",
+            "Sutter",
+            "Tehama",
+            "Trinity",
+            "Tuolumne",
+            "Yolo",
+            "Yuba",
+            "Glenn"
+          ]
+        },
+        {
+          "label": "Southern District of California",
+          "counties": [
+            "Fresno",
+            "Inyo",
+            "Kern",
+            "Los Angeles",
+            "Mariposa",
+            "Merced",
+            "San Bernardino",
+            "San Diego",
+            "San Luis Obispo",
+            "Santa Barbara",
+            "Tulare",
+            "Ventura",
+            "Imperial",
+            "Kings",
+            "Madera",
+            "Orange",
+            "Riverside"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "start": "1911-03-03",
+      "end": "1966-03-18",
+      "type": "county-groups",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-california-judicial-district-organization-1850-present",
+      "quality": "statutory-county",
+      "note": "FJC statutory county assignments rendered using modern county geometry. For pre-1911 dates, counties formed later are assigned to their successor jurisdiction. The 1920 Yosemite/Sequoia park carve-outs are not represented.",
+      "groups": [
+        {
+          "label": "Northern District of California",
+          "counties": [
+            "Alameda",
+            "Alpine",
+            "Amador",
+            "Butte",
+            "Calaveras",
+            "Colusa",
+            "Contra Costa",
+            "Del Norte",
+            "El Dorado",
+            "Glenn",
+            "Humboldt",
+            "Lake",
+            "Lassen",
+            "Marin",
+            "Mendocino",
+            "Modoc",
+            "Mono",
+            "Monterey",
+            "Napa",
+            "Nevada",
+            "Placer",
+            "Plumas",
+            "Sacramento",
+            "San Benito",
+            "San Francisco",
+            "San Joaquin",
+            "San Mateo",
+            "Santa Clara",
+            "Santa Cruz",
+            "Shasta",
+            "Sierra",
+            "Siskiyou",
+            "Solano",
+            "Sonoma",
+            "Stanislaus",
+            "Sutter",
+            "Tehama",
+            "Trinity",
+            "Tuolumne",
+            "Yolo",
+            "Yuba"
+          ]
+        },
+        {
+          "label": "Southern District of California",
+          "counties": [
+            "Fresno",
+            "Imperial",
+            "Inyo",
+            "Kern",
+            "Kings",
+            "Los Angeles",
+            "Madera",
+            "Mariposa",
+            "Merced",
+            "Orange",
+            "Riverside",
+            "San Bernardino",
+            "San Diego",
+            "San Luis Obispo",
+            "Santa Barbara",
+            "Tulare",
+            "Ventura"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "start": "1966-03-18",
+      "end": null,
+      "type": "county-groups",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-california-judicial-district-organization-1850-present",
+      "quality": "statutory-county",
+      "note": "FJC statutory county assignments rendered using modern county geometry. For pre-1911 dates, counties formed later are assigned to their successor jurisdiction. The 1920 Yosemite/Sequoia park carve-outs are not represented.",
+      "groups": [
+        {
+          "label": "Central District of California",
+          "counties": [
+            "Los Angeles",
+            "Orange",
+            "Riverside",
+            "San Bernardino",
+            "San Luis Obispo",
+            "Santa Barbara",
+            "Ventura"
+          ]
+        },
+        {
+          "label": "Eastern District of California",
+          "counties": [
+            "Alpine",
+            "Amador",
+            "Butte",
+            "Calaveras",
+            "Colusa",
+            "El Dorado",
+            "Fresno",
+            "Glenn",
+            "Inyo",
+            "Kern",
+            "Kings",
+            "Lassen",
+            "Madera",
+            "Mariposa",
+            "Merced",
+            "Modoc",
+            "Mono",
+            "Nevada",
+            "Placer",
+            "Plumas",
+            "Sacramento",
+            "San Joaquin",
+            "Shasta",
+            "Sierra",
+            "Siskiyou",
+            "Solano",
+            "Stanislaus",
+            "Sutter",
+            "Tehama",
+            "Trinity",
+            "Tulare",
+            "Tuolumne",
+            "Yolo",
+            "Yuba"
+          ]
+        },
+        {
+          "label": "Northern District of California",
+          "counties": [
+            "Alameda",
+            "Contra Costa",
+            "Del Norte",
+            "Humboldt",
+            "Lake",
+            "Marin",
+            "Mendocino",
+            "Monterey",
+            "Napa",
+            "San Benito",
+            "San Francisco",
+            "San Mateo",
+            "Santa Clara",
+            "Santa Cruz",
+            "Sonoma"
+          ]
+        },
+        {
+          "label": "Southern District of California",
+          "counties": [
+            "Imperial",
+            "San Diego"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "FL",
+      "start": "1845-03-03",
+      "end": "1847-02-23",
+      "type": "statewide",
+      "label": "District of Florida",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-florida"
+    },
+    {
       "state": "LA",
       "start": "1812-04-08",
       "end": "1823-03-03",
@@ -47,6 +381,22 @@
       "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-louisiana-legislative-history"
     },
     {
+      "state": "MO",
+      "start": "1821-08-10",
+      "end": "1857-03-03",
+      "type": "statewide",
+      "label": "District of Missouri",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-missouri-judicial-district-organization-1857-present"
+    },
+    {
+      "state": "NY",
+      "start": "1789-09-24",
+      "end": "1814-04-09",
+      "type": "statewide",
+      "label": "District of New York",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-new-york"
+    },
+    {
       "state": "TX",
       "start": "1845-12-29",
       "end": "1857-02-21",
@@ -61,30 +411,6 @@
       "type": "statewide",
       "label": "District of Washington",
       "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-washington"
-    },
-    {
-      "state": "FL",
-      "start": "1845-03-03",
-      "end": "1847-02-23",
-      "type": "statewide",
-      "label": "District of Florida",
-      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-florida"
-    },
-    {
-      "state": "NY",
-      "start": "1789-09-24",
-      "end": "1814-04-09",
-      "type": "statewide",
-      "label": "District of New York",
-      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-new-york"
-    },
-    {
-      "state": "MO",
-      "start": "1821-08-10",
-      "end": "1857-03-03",
-      "type": "statewide",
-      "label": "District of Missouri",
-      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-missouri-judicial-district-organization-1857-present"
     }
   ]
 }
