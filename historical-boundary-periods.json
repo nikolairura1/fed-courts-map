@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "geometry_notice": "For periods before independently validated historical GIS is available, the outer state outline is modern. Statewide district coverage and California's 1850 37th-parallel split are established by FJC law; other internal historical district lines are intentionally not invented.",
+  "periods": [
+    {
+      "state": "CA",
+      "start": "1850-09-28",
+      "end": "1866-07-27",
+      "type": "latitude-split",
+      "latitude": 37,
+      "labels": [
+        "Northern District of California",
+        "Southern District of California"
+      ],
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-california-judicial-district-organization-1850-present"
+    },
+    {
+      "state": "CA",
+      "start": "1866-07-27",
+      "end": "1886-08-05",
+      "type": "statewide",
+      "label": "District of California",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-california"
+    },
+    {
+      "state": "LA",
+      "start": "1812-04-08",
+      "end": "1823-03-03",
+      "type": "statewide",
+      "label": "District of Louisiana",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-louisiana-legislative-history"
+    },
+    {
+      "state": "LA",
+      "start": "1845-02-13",
+      "end": "1849-03-03",
+      "type": "statewide",
+      "label": "District of Louisiana",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-louisiana-legislative-history"
+    },
+    {
+      "state": "LA",
+      "start": "1866-07-27",
+      "end": "1881-03-03",
+      "type": "statewide",
+      "label": "District of Louisiana",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-louisiana-legislative-history"
+    },
+    {
+      "state": "TX",
+      "start": "1845-12-29",
+      "end": "1857-02-21",
+      "type": "statewide",
+      "label": "District of Texas",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-texas"
+    },
+    {
+      "state": "WA",
+      "start": "1889-11-11",
+      "end": "1905-03-02",
+      "type": "statewide",
+      "label": "District of Washington",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-washington"
+    },
+    {
+      "state": "FL",
+      "start": "1845-03-03",
+      "end": "1847-02-23",
+      "type": "statewide",
+      "label": "District of Florida",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-florida"
+    },
+    {
+      "state": "NY",
+      "start": "1789-09-24",
+      "end": "1814-04-09",
+      "type": "statewide",
+      "label": "District of New York",
+      "source": "https://www.fjc.gov/history/courts/u.s.-district-courts-districts-new-york"
+    },
+    {
+      "state": "MO",
+      "start": "1821-08-10",
+      "end": "1857-03-03",
+      "type": "statewide",
+      "label": "District of Missouri",
+      "source": "https://www.fjc.gov/history/courts/us-district-courts-districts-missouri-judicial-district-organization-1857-present"
+    }
+  ]
+}
