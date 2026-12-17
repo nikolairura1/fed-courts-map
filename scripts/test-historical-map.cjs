@@ -59,7 +59,6 @@ window.fetch=async url=>{
 
 window.eval(fs.readFileSync("historical.js","utf8"));
 window.eval(fs.readFileSync("historical-geography.js","utf8"));
-window.document.dispatchEvent(new window.Event("DOMContentLoaded"));
 const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
 (async()=>{
   const tab=window.document.getElementById("historyTab");
