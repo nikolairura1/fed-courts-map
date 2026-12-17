@@ -193,6 +193,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   function showCourt(p,shape) {
+    // Same selection flow as the Congressional Map: map click updates roster.
+    const explicitCourt=p.quality!=="modern-reference" && p.quality!=="unverified" && Boolean(p.court);
+    window.dispatchEvent(new CustomEvent("fjc-select-historical-court",{
+      detail:explicitCourt
+        ? {kind:"court",court:p.court,label:p.name}
+        : {kind:"state",state:stateNames[p.state]||p.state,label:stateNames[p.state]||p.name}
+    }));
     shape.setStyle({weight:3});
     const current=courtJudges(p).sort((a,b)=>a.name.localeCompare(b.name));
     let html="<strong>"+escape(p.name)+"</strong><p>"+escape(p.geometry_note||"")+"</p>";
@@ -288,6 +295,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if(generation!==requestNumber)return;
     updateChangeNavigation();
+    // A new year may change the legal court itself; don't leave the prior map
+    // selection silently applied to a different geographic district.
+    window.dispatchEvent(new Event("fjc-history-date-redraw"));
     layer.clearLayers();
     layer.addData(data);
     const backedStates=new Set(data.features.filter(f=>["verified-legal","directory-inferred"].includes(f.properties?.quality)).map(f=>f.properties.state));
