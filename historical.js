@@ -80,6 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
     nameInput.value='';
     render();
   });
+  window.addEventListener('fjc-history-date-redraw',()=>{
+    if(!selectedCourt)return;
+    selectedCourt=null;
+    if(courtSelection)courtSelection.hidden=true;
+    render();
+  });
   clearCourt?.addEventListener('click',()=>{
     selectedCourt=null;
     if(courtSelection) courtSelection.hidden=true;
