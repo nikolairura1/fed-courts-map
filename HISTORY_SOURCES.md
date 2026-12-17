@@ -16,6 +16,35 @@ polygons. NEVER label current-day district polygons as historical boundaries.
   https://www.fjc.gov/history/courts
   Statutory district changes and county assignments need structured transcription.
 
+## Implemented historical geography (December 17, 2026)
+
+The History tab uses its own date-aware Leaflet layer, clearing and replacing
+shapes when the selected date changes, modeled on the Congress Map architecture.
+The live Districts, Circuits, and SCOTUS layers are separate and preserved.
+
+* California: legal 37th-parallel Northern/Southern division beginning in 1850;
+  statewide District of California (1866–1886); reconstituted district boundaries
+  using FJC enumerated county assignments (1886, 1900, 1911 and 1966).
+  The latter are rendered from modern census county outlines keyed to FIPS.
+  All 58 California counties are assigned once per recorded period; old county
+  formation changes and specialized federal-park exceptions are not yet modeled.
+* Other legally statewide court periods: New York, Louisiana, Texas, Florida,
+  Missouri, Washington. Modern exterior state outlines are used as reference.
+* All other earlier areas appear as gray *modern state reference outlines*, not
+  invented historical federal districts. Post-2000 modern judicial district
+  polygons are shown as reference unless source-verified historical shapes exist.
+
+**ICPSR blocker:** A GitHub Actions network probe on 2026-12-17 received
+HTTP 403 from both ICPSR and openICPSR archive endpoints. The 1900–2000
+shapefile package has NOT been imported. The script
+`scripts/import_historical_geography.py` supports audited extraction,
+source-ID to FJC court crosswalk, geometry validation and annually date-stamped
+GeoJSON snapshots. Only a human-verified manifest is accepted by the site.
+
+The repo runs `scripts/test-live-map.cjs` and
+`scripts/test-historical-map.cjs` in CI, checking live district/circuit clicks
+and legal California boundary transitions against real FJC history.
+
 ## Recommended historical geography data contract
 
 Store each verified geometry change point (not 238 annual duplicates) with:
