@@ -50,6 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error('Historical roster was incomplete');
         records=data.records.filter(j=>j && j.name && j.court && j.start);
         loaded=true;
+        window.fjcHistoricalRecords = records;
+        window.dispatchEvent(new Event("fjc-historical-records-ready"));
         render();
       }catch(e){
         console.error('Historical roster:',e);
