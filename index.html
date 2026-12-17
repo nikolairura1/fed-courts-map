@@ -67,6 +67,11 @@
     <p id="historyStatus" aria-live="polite">Select History to load the FJC historical roster.</p>
     <label for="historyYear">Judicial boundaries by year</label>
     <input id="historyYear" type="range" min="1789" max="2026" value="1900" step="1" style="width:100%;max-width:800px;">
+    <div class="history-boundary-nav" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;">
+      <button id="historyPrevChange" type="button" title="Jump to preceding verified boundary change">Previous boundary change</button>
+      <button id="historyNextChange" type="button" title="Jump to next verified boundary change">Next boundary change</button>
+      <small id="historyChangeCount" aria-live="polite"></small>
+    </div>
     <p id="historicalGeoStatus" aria-live="polite">Choose a date to load judicial boundaries.</p>
     <div id="historicalMap" style="height:clamp(320px,55vh,550px);width:100%;border:2px solid #333;border-radius:5px;"></div>
     <p><small>Historical court lines are rendered only when backed by verified sources. Gray shapes are modern state outlines, not asserted historical boundaries.</small></p>
