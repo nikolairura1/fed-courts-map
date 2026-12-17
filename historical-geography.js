@@ -38,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",DC:"District of Columbia",
     PR:"Puerto Rico",GU:"Guam",VI:"Virgin Islands",MP:"Northern Mariana Islands"
   };
+  const admission={"DE":"1787-12-07","PA":"1787-12-12","NJ":"1787-12-18","GA":"1788-01-02","CT":"1788-01-09","MA":"1788-02-06","MD":"1788-04-28","SC":"1788-05-23","NH":"1788-06-21","VA":"1788-06-25","NY":"1788-07-26","NC":"1789-11-21","RI":"1790-05-29","VT":"1791-03-04","KY":"1792-06-01","TN":"1796-06-01","OH":"1803-03-01","LA":"1812-04-30","IN":"1816-12-11","MS":"1817-12-10","IL":"1818-12-03","AL":"1819-12-14","ME":"1820-03-15","MO":"1821-08-10","AR":"1836-06-15","MI":"1837-01-26","FL":"1845-03-03","TX":"1845-12-29","IA":"1846-12-28","WI":"1848-05-29","CA":"1850-09-09","MN":"1858-05-11","OR":"1859-02-14","KS":"1861-01-29","WV":"1863-06-20","NV":"1864-10-31","NE":"1867-03-01","CO":"1876-08-01","ND":"1889-11-02","SD":"1889-11-02","MT":"1889-11-08","WA":"1889-11-11","ID":"1890-07-03","WY":"1890-07-10","UT":"1896-01-04","OK":"1907-11-16","NM":"1912-01-06","AZ":"1912-02-14","AK":"1959-01-03","HI":"1959-08-21"};
   let topology=null,periods=[],manifest=null,countyLookup={},visible=false,loadPromise=null,requestNumber=0;
   let statePolygons=new Map();
   const escape=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
@@ -114,6 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function legalFeatures(d){
     const shapes=[];
     for(const [state,label] of Object.entries(stateNames)){
+      if(admission[state] && d < admission[state])continue;
       const geometry=stateGeometry(state);
       if(!geometry)continue;
       const info=observedPeriod(state,d);
@@ -143,18 +145,24 @@ document.addEventListener("DOMContentLoaded", () => {
     return {type:"FeatureCollection",features:shapes};
   }
   function presentFeatures(d){
-    // Modern geographic layer is a REFERENCE, not a historical GIS source.
+    // Modern district geometries are reference-only unless a verified dated period
+    // reconstructs a particular state's legal court boundaries.
     const geoms=topojson.feature(topology,topology.objects.districts);
-    const statePeriod=observedPeriod("CA",d);
-    const caReconstruction=statePeriod?.type==="county-groups"?countyPeriodFeatures(statePeriod):[];
-    const modern=geoms.features.filter(f=>!(caReconstruction.length && f.properties?.state==="CA")).map(f=>{
+    const replacements=new Map();
+    for(const state of Object.keys(stateNames)){
+      const period=observedPeriod(state,d);
+      if(period?.type!=="county-groups")continue;
+      const shapes=countyPeriodFeatures(period);
+      if(shapes.length)replacements.set(state,shapes);
+    }
+    const modern=geoms.features.filter(f=>!replacements.has(f.properties?.state)).map(f=>{
       const p=f.properties||{};
       return feature(f.geometry,p.name||"Federal judicial district","modern-reference",{
         code:p.jdcode,state:p.state,court:p.name,
-        geometry_note:"Modern judicial district shape. Historical boundary unchangedness has not been independently verified."
+        geometry_note:"Modern judicial district shape. Its historical accuracy has not been independently verified."
       });
     });
-    return {type:"FeatureCollection",features:[...modern,...caReconstruction]};
+    return {type:"FeatureCollection",features:[...modern,...[...replacements.values()].flat()]};
   }
   function courtJudges(prop){
     const people=window.fjcHistoricalRecords||[];
@@ -241,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!data){
       if(d>="2000-01-01"){
         data=presentFeatures(d);
-        explanation="Modern court shapes shown as a reference; California court lines reconstructed from FJC statutory county assignments. Other historical boundaries are not certified.";
+        explanation="Modern court shapes shown as reference except states reconstructed from FJC statutory county assignments (teal). Other historical boundaries are not certified.";
       }else{
         data=legalFeatures(d);
         explanation="Source-verified court divisions are colored teal; gray areas have no reconstructed internal court boundaries. Outer state outlines are modern.";
