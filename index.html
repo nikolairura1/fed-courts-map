@@ -51,10 +51,23 @@
     <button id="districtTab">Districts</button>
     <button id="circuitTab">Circuits</button>
     <button id="scotusTab">SCOTUS</button>
+    <button id="historyTab">History (1789–present)</button>
   </div>
   <div id="districtMap"></div>
   <div id="circuitMap" style="display:none"></div>
   <div id="scotusMap" style="display:none"></div>
+  <section id="historyPanel" hidden aria-label="Historical federal judges" style="max-width:900px;width:calc(100% - 32px);margin:0 auto;">
+    <h2>Historical federal judiciary</h2>
+    <p>Explore who served on the federal bench on a selected date. This is an FJC personnel directory; verified historical district boundary polygons are being prepared separately.</p>
+    <div class="history-filters">
+      <label>Service date <input id="historyDate" type="date" min="1789-09-24" max="2026-12-17" value="1900-01-01"></label>
+      <label>Court <input id="historyCourt" type="search" placeholder="e.g. Southern District of New York"></label>
+      <label>Judge <input id="historyJudge" type="search" placeholder="Search name"></label>
+    </div>
+    <p id="historyStatus" aria-live="polite">Select History to load the FJC historical roster.</p>
+    <div id="historyResults"></div>
+    <p class="history-attribution">Data: <a href="https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export" target="_blank" rel="noopener noreferrer">Federal Judicial Center</a>. Historical service dates are distinct from nominations and confirmations.</p>
+  </section>
 
   <div style="text-align: center; margin: 10px 0;">
     <a href="https://nikolairura1.github.io/tx-courts-map/"><img src="texas_brnz.jpg" alt="Texas bronze" style="width: 75px; height: auto; vertical-align: middle;"></a>
@@ -90,5 +103,6 @@
   <img src="right-shadow.png" id="rightShadow">
 
   <script src="script.js"></script>
+  <script defer src="historical.js"></script>
 </body>
 </html>
