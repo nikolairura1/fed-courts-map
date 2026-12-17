@@ -1,0 +1,72 @@
+/* Historical judicial roster. Intentionally independent of the live Leaflet maps. */
+document.addEventListener('DOMContentLoaded', () => {
+  const historyTab=document.getElementById('historyTab');
+  const historyPanel=document.getElementById('historyPanel');
+  const dateInput=document.getElementById('historyDate');
+  const courtInput=document.getElementById('historyCourt');
+  const nameInput=document.getElementById('historyJudge');
+  const results=document.getElementById('historyResults');
+  const status=document.getElementById('historyStatus');
+  if (![historyTab,historyPanel,dateInput,courtInput,nameInput,results,status].every(Boolean)) return;
+  const escape=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  let records=[];
+  let loaded=false;
+  let loading=null;
+  function render() {
+    if(!loaded)return;
+    const date=dateInput.value;
+    const court=courtInput.value.toLowerCase().trim();
+    const name=nameInput.value.toLowerCase().trim();
+    const list=records.filter(j=>j.start<=date && (!j.end||date<j.end) &&
+      (!court||j.court.toLowerCase().includes(court)) &&
+      (!name||j.name.toLowerCase().includes(name)));
+    list.sort((a,b)=>a.court.localeCompare(b.court)||a.name.localeCompare(b.name));
+    status.textContent=list.length.toLocaleString()+' judicial appointments serving on '+date+
+      ' (including senior judges).';
+    if(!list.length){results.innerHTML='<p>No FJC service records match these filters.</p>';return;}
+    const shown=list.slice(0,250);
+    let html='<table class="historical-roster"><thead><tr><th>Judge</th><th>Court</th><th>Service dates</th><th>Status</th><th>Appointed by</th></tr></thead><tbody>';
+    for(const j of shown){
+      const senior=Boolean(j.senior && j.senior<=date);
+      const link=j.nid?'https://www.fjc.gov/node/'+encodeURIComponent(j.nid):'';
+      html+='<tr><td>'+(link?'<a target="_blank" rel="noopener noreferrer" href="'+link+'">'+escape(j.name)+'</a>':escape(j.name))+
+        '</td><td>'+escape(j.court)+'</td><td>'+escape(j.start)+' – '+escape(j.end||'present')+
+        '</td><td>'+(senior?'Senior':'Active')+'</td><td>'+escape(j.president)+'</td></tr>';
+    }
+    html+='</tbody></table>';
+    if(list.length>shown.length) html+='<p>Showing first 250 matches. Narrow the court or name filter to see more.</p>';
+    results.innerHTML=html;
+  }
+  async function loadHistory(){
+    if(loaded||loading)return loading;
+    loading=(async()=>{
+      try{
+        status.textContent='Loading historical FJC roster…';
+        const response=await fetch('historical-judges.json',{cache:'no-store'});
+        if(!response.ok)throw new Error('History data not published yet');
+        const data=await response.json();
+        if(!Array.isArray(data.records)||data.records.length<4000)
+          throw new Error('Historical roster was incomplete');
+        records=data.records.filter(j=>j && j.name && j.court && j.start);
+        loaded=true;
+        render();
+      }catch(e){
+        console.error('Historical roster:',e);
+        status.textContent='Historical records are not yet available. The live judicial maps are unaffected.';
+      }finally{loading=null;}
+    })();
+    return loading;
+  }
+  historyTab.addEventListener('click',()=>{
+    for(const id of ['districtMap','circuitMap','scotusMap']){
+      const el=document.getElementById(id);
+      if(el)el.style.display='none';
+    }
+    historyPanel.hidden=false;
+    loadHistory();
+  });
+  for(const id of ['districtTab','circuitTab','scotusTab'])
+    document.getElementById(id)?.addEventListener('click',()=>{historyPanel.hidden=true;});
+  [dateInput,courtInput,nameInput].forEach(input=>input.addEventListener('input',render));
+});
