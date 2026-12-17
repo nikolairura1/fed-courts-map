@@ -19,11 +19,11 @@ document.addEventListener("DOMContentLoaded", () => {
     color:feature.properties.quality==="verified-legal"?"#31584c":feature.properties.quality==="directory-inferred"?"#407b87":feature.properties.quality==="partial-legal"?"#956d28":"#777",
     weight:feature.properties.quality==="verified-legal"?1.5:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?1.2:0.7,
     fillColor:feature.properties.quality==="verified-legal"?"#77a6a0":feature.properties.quality==="directory-inferred"?"#aed5da":feature.properties.quality==="partial-legal"?"#e7c78a":"#c8cdd0",
-    fillOpacity:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
+    fillOpacity:feature.properties.quality==="territorial-context"?.10:feature.properties.quality==="verified-legal"?.70:feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?.58:.27,
     dashArray:feature.properties.quality==="modern-reference"?"4 3":feature.properties.quality==="directory-inferred"||feature.properties.quality==="partial-legal"?"3 2":null
   }),onEachFeature:(f,l)=>{
     l.bindTooltip(f.properties.name,{sticky:true});
-    l.on("click",()=>showCourt(f.properties,l));
+    if(f.properties.quality!=="territorial-context")l.on("click",()=>showCourt(f.properties,l));
   }}).addTo(map);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
     attribution:"© OpenStreetMap contributors"
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     PR:"Puerto Rico",GU:"Guam",VI:"Virgin Islands",MP:"Northern Mariana Islands"
   };
   const admission={"DE":"1787-12-07","PA":"1787-12-12","NJ":"1787-12-18","GA":"1788-01-02","CT":"1788-01-09","MA":"1788-02-06","MD":"1788-04-28","SC":"1788-05-23","NH":"1788-06-21","VA":"1788-06-25","NY":"1788-07-26","NC":"1789-11-21","RI":"1790-05-29","VT":"1791-03-04","KY":"1792-06-01","TN":"1796-06-01","OH":"1803-03-01","LA":"1812-04-30","IN":"1816-12-11","MS":"1817-12-10","IL":"1818-12-03","AL":"1819-12-14","ME":"1820-03-15","MO":"1821-08-10","AR":"1836-06-15","MI":"1837-01-26","FL":"1845-03-03","TX":"1845-12-29","IA":"1846-12-28","WI":"1848-05-29","CA":"1850-09-09","MN":"1858-05-11","OR":"1859-02-14","KS":"1861-01-29","WV":"1863-06-20","NV":"1864-10-31","NE":"1867-03-01","CO":"1876-08-01","ND":"1889-11-02","SD":"1889-11-02","MT":"1889-11-08","WA":"1889-11-11","ID":"1890-07-03","WY":"1890-07-10","UT":"1896-01-04","OK":"1907-11-16","NM":"1912-01-06","AZ":"1912-02-14","AK":"1959-01-03","HI":"1959-08-21"};
-  let topology=null,periods=[],manifest=null,countyLookup={},visible=false,loadPromise=null,requestNumber=0;
+  let topology=null,stateAtlas=null,periods=[],manifest=null,countyLookup={},visible=false,loadPromise=null,requestNumber=0;
   let statePolygons=new Map();
   const escape=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -55,6 +55,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const merged=topojson.merge(topology,geoms);
     statePolygons.set(state,merged);
     return merged;
+  }
+  // Historical state/territory outlines from the Newberry Atlas, distributed
+  // as TopoJSON by Lincoln Mullen. Dates in this atlas are inclusive at both ends.
+  function atlasAt(d){
+    if(!stateAtlas||d>"2000-12-31")return [];
+    const n=Number(d.replace(/-/g,""));
+    return stateAtlas.objects.states.geometries.filter(x=>x.properties.START_N<=n&&n<=x.properties.END_N);
+  }
+  function atlasState(state,d){
+    // These parent states included distinct federal districts before statehood.
+    // Do not paint their entire historical state as one judicial jurisdiction.
+    if((state==="MA"&&d<"1820-03-15")||(state==="VA"&&d<"1863-06-20"))return null;
+    const item=atlasAt(d).find(x=>x.properties.ABBR_NAME===state&&x.properties.TERR_TYPE==="State");
+    return item?topojson.feature(stateAtlas,item).geometry:null;
+  }
+  function territoryFeatures(d){
+    return atlasAt(d).filter(x=>["Territory","Unorganized Territory"].includes(x.properties.TERR_TYPE)).map(x=>
+      feature(topojson.feature(stateAtlas,x).geometry,x.properties.FULL_NAME||x.properties.NAME,
+        "territorial-context",{geometry_note:"Historical territorial outline for context only; no Article III district jurisdiction is asserted."}));
   }
   // Clip one polygon to a constant latitude. FJC specifies California's 1850
   // Northern/Southern court boundary as exactly 37 degrees N.
@@ -123,12 +142,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return features;
   }
   function legalFeatures(d){
-    const shapes=[];
+    const shapes=territoryFeatures(d);
     for(const [state,label] of Object.entries(stateNames)){
       if(admission[state] && d < admission[state] && !observedPeriod(state,d))continue;
-      const geometry=stateGeometry(state);
-      if(!geometry)continue;
       const info=observedPeriod(state,d);
+      const historic=atlasState(state,d);
+      const geometry=historic||stateGeometry(state);
+      if(!geometry)continue;
       if(info?.type==="county-groups"){
         const legal=countyPeriodFeatures(info);
         if(legal.length)shapes.push(...legal);
@@ -138,18 +158,18 @@ document.addEventListener("DOMContentLoaded", () => {
           const clipped=clipState(geometry,info.latitude,north);
           if(!clipped.coordinates.length)continue;
           shapes.push(feature(clipped,info.labels[i],"verified-legal",{
-            court:info.labels[i],state,source:info.source,geometry_note:"Historical latitude division, rendered against modern state outline."
+            court:info.labels[i],state,source:info.source,historical_outline:Boolean(historic),geometry_note:"Historical latitude division rendered against "+(historic?"the Newberry historical state outline.":"the modern state outline.")
           }));
         }
       }else if(info?.type==="statewide"){
         const quality=info.quality==="directory-inferred"?"directory-inferred":"verified-legal";
         shapes.push(feature(geometry,info.label,quality,{
           court:info.label,state,source:info.source,
-          geometry_note:info.note||"Historically statewide judicial district; modern external state outline."
+          historical_outline:Boolean(historic),geometry_note:historic?"Statewide legal judicial district rendered against the Newberry historical state outline.":(info.note||"Historically statewide judicial district; modern external state outline.")
         }));
       }else{
         shapes.push(feature(geometry,label+" — boundaries not yet reconstructed","unverified",{
-          state,geometry_note:"Modern state outline for orientation only; no historical judicial district boundary is asserted."
+          state,historical_outline:Boolean(historic),geometry_note:(historic?"Newberry historical state outline":"Modern state outline")+" for orientation only; no judicial district boundary is asserted."
         }));
       }
     }
@@ -238,6 +258,11 @@ document.addEventListener("DOMContentLoaded", () => {
       topology=topo;
       periods=legislative.periods;
       countyLookup=countyFile.names || {};
+      // The Atlas is independently sourced and only supplies exterior state/territory geometry.
+      try{
+        const a=await fetchJSON("historical-state-atlas.json");
+        if(a.type==="Topology"&&Array.isArray(a.objects?.states?.geometries))stateAtlas=a;
+      }catch(_){}
       // Optional prevalidated GIS snapshots; no file means source-based partial reconstruction.
       try{
         const m=await fetchJSON("historical-geography/manifest.json");
@@ -297,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
         explanation="Teal: FJC county reconstructions; light teal: directory-supported statewide districts; amber: partial county crosswalks; gray: unverified geometry or modern reference.";
       }else{
         data=legalFeatures(d);
-        explanation="Teal: FJC statutory districts; light teal: directory-supported statewide districts; amber: partial county reconstructions. Gray counties are unresolved. Exterior state and county outlines are modern.";
+        explanation="Teal: FJC statutory districts; light teal: directory-supported statewide districts; amber: partial county reconstructions. Gray counties are unresolved. Historical state/territory outlines are from Newberry where available; county reconstructions use modern county outlines.";
       }
     }
     if(generation!==requestNumber)return;

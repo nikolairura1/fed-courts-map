@@ -92,6 +92,8 @@ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t));
   assert(names().includes("Eastern District of California"));
   await setDate("1789-10-01");
   assert(names().includes("District of Delaware"),"Founding federal districts missing");
+  assert(layer.features.some(f=>f.feature.properties.name==="District of Delaware"&&f.feature.properties.historical_outline),"Historical state atlas not used for statewide district");
+  assert(layer.features.some(f=>f.feature.properties.quality==="territorial-context"),"Historic territorial context missing");
   assert(names().includes("District of Maine"),"Early district of Maine should appear before Maine statehood");
   assert(!names().includes("District of Alaska"),"Pre-statehood Alaska shouldn't appear");
   await setDate("1790-01-01");
