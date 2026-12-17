@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
     return loading;
   }
+  window.fjcGetHistoryRecords=async()=>{await loadHistory();return records;};
   window.addEventListener('fjc-select-historical-court',async event=>{
     const detail=event.detail || {};
     if(!detail.kind || !detail.label)return;
@@ -128,12 +129,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const note=detail.kind==='circuit'&&!list.length?'Before 1869, many circuit courts were staffed by Supreme Court justices and district judges riding circuit, rather than dedicated circuit judges.':'';
     window.fjcShowHistoricalRoster?.({title:detail.label,date:requestedDate,records:list,kind:detail.kind,note});
   });
-  document.getElementById('historyViewJustices')?.addEventListener('click',async()=>{
+  async function viewJustices(){
     const date=dateInput.value;
     await loadHistory();
     if(!loaded||mapLayer.value!=='scotus'||dateInput.value!==date||date===dateInput.max)return;
+    courtInput.value='';nameInput.value='';
     window.fjcShowHistoricalRoster?.({title:'Supreme Court of the United States',date,records:render(),kind:'scotus'});
-  });
+  }
+  document.getElementById('historyViewJustices')?.addEventListener('click',viewJustices);
+  window.addEventListener('fjc-view-historical-justices',viewJustices);
   window.addEventListener('fjc-history-date-redraw',()=>{
     if(!selectedCourt)return;
     selectedCourt=null;
@@ -151,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!dateInput.value||dateInput.value<dateInput.min||dateInput.value>dateInput.max)return;
     const past=dateInput.value!==dateInput.max;
     const kind=mapLayer.value;
-    const nextMap=past?(kind==='scotus'?null:'historical'):kind;
+    const nextMap=past?'historical':kind;
     const registry=window.fjcMapViews||{};
     const old=registry[displayedMap], next=registry[nextMap];
     let viewport=null;
@@ -162,20 +166,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     historicalContent.hidden=!past;
     const historicMap=document.getElementById('historicalMap');
-    historicMap.hidden=kind==='scotus';
+    historicMap.hidden=false;
     document.getElementById('historyViewJustices').hidden=kind!=='scotus';
-    document.getElementById('historicalGeoStatus').hidden=kind==='scotus';
+    document.getElementById('historicalGeoStatus').hidden=false;
     document.getElementById('historyBoundaryNav').hidden=kind==='scotus';
     if(kind==='scotus'){
       for(const legend of document.querySelectorAll('[data-district-legend],#historyCircuitLegend,#historyWarNote'))legend.hidden=true;
     }
     const schoolInput=document.getElementById('schoolInput');
     if(schoolInput){
-      schoolInput.disabled=past;
-      schoolInput.placeholder=past?'Academic search — present-day only':'Search degrees and teaching institutions';
-      schoolInput.title=past?'Historical academic search is not yet available. Select Present to search current judges.':'';
+      schoolInput.disabled=false;
+      schoolInput.placeholder='Search degrees and teaching institutions';
+      schoolInput.title=past?'Search FJC academic connections of judges serving on this date (lifetime records).':'';
     }
-    for(const id of ['searchBtn','clearBtn'])document.getElementById(id).disabled=past;
+    for(const id of ['searchBtn','clearBtn'])document.getElementById(id).disabled=false;
     if(past)document.getElementById('suggestions').style.display='none';
     presentButton.disabled=!past;
     yearSlider.value=dateInput.value.slice(0,4);

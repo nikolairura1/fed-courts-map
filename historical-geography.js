@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const changeCount=document.getElementById("historyChangeCount");
   const layerSelect=document.getElementById("historyLayer");
   const circuitMode=()=>layerSelect?.value==="circuits";
+  const scotusMode=()=>layerSelect?.value==="scotus";
   if(!panel||!date||!slider||!status||!box||!window.L||!window.topojson)return;
 
   const map=L.map(box,{minZoom:2,maxZoom:10,worldCopyJump:false}).setView([38.8,-97],4);
@@ -25,9 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return {
       color:gray?"#777":"#3388ff",
       weight:gray?.7:1,
-      fillColor:gray?"#c8cdd0":p.circuit?window.fjcCourtColors.circuit(p.circuit):window.fjcCourtColors.district(p,topology?.objects?.districts?.geometries||[]),
-      fillOpacity:p.quality==="circuit-excluded"?.93:p.quality==="territorial-context"?.10:p.quality==="unverified"?.27:.7,
-      dashArray:reference?"4 3":inferred?"3 2":null
+      fillColor:p.scotus?"#1e90ff":gray?"#c8cdd0":p.circuit?window.fjcCourtColors.circuit(p.circuit):window.fjcCourtColors.district(p,topology?.objects?.districts?.geometries||[]),
+      fillOpacity:p.scotus?.7:p.quality==="circuit-excluded"?.93:p.quality==="territorial-context"?.10:p.quality==="unverified"?.27:.7,
+      dashArray:p.scotus?null:reference?"4 3":inferred?"3 2":null
     };
   };
   const layer=L.geoJSON(null,{style:styleCourt,onEachFeature:(f,l)=>{
@@ -354,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   function showCourt(p,shape) {
+    if(p.scotus){window.dispatchEvent(new Event("fjc-view-historical-justices"));return;}
     // Same selection flow as the Congressional Map: map click updates roster.
     const explicitCourt=p.quality!=="modern-reference" && p.quality!=="unverified" && Boolean(p.court);
     window.dispatchEvent(new CustomEvent("fjc-select-historical-court",{
@@ -451,7 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!visible)return; // Present uses the richer live maps; load only metadata for boundary navigation.
     let data=null;
     let explanation="";
-    if(manifest&&!circuitMode()){
+    if(manifest&&!circuitMode()&&!scotusMode()){
       const year=Number(d.slice(0,4));
       const item=manifest.years.find(v=>v.year===year);
       if(item){
@@ -469,7 +471,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!data){
       await prepareCountyAtlases(d);
       if(generation!==requestNumber)return;
-      if(circuitMode()&&circuitHistory){
+      if(scotusMode()){
+        const context=d>="2001-01-01"?presentFeatures(d):legalFeatures(d);
+        data={type:"FeatureCollection",features:context.features.map(f=>f.properties.quality==="territorial-context"?f:{...f,properties:{...f.properties,name:"Supreme Court of the United States",scotus:true}})};
+        explanation="Historical United States map. Click a blue area to view the Supreme Court justices serving on this date.";
+      }else if(circuitMode()&&circuitHistory){
         data=circuitFeatures(d);
         explanation="Colors identify statutory circuits; gray areas are not members or are territorial context. Click a circuit area to filter its FJC circuit/appellate service records. Gray district overlays indicate documented exclusions from the statutory circuits; some individual court-meeting exceptions remain unrepresented.";
       }else if(d>="2001-01-01"){
@@ -484,10 +490,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!data)data={type:'FeatureCollection',features:[]};
     const legends=document.querySelectorAll('[data-district-legend]');
     const circuitLegend=document.getElementById('historyCircuitLegend');
-    if(circuitLegend)circuitLegend.hidden=!circuitMode();
+    if(circuitLegend)circuitLegend.hidden=!circuitMode()||scotusMode();
     const warNote=document.getElementById('historyWarNote');
-    if(warNote)warNote.hidden=!(d>='1860-12-20'&&d<='1865-12-31');
-    for(const legend of legends)legend.hidden=circuitMode();
+    if(warNote)warNote.hidden=scotusMode()||!(d>='1860-12-20'&&d<='1865-12-31');
+    for(const legend of legends)legend.hidden=circuitMode()||scotusMode();
     updateChangeNavigation();
     // A new year may change the legal court itself; don't leave the prior map
     // selection silently applied to a different geographic district.
@@ -497,13 +503,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const backedStates=new Set(data.features.filter(f=>["verified-legal","directory-inferred","partial-legal"].includes(f.properties?.quality)).map(f=>f.properties.state));
     const historicCount=data.features.filter(f=>f.properties.historical_counties&&f.properties.court).length;
     const unresolved=data.features.reduce((n,f)=>n+(f.properties.unresolved_count||0),0);
-    status.textContent=selectedDate()+" — "+explanation+(circuitMode()?" Circuits: "+new Set(data.features.map(f=>f.properties.circuit).filter(Boolean)).size+".":" Source-backed states: "+backedStates.size+".")+(historicCount?" Dated county districts: "+historicCount+"; unresolved county areas: "+unresolved+".":"");
+    status.textContent=selectedDate()+" — "+explanation+(scotusMode()?"":circuitMode()?" Circuits: "+new Set(data.features.map(f=>f.properties.circuit).filter(Boolean)).size+".":" Source-backed states: "+backedStates.size+".")+(historicCount?" Dated county districts: "+historicCount+"; unresolved county areas: "+unresolved+".":"");
     map.invalidateSize();
   }
   window.addEventListener("fjc-timeline-view",event=>{
-    visible=event.detail.past&&event.detail.kind!=="scotus";
-    if(event.detail.kind!=="scotus")updateMap();
-    else ++requestNumber;
+    visible=event.detail.past;
+    updateMap();
   });
   slider.addEventListener("input",()=>{
     const year=Number(slider.value);
