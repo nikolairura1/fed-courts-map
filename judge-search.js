@@ -2,6 +2,13 @@
 (()=>{
 const norm=v=>String(v??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const term=(label,aliases,test,group)=>({label,aliases:[label,...aliases],test,group});
+// Names match word prefixes in any order: John Marshall, Marshall John,
+// John M., or just a surname. Apostrophes and periods are optional.
+const nameNorm=v=>norm(String(v??"").replace(/[’'.]/g,""));
+function nameMatch(query,name){
+  const q=nameNorm(query).split(" ").filter(Boolean),parts=nameNorm(name).split(" ").filter(Boolean);
+  return q.length>0&&q.every(word=>parts.some(part=>part.startsWith(word)));
+}
 const ev=(ok,text)=>ok?[text]:[];
 const active=(r,d)=>r.start<=d&&(!r.end||d<r.end);
 const names="Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia|Puerto Rico|Guam|Virgin Islands|Northern Mariana Islands".split("|");
@@ -84,6 +91,7 @@ for(const [label,schools] of Object.entries(groups))add(label,label==="T14 Law S
 for(const school of Object.keys(parents)){add(school,parents[school],(r,p,d)=>edu(r,d,[school]),"Institutions");add(school+" — Law School",parents[school].map(x=>x+" law school"),(r,p,d)=>edu(r,d,[school],true),"Institutions");for(const type of ["undergraduate","graduate"])add(school+" — "+type,parents[school].map(x=>x+" "+type),(r,p,d)=>edu(r,d,[school],false,type),"Institutions");}
 function catalog(records,profiles,parties){
 const extra=[];
+for(const name of new Set(records.map(r=>r.name).filter(Boolean)))extra.push(term(name,[],r=>ev(nameNorm(r.name)===nameNorm(name),r.name),"Judges"));
 for(const p of new Set(records.map(r=>r.president).filter(x=>x&&!x.startsWith("None"))))extra.push(term(p,["appointing president "+p],r=>ev(r.president===p,p),"Appointing presidents"));
 for(const party of new Set(Object.values(parties).filter(x=>x&&x.length>1)))extra.push(term(party+" — appointing president's party",[party,party+" party",...(party==="Democrat"?["democratic party","democratic","dnc"]:party==="Republican"?["gop","republican party"]:[])],r=>ev(parties[r.president]===party,"Appointed by "+r.president+" ("+party+")"),"Political parties"));
 for(const race of new Set(Object.values(profiles).map(p=>p.race).filter(Boolean)))extra.push(term(race+" — exact FJC category",[race],(r,p)=>ev(p.race===race,"FJC race/ethnicity: "+race),"Demographics"));
@@ -97,11 +105,25 @@ for(const school of schools){
     for(const type of ["undergraduate","graduate"])extra.push(term(parent+" — "+type,[],(r,p,d)=>edu(r,d,[parent],false,type),"Institutions"));
   }
 }
-return [...new Map([...extra,...terms].map(x=>[x.label,x])).values()];
+return [...new Map([...extra,...terms].map(x=>[(x.group==="Judges"?"judge:":"")+x.label,x])).values()];
 }
-function suggestions(query,all){const q=norm(query);if(!q)return [];const group={demographics:"Demographics",race:"Demographics",ethnicity:"Demographics",birthplace:"Birthplace",birth:"Birthplace",military:"Military",wars:"Wars",party:"Political parties",parties:"Political parties",president:"Appointing presidents",presidents:"Appointing presidents",professions:"Professions",occupations:"Professions",zodiac:"Zodiac",education:"Education groups",conferences:"Education groups"};return all.filter(x=>x.group===group[q]||x.aliases.some(a=>norm(a).includes(q))).sort((a,b)=>Number(!a.aliases.some(x=>norm(x)===q))-Number(!b.aliases.some(x=>norm(x)===q))||a.label.localeCompare(b.label)).slice(0,40);}
-function find(query,all){const q=norm(query);return all.find(x=>norm(x.label)===q)||all.find(x=>x.aliases.some(a=>norm(a)===q))||null;}
+function suggestions(query,all){
+  const q=norm(query);if(!q)return [];
+  const group={demographics:"Demographics",race:"Demographics",ethnicity:"Demographics",birthplace:"Birthplace",birth:"Birthplace",military:"Military",wars:"Wars",party:"Political parties",parties:"Political parties",president:"Appointing presidents",presidents:"Appointing presidents",professions:"Professions",occupations:"Professions",zodiac:"Zodiac",education:"Education groups",conferences:"Education groups"};
+  const score=x=>x.aliases.some(a=>norm(a)===q)?0:x.group==="Judges"&&nameNorm(x.label)===nameNorm(query)?0:x.group==="Judges"?1:2;
+  return all.filter(x=>x.group===group[q]||(x.group==="Judges"?nameMatch(query,x.label):x.aliases.some(a=>norm(a).includes(q))))
+    .sort((a,b)=>score(a)-score(b)||a.label.localeCompare(b.label)).slice(0,40);
+}
+function find(query,all){
+  const q=norm(query);if(!q)return null;
+  const judge=all.find(x=>x.group==="Judges"&&nameNorm(x.label)===nameNorm(query));
+  if(judge)return judge;
+  const background=all.find(x=>x.group!=="Judges"&&norm(x.label)===q)||all.find(x=>x.group!=="Judges"&&x.aliases.some(a=>norm(a)===q));
+  if(background)return background;
+  if(all.some(x=>x.group==="Judges"&&nameMatch(query,x.label)))return term(query,[],r=>ev(nameMatch(query,r.name),r.name),"Judges");
+  return null;
+}
 function free(query,r,p,d){const q=norm(query);if(!q)return [];return [...education(r,d).filter(x=>norm(x.school+" "+x.degree).includes(q)).map(x=>[x.school,x.degree,x.year].filter(Boolean).join(" · ")),...career(r,d).filter(x=>norm(x).includes(q)),...ev(norm(r.name).includes(q),r.name),...ev(norm(r.president).includes(q),r.president)];}
-function run(query,criteria,records,profiles,date){const m=new Map();for(const r of records){if(date&&!active(r,date))continue;const p=profiles[r.nid]||{},hits=criteria?criteria.test(r,p,date):free(query,r,p,date);if(!hits.length)continue;const key=r.nid||r.name;if(!m.has(key))m.set(key,{judge:r,courts:[],evidence:[]});m.get(key).courts.push(r.court);m.get(key).evidence.push(...hits);}return [...m.values()].map(x=>({...x,courts:[...new Set(x.courts)],evidence:[...new Set(x.evidence)]})).sort((a,b)=>a.judge.name.localeCompare(b.judge.name));}
+function run(query,criteria,records,profiles,date){const m=new Map();for(const r of records){if(date&&!active(r,date))continue;const p=profiles[r.nid]||{},hits=criteria?criteria.test(r,p,date):free(query,r,p,date);if(!hits.length)continue;const key=r.nid||r.name;if(!m.has(key))m.set(key,{judge:r,courts:[],evidence:[],appointments:[]});m.get(key).courts.push(r.court);m.get(key).evidence.push(...hits);m.get(key).appointments.push(r);}return [...m.values()].map(x=>({...x,courts:[...new Set(x.courts)],evidence:[...new Set(x.evidence)]})).sort((a,b)=>a.judge.name.localeCompare(b.judge.name));}
 window.fjcJudgeSearch={catalog,suggestions,find,run,active,zodiac,birthState};
 })();

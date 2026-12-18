@@ -797,12 +797,35 @@ function showPortraitPlaceholder(imgEl) {
         const {records,terms}=await data();
         if(generation!==request||date()!==d||input.value.trim()!==q)return;
         const criteria=selected||ui.find(q,terms);
-        const results=ui.run(q,criteria,present?current:records,judgeBackgrounds,d);
-        const allTime=ui.run(q,criteria,records,judgeBackgrounds,null);
+        const isName=criteria?.group==="Judges";
+        // A judge's name is an all-time directory lookup, independent of the selected map date.
+        // Prefer FJC historical appointment records; include current people absent from that file.
+        const historicIds=new Set(records.map(r=>String(r.nid||r.name)));
+        const directory=[...records,...current.filter(r=>!historicIds.has(String(r.nid||r.name)))];
+        const results=ui.run(q,criteria,isName?directory:present?current:records,judgeBackgrounds,d);
+        const allTime=ui.run(q,criteria,isName?directory:records,judgeBackgrounds,null);
         const title=criteria?.label||q;
         const stats=results.length.toLocaleString()+" judges on "+d+" · "+allTime.length.toLocaleString()+" all-time FJC matches";
         if(count)count.textContent=stats;
         let html="<h2>"+escapeBio(title)+"</h2><p>"+escapeBio(stats)+"</p>";
+        if(isName){
+          if(!allTime.length){showJudgePopup(html+"<p>No matching judge names.</p>",true);return;}
+          const serving=new Set(results.map(item=>String(item.judge.nid||item.judge.name)));
+          html+='<table style="border-collapse:collapse;width:100%"><tr><th>Portrait</th><th>Judge</th><th>Judicial service</th><th>Appointed by</th><th>Selected date</th></tr>';
+          for(const item of allTime){
+            const r=item.judge,j={...bioById.get(String(r.nid)),name:r.name,fjc_nid:r.nid};
+            const appointments=[...new Map(item.appointments.map(a=>[[a.court,a.start,a.end,a.president].join("|"),a])).values()].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+            const service=appointments.map(a=>{
+              const layer=/supreme court of the united states/i.test(a.court)?"scotus":/court of appeals|circuit court/i.test(a.court)?"circuits":"districts";
+              const jump=a.start&&/^\d{4}-\d{2}-\d{2}$/.test(a.start)?'<a href="?view=history&amp;date='+encodeURIComponent(a.start)+'&amp;layer='+layer+'">'+escapeBio(a.start)+'</a>':escapeBio(a.start||"Unknown");
+              return '<div style="margin-bottom:6px">'+escapeBio(a.court)+'<br><small>'+jump+' – '+escapeBio(a.end||"present")+'</small></div>';
+            }).join("");
+            const appointing=[...new Map(appointments.filter(a=>a.president&&!/^None \(/i.test(a.president)).map(a=>[a.president,a])).values()].map(a=>'<div style="margin-bottom:5px">'+escapeBio(a.president)+' '+presidentPortraitHtml({appointed_by:a.president,assumed_office:a.start})+'</div>').join("")||"Not documented";
+            const link=r.nid&&/^\d+$/.test(String(r.nid))?'https://www.fjc.gov/node/'+encodeURIComponent(r.nid):judgeProfileUrl(j);
+            html+='<tr><td style="border:1px solid #ccc;padding:5px;text-align:center">'+portraitHtml(j)+'</td><td style="border:1px solid #ccc;padding:5px"><a href="'+escapeBio(link)+'" target="_blank" rel="noopener noreferrer">'+escapeBio(r.name)+'</a></td><td style="border:1px solid #ccc;padding:5px">'+service+'</td><td style="border:1px solid #ccc;padding:5px">'+appointing+'</td><td style="border:1px solid #ccc;padding:5px">'+(serving.has(String(r.nid||r.name))?"Serving":"Not serving")+'</td></tr>';
+          }
+          showJudgePopup(html+'</table><p><small>Select a service start date to open the historical map. Names and dates are from FJC records.</small></p>',true);return;
+        }
         if(!results.length){showJudgePopup(html+"<p>No matching documented records.</p>", true);return;}
         html+='<table style="border-collapse:collapse;width:100%"><tr><th>Portrait</th><th>Name</th><th>Court</th><th>Matching background / evidence</th></tr>';
         for(const item of results){

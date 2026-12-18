@@ -176,8 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const schoolInput=document.getElementById('schoolInput');
     if(schoolInput){
       schoolInput.disabled=false;
-      schoolInput.placeholder='Search institutions, parties, professions or backgrounds';
-      schoolInput.title='Search documented backgrounds of judges serving on the selected date';
+      schoolInput.placeholder='Search judge names, institutions or backgrounds';
+      schoolInput.title='Search for any judge by name, or backgrounds of judges serving on the selected date';
     }
     for(const id of ['searchBtn','clearBtn'])document.getElementById(id).disabled=false;
     if(past)document.getElementById('suggestions').style.display='none';

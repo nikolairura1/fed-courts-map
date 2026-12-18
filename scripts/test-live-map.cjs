@@ -73,10 +73,23 @@ window.eval(fs.readFileSync("script.js","utf8"));
   window.document.getElementById("schoolInput").value="William and Mary";window.document.getElementById("searchBtn").click();await sleep(50);
   assert(historic.textContent.includes("John Marshall")&&!historic.textContent.includes("Future Judge"),"Historical academic search must filter judicial service date");
   assert(window.document.getElementById("judge-popup-content").textContent.includes("John Marshall"),"Historical background search missing");
+  date.value=date.max;
+  const searchInput=window.document.getElementById("schoolInput");
+  searchInput.value="Marshall John";searchInput.dispatchEvent(new window.Event("input"));await sleep(50);
+  assert([...window.document.querySelectorAll("#suggestions button")].some(b=>b.textContent==="John Marshall · Judges"),"Historical judge-name autocomplete missing");
+  window.document.getElementById("searchBtn").click();await sleep(50);
+  assert(historic.textContent.includes("John Marshall")&&historic.textContent.includes("Not serving")&&historic.textContent.includes("1835-07-06"),"Historical name search from present must return full service history");
+  assert(historic.querySelector('a[href*="date=1801-02-04"]'),"Name results must link to service start date");
   const profile={gender:"Female",race:"African American",birth_date:"1972-08-15",birth_state:"OH"};
   const samples=[{nid:"99",name:"Test",court:"U.S. District Court for the Southern District of Ohio",start:"2010-01-01",president:"Barack Obama",education:[{school:"University of Alabama School of Law",degree:"J.D.",year:"2000"}],professional_career:["U.S. Army Reserve, 1992-1999","Assistant U.S. attorney, 2001-2009"]}];
   const search=window.fjcJudgeSearch, catalog=search.catalog(samples,{"99":profile},{"Barack Obama":"Democrat"});
   for(const q of ["Female","African American","Leo","Born in state of district","Army Reserve","Federal executive","SEC","Democrat","Barack Obama"]){assert(search.run(q,search.find(q,catalog),samples,{"99":profile},"2020-01-01").length===1,"Background search missing "+q);}
+  const names=[{nid:"100",name:"Sandra Day O'Connor",court:"Supreme Court",start:"1981-09-25",end:"2006-01-31",education:[]},{nid:"101",name:"John G. Roberts Jr.",court:"Supreme Court",start:"2005-09-29",education:[]}];
+  const nameCatalog=search.catalog(names,{},{});
+  for(const query of ["OConnor","Sandra O'Connor","O'Connor Sandra","Roberts John","John Roberts","John G Roberts Jr"]){
+    assert.equal(search.run(query,search.find(query,nameCatalog),names,{},null).length,1,"Flexible name lookup failed: "+query);
+  }
+  assert.equal(search.run("Roberts",search.find("Roberts",nameCatalog),names,{},"2000-01-01").length,0,"Name service date must still be respected by dated counts");
   assert.equal(search.run("Iraq War",search.find("Iraq War",catalog),samples,{"99":profile},"2020-01-01").length,0,"Do not infer wartime deployment");
   const deployment={...samples[0],professional_career:["U.S. Marine Corps Reserve colonel, 1999-; Senior defense counsel, Iraq, 2004; Senior legal mentor to the Afghanistan National Army, Afghanistan, 2008-2009"]};
   assert(search.run("Iraq War",search.find("Iraq War",catalog),[deployment],{}, "2020-01-01").length===1,"Explicit service in Iraq must be recognized");
