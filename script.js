@@ -60,10 +60,12 @@ function ensureJudgePopup() {
     popup.id = "judge-popup";
     Object.assign(popup.style, {
       position: "fixed",
-      top: "8vh",
-      left: "5vw",
-      width: "90vw",
-      height: "84vh",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: "min(94vw, 1500px)",
+      maxHeight: "88vh",
+      boxSizing: "border-box",
       background: "white",
       border: "1px solid #111",
       borderRadius: "10px",
@@ -72,7 +74,7 @@ function ensureJudgePopup() {
       zIndex: "9999",
       display: "none",
       WebkitOverflowScrolling: "touch", // smooth iOS scroll
-      touchAction: "pan-y"              // allow scrolling inside popup
+      touchAction: "pan-x pan-y"              // allow scrolling inside popup
     });
 
     // Close button (not inline onclick)
@@ -114,10 +116,12 @@ function ensureJudgePopup() {
   return { popup, backdrop };
 }
 
-function showJudgePopup(html) {
+function showJudgePopup(html, searchResults = false) {
   const { popup, backdrop } = ensureJudgePopup();
   const content = document.getElementById("judge-popup-content");
   content.innerHTML = html;
+  popup.setAttribute('data-search-results', String(searchResults));
+  popup.scrollTop = 0;
 
   backdrop.style.display = "block";
   popup.style.display = "block";
@@ -286,7 +290,23 @@ function showPortraitPlaceholder(imgEl) {
       : portrait+credit;
   }
 
+  // Locally hosted, source-linked portraits: no cross-origin image loading.
+  const historicalPresidentPortraits = {"George Washington":[1,"https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg"],"John Adams":[2,"https://commons.wikimedia.org/wiki/File:John_Adams_A18236.jpg"],"Thomas Jefferson":[3,"https://commons.wikimedia.org/wiki/File:Reproduction-of-the-1805-Rembrandt-Peale-painting-of-Thomas-Jefferson-New-York-Historical-Society_1.jpg"],"James Madison":[4,"https://commons.wikimedia.org/wiki/File:James_Madison_by_Gilbert_Stuart_1804.jpeg"],"James Monroe":[5,"https://commons.wikimedia.org/wiki/File:James_Monroe_by_Gilbert_Stuart_c1817.jpg"],"John Quincy Adams":[6,"https://commons.wikimedia.org/wiki/File:Portrait_of_John_Quincy_Adams_(DRR).jpg"],"Andrew Jackson":[7,"https://commons.wikimedia.org/wiki/File:Andrew_Jackson.jpg"],"Martin Van Buren":[8,"https://commons.wikimedia.org/wiki/File:MVanBuren.png"],"William Henry Harrison":[9,"https://commons.wikimedia.org/wiki/File:Albert_Gallatin_Hoit_-_William_Henry_Harrison_-_Google_Art_Project_(cropped).jpg"],"John Tyler":[10,"https://commons.wikimedia.org/wiki/File:George_Peter_Alexander_Healy_-_Portrait_of_John_Tyler_(1859)_-_Google_Art_Project.jpg"],"James K. Polk":[11,"https://commons.wikimedia.org/wiki/File:JamesKnoxPolk.jpg"],"Zachary Taylor":[12,"https://commons.wikimedia.org/wiki/File:Zachary_Taylor_restored_and_cropped.jpg"],"Millard Fillmore":[13,"https://commons.wikimedia.org/wiki/File:Millard_Fillmore.jpg"],"Franklin Pierce":[14,"https://commons.wikimedia.org/wiki/File:Franklin_Pierce_-_Cropped.jpg"],"James Buchanan":[15,"https://commons.wikimedia.org/wiki/File:James_Buchanan.jpg"],"Abraham Lincoln":[16,"https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg"],"Andrew Johnson":[17,"https://commons.wikimedia.org/wiki/File:Andrew_Johnson_photo_portrait_head_and_shoulders,_c1870-1880-Edit1.jpg"],"Ulysses S. Grant":[18,"https://commons.wikimedia.org/wiki/File:Ulysses_S._Grant_1870-1880.jpg"],"Rutherford B. Hayes":[19,"https://commons.wikimedia.org/wiki/File:President_Rutherford_Hayes_1870_-_1880.jpg"],"James A. Garfield":[20,"https://commons.wikimedia.org/wiki/File:James_Abram_Garfield,_photo_portrait_seated.jpg"],"Chester A. Arthur":[21,"https://commons.wikimedia.org/wiki/File:Chester_Alan_Arthur.jpg"],"Grover Cleveland":[22,"https://commons.wikimedia.org/wiki/File:StephenGroverCleveland.jpg"],"Benjamin Harrison":[23,"https://commons.wikimedia.org/wiki/File:Benjamin_Harrison,_head_and_shoulders_bw_photo,_1896.jpg"],"William McKinley":[25,"https://commons.wikimedia.org/wiki/File:Mckinley.jpg"],"Theodore Roosevelt":[26,"https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros.jpg"],"William Howard Taft":[27,"https://commons.wikimedia.org/wiki/File:Cabinet_card_of_William_Howard_Taft_by_Pach_Brothers_-_Cropped_to_image.jpg"],"Woodrow Wilson":[28,"https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_by_Harris_%26_Ewing,_1914-crop_(2).jpg"],"Warren G. Harding":[29,"https://commons.wikimedia.org/wiki/File:Warren_G_Harding-Harris_%26_Ewing.jpg"],"Calvin Coolidge":[30,"https://commons.wikimedia.org/wiki/File:Calvin-Coolidge_portrait_1924_(cropped).png"],"Herbert Hoover":[31,"https://commons.wikimedia.org/wiki/File:Herbert_Hoover_-_NARA_-_532049.jpg"],"Franklin Delano Roosevelt":[32,"https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait_(cropped)(b).jpg"],"Harry S. Truman":[33,"https://commons.wikimedia.org/wiki/File:TRUMAN_58-766-06_(cropped).jpg"],"Dwight D. Eisenhower":[34,"https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg"],"John F. Kennedy":[35,"https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg"],"Lyndon B. Johnson":[36,"https://commons.wikimedia.org/wiki/File:Lyndon_B._Johnson,_photo_portrait,_color_(3x4_cropped).jpg"],"Richard Nixon":[37,"https://commons.wikimedia.org/wiki/File:Richard_Nixon_presidential_portrait_(1).jpg"]};
+  const presidentAliases = {
+    "Ulysses Grant":"Ulysses S. Grant", "William H. Taft":"William Howard Taft",
+    "Franklin D. Roosevelt":"Franklin Delano Roosevelt", "Harry S Truman":"Harry S. Truman",
+    "Richard M. Nixon":"Richard Nixon", "Rutherford Hayes":"Rutherford B. Hayes",
+    "James Garfield":"James A. Garfield", "Chester Arthur":"Chester A. Arthur",
+    "Warren Harding":"Warren G. Harding", "John Kennedy":"John F. Kennedy"
+  };
   function presidentPortraitHtml(j) {
+    const canonical = presidentAliases[j.appointed_by] || j.appointed_by;
+    const historical = historicalPresidentPortraits[canonical];
+    if (historical) {
+      const [number, source] = historical;
+      const i = number - 1;
+      return `<a class="president-portrait" href="${source}" target="_blank" rel="noopener noreferrer" title="Portrait of ${escapeBio(canonical)} — source"><span><img src="presidents.jpg" alt="${escapeBio(canonical)}" style="left:-${i%8*32}px;top:-${Math.floor(i/8)*40}px" loading="lazy"></span></a>`;
+    }
     let key = j.appointed_by;
     if (key === "Donald J. Trump" || key === "Donald Trump") {
       const year = j.assumed_office ? parseInt(j.assumed_office.split('-')[0]) : 0;
@@ -304,7 +324,7 @@ function showPortraitPlaceholder(imgEl) {
         key = "Barack Obama 2";
       }
     }
-    const url = presidentPortraits[key];
+    const url = presidentPortraits?.[key];
     if (url) {
       return `<img src="${url}" alt="${j.appointed_by}" style="width:32px; height:40px; vertical-align:middle; margin-right:3px; border-radius:2px; object-fit:cover;" loading="lazy" onerror="this.style.display='none'">`;
     }
@@ -312,7 +332,7 @@ function showPortraitPlaceholder(imgEl) {
   }
 
   function partyPortraitHtml(party) {
-    const url = partyPortraits[party];
+    const url = partyPortraits?.[party];
     if (url) {
       return `<img src="${url}" alt="${party}" style="width:16px; height:16px; vertical-align:middle; margin-left:3px;" loading="lazy" onerror="this.style.display='none'">`;
     }
@@ -470,7 +490,7 @@ function showPortraitPlaceholder(imgEl) {
         const appointment=assigned?'<div>'+esc(r.president)+'</div>'+(prior?'<small>Previous appointment: '+esc(prior.president)+' ('+esc(prior.start)+')</small>':''):esc(j.appointed_by||'Not yet available');
         const link=r.nid?'https://www.fjc.gov/node/'+encodeURIComponent(r.nid):judgeProfileUrl(j);
         const party=presidentParty?.[j.appointed_by]||'';
-        const images=presidentPortraits&&partyPortraits?'<div style="display:flex;align-items:center;justify-content:center">'+presidentPortraitHtml(j)+partyPortraitHtml(party)+'</div>':'';
+        const images='<div class="appointment-images">'+presidentPortraitHtml(j)+partyPortraitHtml(party)+'</div>';
         const service='<small>'+esc(r.start)+' – '+esc(r.end||'present')+'</small>';
         html+='<tr><td style="border:1px solid #ccc;padding:5px">'+portraitHtml(j)+'</td><td style="border:1px solid #ccc;padding:5px"><a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">'+esc(r.name)+'</a><div>'+service+'</div></td><td style="border:1px solid #ccc;padding:5px">'+appointment+(party?' ('+esc(party)+')':'')+images+'</td><td style="border:1px solid #ccc;padding:5px">'+(education||bio.education||'<span style="color:#777">Not yet available</span>')+careerHtml+'</td></tr>';
       }
@@ -765,7 +785,6 @@ function showPortraitPlaceholder(imgEl) {
         suggestions.replaceChildren();
         for(const option of ui.suggestions(q,terms)){
           const btn=document.createElement("button");btn.type="button";btn.textContent=option.label+" · "+option.group;
-          btn.style.cssText="display:block;width:100%;padding:6px 10px;text-align:left;border:0;background:white;cursor:pointer";
           btn.addEventListener("click",()=>{input.value=option.label;selected=option;suggestions.style.display="none";search();});
           suggestions.append(btn);
         }
@@ -784,14 +803,14 @@ function showPortraitPlaceholder(imgEl) {
         const stats=results.length.toLocaleString()+" judges on "+d+" · "+allTime.length.toLocaleString()+" all-time FJC matches";
         if(count)count.textContent=stats;
         let html="<h2>"+escapeBio(title)+"</h2><p>"+escapeBio(stats)+"</p>";
-        if(!results.length){showJudgePopup(html+"<p>No matching documented records.</p>");return;}
+        if(!results.length){showJudgePopup(html+"<p>No matching documented records.</p>", true);return;}
         html+='<table style="border-collapse:collapse;width:100%"><tr><th>Portrait</th><th>Name</th><th>Court</th><th>Matching background / evidence</th></tr>';
         for(const item of results){
           const r=item.judge,j={...bioById.get(String(r.nid)),name:r.name,fjc_nid:r.nid};
           html+='<tr><td style="border:1px solid #ccc;padding:5px">'+portraitHtml(j)+'</td><td style="border:1px solid #ccc;padding:5px"><a href="https://www.fjc.gov/node/'+encodeURIComponent(r.nid)+'" target="_blank" rel="noopener noreferrer">'+escapeBio(r.name)+'</a></td><td style="border:1px solid #ccc;padding:5px">'+escapeBio(item.courts.join("; "))+'</td><td style="border:1px solid #ccc;padding:5px">'+item.evidence.map(x=>'<div>'+escapeBio(x)+'</div>').join("")+'</td></tr>';
         }
         html+="</table><p><small>Source: FJC service, education, career and demographic records. Known future education and career start years are excluded. War-era service is not proof of deployment; party is that of the appointing president, not the judge.</small></p>";
-        showJudgePopup(html);
+        showJudgePopup(html, true);
       }
       input.addEventListener("input",suggest);
       input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();search();}if(e.key==="Escape")suggestions.style.display="none";});

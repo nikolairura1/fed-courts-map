@@ -1,0 +1,218 @@
+{
+  "George Washington": {
+    "number": 1,
+    "source": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg/120px-Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "John Adams": {
+    "number": 2,
+    "source": "https://commons.wikimedia.org/wiki/File:John_Adams_A18236.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/John_Adams_A18236.jpg/120px-John_Adams_A18236.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Thomas Jefferson": {
+    "number": 3,
+    "source": "https://commons.wikimedia.org/wiki/File:Reproduction-of-the-1805-Rembrandt-Peale-painting-of-Thomas-Jefferson-New-York-Historical-Society_1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Reproduction-of-the-1805-Rembrandt-Peale-painting-of-Thomas-Jefferson-New-York-Historical-Society_1.jpg/120px-Reproduction-of-the-1805-Rembrandt-Peale-painting-of-Thomas-Jefferson-New-York-Historical-Society_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "James Madison": {
+    "number": 4,
+    "source": "https://commons.wikimedia.org/wiki/File:James_Madison_by_Gilbert_Stuart_1804.jpeg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/James_Madison_by_Gilbert_Stuart_1804.jpeg/120px-James_Madison_by_Gilbert_Stuart_1804.jpeg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "James Monroe": {
+    "number": 5,
+    "source": "https://commons.wikimedia.org/wiki/File:James_Monroe_by_Gilbert_Stuart_c1817.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/James_Monroe_by_Gilbert_Stuart_c1817.jpg/120px-James_Monroe_by_Gilbert_Stuart_c1817.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "John Quincy Adams": {
+    "number": 6,
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Quincy_Adams_(DRR).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Portrait_of_John_Quincy_Adams_%28DRR%29.jpg/120px-Portrait_of_John_Quincy_Adams_%28DRR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Andrew Jackson": {
+    "number": 7,
+    "source": "https://commons.wikimedia.org/wiki/File:Andrew_Jackson.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Andrew_Jackson.jpg/120px-Andrew_Jackson.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Martin Van Buren": {
+    "number": 8,
+    "source": "https://commons.wikimedia.org/wiki/File:MVanBuren.png",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/MVanBuren.png/120px-MVanBuren.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "William Henry Harrison": {
+    "number": 9,
+    "source": "https://commons.wikimedia.org/wiki/File:Albert_Gallatin_Hoit_-_William_Henry_Harrison_-_Google_Art_Project_(cropped).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Albert_Gallatin_Hoit_-_William_Henry_Harrison_-_Google_Art_Project_%28cropped%29.jpg/120px-Albert_Gallatin_Hoit_-_William_Henry_Harrison_-_Google_Art_Project_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "John Tyler": {
+    "number": 10,
+    "source": "https://commons.wikimedia.org/wiki/File:George_Peter_Alexander_Healy_-_Portrait_of_John_Tyler_(1859)_-_Google_Art_Project.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/George_Peter_Alexander_Healy_-_Portrait_of_John_Tyler_%281859%29_-_Google_Art_Project.jpg/120px-George_Peter_Alexander_Healy_-_Portrait_of_John_Tyler_%281859%29_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "James K. Polk": {
+    "number": 11,
+    "source": "https://commons.wikimedia.org/wiki/File:JamesKnoxPolk.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/JamesKnoxPolk.jpg/120px-JamesKnoxPolk.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Zachary Taylor": {
+    "number": 12,
+    "source": "https://commons.wikimedia.org/wiki/File:Zachary_Taylor_restored_and_cropped.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Zachary_Taylor_restored_and_cropped.jpg/120px-Zachary_Taylor_restored_and_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Millard Fillmore": {
+    "number": 13,
+    "source": "https://commons.wikimedia.org/wiki/File:Millard_Fillmore.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Millard_Fillmore.jpg/120px-Millard_Fillmore.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Franklin Pierce": {
+    "number": 14,
+    "source": "https://commons.wikimedia.org/wiki/File:Franklin_Pierce_-_Cropped.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Franklin_Pierce_-_Cropped.jpg/120px-Franklin_Pierce_-_Cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "James Buchanan": {
+    "number": 15,
+    "source": "https://commons.wikimedia.org/wiki/File:James_Buchanan.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/James_Buchanan.jpg/120px-James_Buchanan.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Abraham Lincoln": {
+    "number": 16,
+    "source": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Abraham_Lincoln_O-77_matte_collodion_print.jpg/120px-Abraham_Lincoln_O-77_matte_collodion_print.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Andrew Johnson": {
+    "number": 17,
+    "source": "https://commons.wikimedia.org/wiki/File:Andrew_Johnson_photo_portrait_head_and_shoulders,_c1870-1880-Edit1.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Andrew_Johnson_photo_portrait_head_and_shoulders%2C_c1870-1880-Edit1.jpg/120px-Andrew_Johnson_photo_portrait_head_and_shoulders%2C_c1870-1880-Edit1.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Ulysses S. Grant": {
+    "number": 18,
+    "source": "https://commons.wikimedia.org/wiki/File:Ulysses_S._Grant_1870-1880.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Ulysses_S._Grant_1870-1880.jpg/120px-Ulysses_S._Grant_1870-1880.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Rutherford B. Hayes": {
+    "number": 19,
+    "source": "https://commons.wikimedia.org/wiki/File:President_Rutherford_Hayes_1870_-_1880.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/President_Rutherford_Hayes_1870_-_1880.jpg/120px-President_Rutherford_Hayes_1870_-_1880.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "James A. Garfield": {
+    "number": 20,
+    "source": "https://commons.wikimedia.org/wiki/File:James_Abram_Garfield,_photo_portrait_seated.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/James_Abram_Garfield%2C_photo_portrait_seated.jpg/120px-James_Abram_Garfield%2C_photo_portrait_seated.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Chester A. Arthur": {
+    "number": 21,
+    "source": "https://commons.wikimedia.org/wiki/File:Chester_Alan_Arthur.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Chester_Alan_Arthur.jpg/120px-Chester_Alan_Arthur.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Grover Cleveland": {
+    "number": 22,
+    "source": "https://commons.wikimedia.org/wiki/File:StephenGroverCleveland.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/StephenGroverCleveland.jpg/120px-StephenGroverCleveland.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Benjamin Harrison": {
+    "number": 23,
+    "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Harrison,_head_and_shoulders_bw_photo,_1896.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Benjamin_Harrison%2C_head_and_shoulders_bw_photo%2C_1896.jpg/120px-Benjamin_Harrison%2C_head_and_shoulders_bw_photo%2C_1896.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "William McKinley": {
+    "number": 25,
+    "source": "https://commons.wikimedia.org/wiki/File:Mckinley.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mckinley.jpg/120px-Mckinley.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Theodore Roosevelt": {
+    "number": 26,
+    "source": "https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Theodore_Roosevelt_by_the_Pach_Bros.jpg/120px-Theodore_Roosevelt_by_the_Pach_Bros.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "William Howard Taft": {
+    "number": 27,
+    "source": "https://commons.wikimedia.org/wiki/File:Cabinet_card_of_William_Howard_Taft_by_Pach_Brothers_-_Cropped_to_image.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Cabinet_card_of_William_Howard_Taft_by_Pach_Brothers_-_Cropped_to_image.jpg/120px-Cabinet_card_of_William_Howard_Taft_by_Pach_Brothers_-_Cropped_to_image.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Woodrow Wilson": {
+    "number": 28,
+    "source": "https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_by_Harris_%26_Ewing,_1914-crop_(2).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/President_Woodrow_Wilson_by_Harris_%26_Ewing%2C_1914-crop_%282%29.jpg/120px-President_Woodrow_Wilson_by_Harris_%26_Ewing%2C_1914-crop_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Warren G. Harding": {
+    "number": 29,
+    "source": "https://commons.wikimedia.org/wiki/File:Warren_G_Harding-Harris_%26_Ewing.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Warren_G_Harding-Harris_%26_Ewing.jpg/120px-Warren_G_Harding-Harris_%26_Ewing.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Calvin Coolidge": {
+    "number": 30,
+    "source": "https://commons.wikimedia.org/wiki/File:Calvin-Coolidge_portrait_1924_(cropped).png",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Calvin-Coolidge_portrait_1924_%28cropped%29.png/120px-Calvin-Coolidge_portrait_1924_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Herbert Hoover": {
+    "number": 31,
+    "source": "https://commons.wikimedia.org/wiki/File:Herbert_Hoover_-_NARA_-_532049.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Herbert_Hoover_-_NARA_-_532049.jpg/120px-Herbert_Hoover_-_NARA_-_532049.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Franklin Delano Roosevelt": {
+    "number": 32,
+    "source": "https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait_(cropped)(b).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/FDR_1944_Color_Portrait_%28cropped%29%28b%29.jpg/120px-FDR_1944_Color_Portrait_%28cropped%29%28b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Harry S. Truman": {
+    "number": 33,
+    "source": "https://commons.wikimedia.org/wiki/File:TRUMAN_58-766-06_(cropped).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/TRUMAN_58-766-06_%28cropped%29.jpg/120px-TRUMAN_58-766-06_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Dwight D. Eisenhower": {
+    "number": 34,
+    "source": "https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Dwight_D._Eisenhower%2C_official_photo_portrait%2C_May_29%2C_1959.jpg/120px-Dwight_D._Eisenhower%2C_official_photo_portrait%2C_May_29%2C_1959.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "John F. Kennedy": {
+    "number": 35,
+    "source": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/John_F._Kennedy%2C_White_House_color_photo_portrait.jpg/120px-John_F._Kennedy%2C_White_House_color_photo_portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Lyndon B. Johnson": {
+    "number": 36,
+    "source": "https://commons.wikimedia.org/wiki/File:Lyndon_B._Johnson,_photo_portrait,_color_(3x4_cropped).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lyndon_B._Johnson%2C_photo_portrait%2C_color_%283x4_cropped%29.jpg/120px-Lyndon_B._Johnson%2C_photo_portrait%2C_color_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  },
+  "Richard Nixon": {
+    "number": 37,
+    "source": "https://commons.wikimedia.org/wiki/File:Richard_Nixon_presidential_portrait_(1).jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Richard_Nixon_presidential_portrait_%281%29.jpg/120px-Richard_Nixon_presidential_portrait_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "local": true
+  }
+}

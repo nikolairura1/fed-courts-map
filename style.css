@@ -3,22 +3,31 @@ html {
 }
 
 body {
+  --valance-height: clamp(52px, 10vw, 145px);
+  --curtain-width: clamp(22px, 7vw, 112px);
+  --eagle-width: clamp(215px, 30vw, 410px);
+  box-sizing: border-box;
   font-family: "Century Schoolbook", serif;
   background-color: #f0f8ff;
   margin: 0;
-  padding: 0;
+  padding: var(--valance-height) calc(var(--curtain-width) + 12px) 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   position: relative;
-  padding-top: 290px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 #bottomSection {
-    margin-top: auto;
-    position: relative;
-    height: auto;
+  margin-top: auto;
+  position: relative;
+  height: auto;
+  padding-bottom: clamp(40px, 7vw, 130px);
+  margin-inline: calc(-1 * (var(--curtain-width) + 12px));
+}
+#bottomSection p { padding-inline: 16px; text-align: center; }
+@media (max-width:600px) {
+  #bottomSection { margin-inline: calc(-1 * (var(--curtain-width) + 6px)); }
 }
 
 #bottomSection p {
@@ -31,38 +40,92 @@ h1 {
 }
 
 #eagleContainer {
-  position: absolute;
-  top: 60px;
-  left: 0;
-  right: 0;
-  z-index: 20;
+  position: relative;
+  height: calc(var(--eagle-width) * .40);
+  flex-shrink: 0;
   text-align: center;
-  margin-bottom: 20px;
 }
-
-#eagle {
+#eagle, #eagleShadow {
   position: absolute;
-  top: 0;
+  top: calc(var(--eagle-width) * -.128);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 10;
-  width: 432px;
+  width: var(--eagle-width);
   height: auto;
+  pointer-events: none;
 }
-
-#eagleShadow {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  width: 432px;
-  height: auto;
-  filter: blur(5px);
+#eagle { z-index: 10; }
+#eagleShadow { z-index: 5; filter: blur(5px); }
+h1 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  margin: .3em 0 .65em;
+  line-height: 1.2;
 }
-
 #schoolSearch {
+  width: min(100%, 720px);
+  margin: 0 auto 16px;
   text-align: center;
+}
+.search-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#schoolInput {
+  box-sizing: border-box;
+  width: min(100%, 390px);
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  border: 1px solid #a5afb6;
+  border-radius: 5px;
+}
+.search-controls button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+#suggestions {
+  display: none;
+  width: min(100%, 520px);
+  box-sizing: border-box;
+  margin: 8px auto 0;
+  max-height: min(36vh, 260px);
+  overflow-y: auto;
+  border: 1px solid #a5afb6;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px #172e3b22;
+}
+#suggestions button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: center;
+  border: 0;
+  border-bottom: 1px solid #e8ecef;
+  background: white;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#suggestions button:hover, #suggestions button:focus-visible {
+  background: #e7f0ed;
+}
+#schoolCount { font-size: 13px; margin-top: 5px; }
+#judge-popup[data-search-results="true"] #judge-popup-content > h2,
+#judge-popup[data-search-results="true"] #judge-popup-content > p {
+  text-align: center;
+}
+#judge-popup[data-search-results="true"] table {
+  margin-inline: auto;
+}
+#judge-popup[data-search-results="true"] td:first-child,
+#judge-popup[data-search-results="true"] th {
+  text-align: center;
+}
+#judge-popup[data-search-results="true"] #judge-popup-content > h2 {
+  clear: both;
 }
 
 #tabs {
@@ -106,20 +169,48 @@ h1 {
   }
 }
 
-/* Original curtain art geometry restored; avoid stretching transparent image canvas. */
-#topCurtain { position:absolute; top:-33px; left:-97px; width:1510px; height:550px; z-index:1001; pointer-events:none; }
-#leftCurtain { position:absolute; top:-123px; left:-185px; width:2000px; height:1210px; z-index:1000; pointer-events:none; }
-#rightCurtain { position:absolute; top:-131px; left:-452px; width:2000px; height:1230px; z-index:1000; pointer-events:none; }
-#topShadow { position:absolute; top:-30px; left:-72px; width:1450px; height:300px; z-index:998; pointer-events:none; opacity:.4; filter:blur(5px); }
-#leftShadow { position:absolute; top:-173px; left:-520px; width:2000px; height:1230px; z-index:998; pointer-events:none; opacity:.4; filter:blur(5px); }
-#rightShadow { position:absolute; top:-68px; left:-168px; width:2000px; height:1140px; z-index:998; pointer-events:none; opacity:.4; filter:blur(5px); }
-#districtMap,#circuitMap,#scotusMap { max-width:calc(100vw - 32px); }
-@media (max-width:768px) { #topCurtain,#topShadow,#leftCurtain,#rightCurtain,#leftShadow,#rightShadow { display:none; } body { padding-top:190px; } #eagle,#eagleShadow { width:min(75vw,320px); } }
+/* Cropped original theatre artwork, anchored to the viewport edges. */
+.curtain-frame {
+  position: absolute;
+  inset: 0 0 auto;
+  height: max(var(--valance-height), 100vh);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1001;
+}
+#topCurtain, #leftCurtain, #rightCurtain {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.28));
+}
+#topCurtain {
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--valance-height);
+  z-index: 2;
+}
+#leftCurtain, #rightCurtain {
+  top: calc(var(--valance-height) * .42);
+  width: var(--curtain-width);
+  height: clamp(180px, 62vh, 680px);
+  z-index: 1;
+}
+#leftCurtain { left: 0; }
+#rightCurtain { right: 0; }
+#districtMap,#circuitMap,#scotusMap { max-width: 100%; }
+@media (max-width: 600px) {
+  body { --curtain-width: clamp(16px, 5vw, 30px); padding-inline: calc(var(--curtain-width) + 6px); }
+  #leftCurtain, #rightCurtain { height: clamp(115px, 34vh, 250px); }
+  #historyPanel { width: 100% !important; }
+  #tabs button { padding: 7px; margin: 2px; }
+  .history-filters { justify-content: center; }
+}
 
 /* Bottom banister */
 #bottomBanister1 {
   position: absolute;
-  bottom: -100px;
+  bottom: 0;
   left: 0%;
   width: 20%;
   height: auto;
@@ -128,7 +219,7 @@ h1 {
 }
 #bottomBanister2 {
   position: absolute;
-  bottom: -100px;
+  bottom: 0;
   left: 20%;
   width: 20%;
   height: auto;
@@ -137,7 +228,7 @@ h1 {
 }
 #bottomBanister3 {
   position: absolute;
-  bottom: -100px;
+  bottom: 0;
   left: 40%;
   width: 20%;
   height: auto;
@@ -146,7 +237,7 @@ h1 {
 }
 #bottomBanister4 {
   position: absolute;
-  bottom: -100px;
+  bottom: 0;
   left: 60%;
   width: 20%;
   height: auto;
@@ -155,7 +246,7 @@ h1 {
 }
 #bottomBanister5 {
   position: absolute;
-  bottom: -100px;
+  bottom: 0;
   left: 80%;
   width: 20%;
   height: auto;
@@ -188,3 +279,15 @@ h1 {
 .historical-roster th,.historical-roster td { border:1px solid #ddd; padding:7px; text-align:left; vertical-align:top; }
 .historical-roster th { position:sticky; top:0; background:#f1f1f1; }
 .history-attribution { font-size:12px; color:#555; }
+
+/* Appointment portraits from the local historical contact sheet. */
+.appointment-images { display:flex; align-items:center; justify-content:center; gap:3px; margin-top:3px; }
+.president-portrait { display:inline-flex; vertical-align:middle; margin-right:3px; }
+.president-portrait span { position:relative; display:block; width:32px; height:40px; border-radius:2px; overflow:hidden; }
+.president-portrait img { position:absolute; display:block; width:256px; height:200px; max-width:none; margin:0; }
+.related-maps { display:grid; gap:8px; margin:10px auto 18px; width:min(100%,680px); }
+.related-map { display:flex; align-items:center; justify-content:center; gap:12px; text-align:left; }
+.related-map > a { flex:0 0 75px; display:flex; align-items:center; justify-content:center; }
+.related-map img { width:75px; height:auto; max-height:75px; object-fit:contain; }
+.related-map span { flex:0 1 440px; }
+@media (max-width:600px) { body #tabs button { padding:7px; margin:2px; } .related-map > a { flex-basis:54px; } .related-map img { width:54px; } }

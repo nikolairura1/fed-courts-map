@@ -12,7 +12,7 @@
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <style>
     button {
       font-family: "Century Schoolbook", serif;
@@ -46,12 +46,14 @@
 
   <h1>Map of the U.S. Federal Court System</h1>
 
-  <div id="schoolSearch" style="margin-bottom: 20px;">
-    <input id="schoolInput" type="text" placeholder="Search institutions, parties, professions or backgrounds" style="width: 300px; padding: 5px;">
-    <div id="suggestions" style="border: 1px solid #ccc; max-height: 200px; overflow-y: auto; display: none;"></div>
-    <button id="searchBtn" style="padding: 5px 10px; margin-left: 10px;">Search</button>
-    <button id="clearBtn" style="padding: 5px 10px; margin-left: 10px;">Clear</button>
-    <div id="schoolCount" role="status" style="font-size:13px;margin-top:5px;"></div>
+  <div id="schoolSearch">
+    <div class="search-controls">
+      <input id="schoolInput" type="text" aria-label="Search judges by background" placeholder="Search institutions, parties, professions or backgrounds">
+      <button id="searchBtn" type="button">Search</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <div id="suggestions"></div>
+    <div id="schoolCount" role="status"></div>
   </div>
 
   <div id="tabs">
@@ -102,9 +104,15 @@
     </div>
   </section>
 
-  <div style="text-align: center; margin: 10px 0;">
-    <a href="https://nikolairura1.github.io/tx-courts-map/"><img src="texas_brnz.jpg" alt="Texas bronze" style="width: 75px; height: auto; vertical-align: middle;"></a>
-    <span style="margin-left: 10px; vertical-align: middle;">Like this tool? Check out my <a href="https://nikolairura1.github.io/tx-courts-map/">interactive map</a> of Texas state courts!</span>
+  <div class="related-maps">
+    <div class="related-map">
+      <a href="https://nikolairura1.github.io/tx-courts-map/"><img src="texas_brnz.jpg" alt="Texas bronze"></a>
+      <span>Like this tool? Check out my <a href="https://nikolairura1.github.io/tx-courts-map/">interactive map</a> of Texas state courts!</span>
+    </div>
+    <div class="related-map">
+      <a href="https://nikolairura1.github.io/congress-map/"><img src="congress-liberty.webp" alt="Lady Liberty woodcut"></a>
+      <span>Explore my <a href="https://nikolairura1.github.io/congress-map/">interactive map of the United States Congress</a>, from the founding to the present.</span>
+    </div>
   </div>
 
   <div id="bottomSection">
@@ -125,19 +133,16 @@
 
   <!-- Your code -->
 
-  <!-- Curtain overlays -->
-  <img src="top-valance.png" id="topCurtain">
-  <img src="right-valance.png" id="leftCurtain">
-  <img src="left-valance.png" id="rightCurtain">
-
-  <!-- Curtain shadows -->
-  <img src="dropshadowtop.png" id="topShadow">
-  <img src="left-shadow.png" id="leftShadow">
-  <img src="right-shadow.png" id="rightShadow">
+  <!-- Decorative, responsive court frame -->
+  <div class="curtain-frame" aria-hidden="true">
+    <img src="frame/top-valance.png" id="topCurtain" alt="">
+    <img src="frame/right-valance.png" id="leftCurtain" alt="">
+    <img src="frame/left-valance.png" id="rightCurtain" alt="">
+  </div>
 
   <script src="court-colors.js?v=1"></script>
   <script src="judge-search.js?v=2"></script>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
   <script defer src="historical.js?v=7"></script>
   <script defer src="historical-geography.js?v=6"></script>
 </body>
